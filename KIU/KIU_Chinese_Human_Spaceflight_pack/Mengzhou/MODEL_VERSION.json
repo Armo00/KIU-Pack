@@ -1,16 +1,16 @@
 {
   "model_project": "Mengzhou-IVA",
-  "version": "0.4.0-dev",
-  "state": "archived_integrated_cockpit",
-  "date": "2026-10-30",
-  "baseline_runtime_commit": "dc81e1f6ed629eced2b3dffcc8d7cb1ce2a72320",
+  "version": "0.4.1-dev",
+  "state": "archived_iva_repairs",
+  "date": "2026-11-26",
+  "baseline_runtime_commit": "9a097cdd85ebe4dd3887d19f61cb396f48e84b95",
   "crew": 7,
   "layout": "front 3 / rear 4; seated facing Part TopNode",
   "supported_rescaleFactor": 1.0,
   "internal": "KIU_Mengzhou_IVA",
-  "working_source": "local_workspace/Mengzhou_IVA/cockpit_rebuild_20261030/Mengzhou_IVA_COCKPIT_WORKING.blend",
-  "working_source_sha256": "4202ee218b410d81293245888933f5e45e595bdd11e6d0bf1db6e6af280f76c9",
-  "enhanced_instruments_controls_and_fittings": 144,
+  "working_source": "local_workspace/Mengzhou_IVA/repairs_20261126/Mengzhou_IVA_WORKING.blend",
+  "working_source_sha256": "a4d081095c19cc92c842c59a932c48267c54b9ecbff16d6ca48a8abeaa1ba1dc",
+  "enhanced_instruments_controls_and_fittings": 140,
   "seat_props": 7,
   "operator_stations": 3,
   "console_surfaces": 5,
@@ -20,7 +20,9 @@
     "count": 2,
     "registered_to_existing_exterior": true,
     "exterior_model_and_textures_changed": false,
-    "all_seven_seats_have_both_window_sightlines": true
+    "all_seven_seats_have_both_window_sightlines": true,
+    "quick_view_switches": 2,
+    "table_sweep_offline_rays": 10920
   },
   "interior_relayout": {
     "reason": "Clear the unchanged external port-window sightline",
@@ -36,7 +38,12 @@
     ],
     "seated_transforms_changed": false,
     "exterior_model_changed": false,
-    "animation_channels_preserved": true
+    "animation_channels_preserved": true,
+    "repair_table_delta": [
+      0,
+      -0.08,
+      -0.12
+    ]
   },
   "lights": {
     "cabin": 3,
@@ -44,36 +51,23 @@
     "panel_backlight": "shared numeric input drives original ASET and owned legends"
   },
   "validation": {
-    "source_and_mu_roundtrip": "passed",
-    "crew_and_shell_intersections": 0,
-    "prop_surface_overlaps": 0,
-    "table_clearance_frames": [
-      1,
-      31,
-      60
-    ],
-    "window_sightlines": "passed",
-    "native_tested": true,
-    "native_scope": "bounded stationary-vehicle checks",
-    "native_run": "mengzhou-iva-20261030-e",
-    "native_checks": 113,
-    "full_flight_tested": false,
-    "final_docking_no_target_guard": "offline configuration checks only; added after native capture",
-    "limitations": [
-      "Test fixture was stationary; no full reentry, engine ignition, actual staging, abort, undocking or parachute deployment was performed.",
-      "SAS prograde was correctly unavailable in the initial Surface reference state; a valid in-flight prograde transition was not repeated in this run.",
-      "Vessel, graph and science pages loaded but were not individually activated: the test bridge rejected button_D before input. Flight, return and the custom docking page were exercised.",
-      "After native capture, the docking no-target presentation was changed to a separate TARGETISDOCKINGPORT text branch to remove invalid distance/NaN data; this final presentation guard has offline configuration checks only.",
-      "Offscreen reference images render IVA layers; seated window and parallax screenshots are complete native screen captures. Near-window parallax views are explicitly inspection cameras, not seat positions."
-    ],
-    "archive_reexport": "41 gameplay files byte-identical to the reviewed working version",
-    "archive_reexport_evidence": "KIU-Model/Mengzhou-IVA/versions/v0.4.0-dev/verification/archive_reexport.json"
+    "checked_offline": true,
+    "native_tested": false,
+    "scope": "MU round trip, window and seat geometry, config closure, and generic action-group controls"
   },
-  "source_archive": "KIU-Model/Mengzhou-IVA/versions/v0.4.0-dev/Mengzhou_IVA_0.4.0-dev.blend",
-  "archive_source_sha256": "f4f59704a0c962c07fd23d9c617823ad7975aba7115b8282174d8c12534a8f1d",
-  "validation_report": "KIU-Model/Mengzhou-IVA/versions/v0.4.0-dev/verification/FINAL_VALIDATION.json",
-  "ksp_deployment_state": "temporary validation deployment restored after exit",
+  "source_archive": "KIU-Model/Mengzhou-IVA/versions/v0.4.1-dev/Mengzhou_IVA_0.4.1-dev.blend",
+  "archive_source_sha256": "a4d081095c19cc92c842c59a932c48267c54b9ecbff16d6ca48a8abeaa1ba1dc",
+  "ksp_deployment_state": "This revision has not been installed in the test game.",
   "archive_created": true,
-  "publication_authorized": "2026-10-30: user requested push of the reviewed Mengzhou IVA revision",
-  "source_archive_commit": "39993b243d8c1abdb98a56a9599f0500103a688b"
+  "working_source_baseline": "v0.4.0-dev",
+  "archive_evidence_scope": "Archive verified offline against the approved runtime files.",
+  "parachute_control": {
+    "mode": "player_assigned_stock_action_groups",
+    "iva_controls": "NAV custom action buttons 1-10",
+    "fixed_chute_groups": false,
+    "independent_chute_state_display": false
+  },
+  "offline_repair_verification": "KIU-Model/Mengzhou-IVA/versions/v0.4.1-dev/verification/repair_verification.json",
+  "validation_report": "KIU-Model/Mengzhou-IVA/versions/v0.4.1-dev/verification/review/index.html",
+  "source_archive_commit": "8aec364ff3ad2b06c719b308bb27301c68fdffb2"
 }
