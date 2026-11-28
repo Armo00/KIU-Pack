@@ -37,6 +37,8 @@ public partial class ConfigurableTank : PartModule, IPartMassModifier, IPartCost
     [KSPField] public string surfaceFirstTransform="surfaceFirst";
     [KSPField] public string surfaceMiddleTransform="surfaceMiddle";
     [KSPField] public string surfaceLastTransform="surfaceLast";
+    [KSPField] public string lowerSurfaceCycleTransforms="";
+    [KSPField] public string upperSurfaceCycleTransforms="";
     [KSPField] public string bodyNormalTransform="";
     [KSPField] public string baseNormalTextureURL="";
     [KSPField] public string extendedNormalTextureURL="";
@@ -96,6 +98,7 @@ public partial class ConfigurableTank : PartModule, IPartMassModifier, IPartCost
             try { handler(this); } catch(Exception e) { Debug.LogError("[ConfigurableTank] Dimension consumer failed: "+e); }
     }
     private Transform lower,upper,body,template,lowerTemplate,upperTemplate;
+    private string[] lowerSurfaceCycle,upperSurfaceCycle;
     private Renderer bodyNormalRenderer;
     private Texture originalBodyNormal,extendedBodyNormal;
     private Vector3 originalLower,originalUpper;
@@ -296,6 +299,9 @@ public partial class ConfigurableTank : PartModule, IPartMassModifier, IPartCost
     public void InitializeModel()
     {
         if(initialized)return;
+        bool useSurfaceCycles=!string.IsNullOrWhiteSpace(lowerSurfaceCycleTransforms)||!string.IsNullOrWhiteSpace(upperSurfaceCycleTransforms);
+        if(useSurfaceCycles&&(useTerminalSurfaceVariants||upperOnly||useFixedAnchorSpan))
+            throw new ArgumentException("Surface cycles require alternating tank extensions without terminal surface variants");
         if(useFixedAnchorSpan) { InitializeFixedAnchorSpan(); return; }
         if(segmentLength<=0||baseHeight<=0||bottomCapHeight<=0||mainBodyHeight<=0)
             throw new ArgumentException("Invalid modular tank dimensions in cfg");
@@ -310,6 +316,10 @@ public partial class ConfigurableTank : PartModule, IPartMassModifier, IPartCost
         template.gameObject.SetActive(false);
         upperTemplate.gameObject.SetActive(false);
         if(useTerminalSurfaceVariants){ValidateSurfaceVariants(lowerTemplate);if(upperTemplate!=lowerTemplate)ValidateSurfaceVariants(upperTemplate);}
+        if(useSurfaceCycles) {
+            lowerSurfaceCycle=ResolveSurfaceCycle(lowerTemplate,lowerSurfaceCycleTransforms);
+            upperSurfaceCycle=ResolveSurfaceCycle(upperTemplate,upperSurfaceCycleTransforms);
+        }
         InitializeBodyNormal();
         foreach(PartModule module in part.Modules)if(module.moduleName=="TweakScale")tweakScale=module;
         // Read the authored model scale from the prefab, never from a scaled clone.
@@ -360,6 +370,39 @@ public partial class ConfigurableTank : PartModule, IPartMassModifier, IPartCost
         string selected=spanCount==1?surfaceSingleTransform:spanIndex==0?surfaceFirstTransform:spanIndex==spanCount-1?surfaceLastTransform:surfaceMiddleTransform;
         foreach(Transform child in instance.GetComponentsInChildren<Transform>(true))
             if(child.name==surfaceSingleTransform||child.name==surfaceFirstTransform||child.name==surfaceMiddleTransform||child.name==surfaceLastTransform)
+                child.gameObject.SetActive(child.name==selected);
+    }
+    private static string[] ResolveSurfaceCycle(Transform source,string configuration)
+    {
+        if(string.IsNullOrWhiteSpace(configuration))return null;
+        string[] names=configuration.Split(',');
+        var phases=new Dictionary<string,Transform>(StringComparer.Ordinal);
+        for(int index=0;index<names.Length;index++) {
+            string name=names[index].Trim();
+            if(name.Length==0||phases.ContainsKey(name))
+                throw new ArgumentException("Surface cycle names must be non-empty and distinct in template "+source.name);
+            names[index]=name;
+            phases.Add(name,null);
+        }
+        foreach(Transform child in source.GetComponentsInChildren<Transform>(true)) {
+            Transform match;
+            if(child==source||!phases.TryGetValue(child.name,out match))continue;
+            if(match!=null)throw new ArgumentException("Duplicate surface cycle transform "+child.name+" in template "+source.name);
+            phases[child.name]=child;
+        }
+        foreach(string name in names) {
+            Transform phase=phases[name];
+            if(phase==null)throw new ArgumentException("Missing surface cycle transform "+name+" in template "+source.name);
+            for(Transform parent=phase.parent;parent!=source;parent=parent.parent)
+                if(phases.ContainsKey(parent.name))throw new ArgumentException("Nested surface cycle transform "+name+" in template "+source.name);
+        }
+        return names;
+    }
+    private static void SelectSurfaceCycle(GameObject instance,string[] cycle,int spanIndex)
+    {
+        string selected=cycle[spanIndex%cycle.Length];
+        foreach(Transform child in instance.GetComponentsInChildren<Transform>(true))
+            if(child!=instance.transform&&Array.IndexOf(cycle,child.name)>=0)
                 child.gameObject.SetActive(child.name==selected);
     }
     private void InitializeBodyNormal()
@@ -565,7 +608,10 @@ public partial class ConfigurableTank : PartModule, IPartMassModifier, IPartCost
             obj.transform.SetParent(source.parent,false);obj.transform.localRotation=source.localRotation;
             obj.transform.localScale=Vector3.one;
             obj.transform.localPosition=Vector3.up*(below?baseBottom+bottomCapHeight-(index+1)*segmentLength:baseBottom+bottomCapHeight+mainBodyHeight+index*segmentLength);
-            SelectSurfaceVariant(obj,below?low-1-index:index,below?low:high);
+            int spanIndex=below?low-1-index:index;
+            string[] cycle=below?lowerSurfaceCycle:upperSurfaceCycle;
+            if(cycle==null)SelectSurfaceVariant(obj,spanIndex,below?low:high);
+            else SelectSurfaceCycle(obj,cycle,spanIndex);
             StripExtensionColliders(obj);
             obj.SetActive(true);copies.Add(obj);
         }

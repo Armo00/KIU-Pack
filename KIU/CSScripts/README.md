@@ -189,6 +189,19 @@ clone: `surfaceSingle`, `surfaceFirst`, `surfaceMiddle`, or `surfaceLast` (names
 are configurable). Lower-end physical ordering is reversed. Leave this disabled
 for templates without those four groups.
 
+`lowerSurfaceCycleTransforms` and `upperSurfaceCycleTransforms` optionally
+select repeating visual groups for the corresponding alternating extension
+templates. Both fields default to empty and do not change legacy CFG behavior.
+Each non-empty field is a comma-separated, case-sensitive list of distinct
+descendant transform names in physical bottom-to-top order. The lower end starts
+at the bottom cap and the upper end starts at the main body; the list wraps back
+to its first group at the end. Each listed group must occur once in its template;
+groups cannot be nested inside one another. Put shared geometry and colliders
+outside these groups and keep their common parents active. Unlisted transforms
+retain their authored state. A blank field keeps the corresponding template's
+legacy behavior. Cycles cannot be combined with `useTerminalSurfaceVariants`,
+`upperOnly`, or `useFixedAnchorSpan`.
+
 Optional `bodyNormalTransform`, `baseNormalTextureURL` and
 `extendedNormalTextureURL` restore the original body normal when the upper end
 has no extensions and select the extended map otherwise. Both maps use raw
