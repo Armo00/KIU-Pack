@@ -36,7 +36,7 @@ RCS 默认与主发动机共用 UDMH/NTO。切换 MMH/NTO 或 Hydrazine 后，�
 
 ## 表面、缩放与依赖
 
-Default / Matte 只切换制造件：顶面硬件、底盖、发动机接口和独立支架。金箔/银箔保留自身反射与折痕。新公共贴图：Shared_CrumpledFoil_GoldSpec.v1.0.0、Shared_CrumpledFoil_SilverSpec.v1.0.0（各 1024²）、Shared_CrumpledFoil_NormalAG.v1.1.0（2048²）。另需 Shared_FlatNormal.v3.5.2、Shared_MatteSpec.v1.0.0，统一位于 GameData/KIU/Common/KIU_Common_texture。专用纹理为 1024²；4×4 PNG 仅为 MODEL 公共贴图重映射入口，不是最终箔材贴图。
+Armor Overhual 的 `finishTweak` 提供 Default / Matte，默认哑光。只切换顶面硬件、底盖、发动机接口和独立支架，金箔/银箔保留自身反射与折痕。新公共贴图：Shared_CrumpledFoil_GoldSpec.v1.0.0、Shared_CrumpledFoil_SilverSpec.v1.0.0（各 1024²）、Shared_CrumpledFoil_NormalAG.v1.1.0（2048²）。另需 Shared_FlatNormal.v3.5.2、Shared_MatteSpec.v1.0.0，统一位于 GameData/KIU/Common/KIU_Common_texture。专用纹理为 1024²；4×4 PNG 仅为 MODEL 公共贴图重映射入口，不是最终箔材贴图。
 
 本体和支架的 TweakScale 名义尺寸均为 3.8 m，装配时保持一致。原版 TweakScale 2.4.x 的 RF+B9 兼容使用当前 ConfigurableTank.dll 中的显式视觉开关放行；依赖环境已有 Harmony 2。YZ2 不添加 ConfigurableTank 模块，RF 与 TweakScale 仍各自负责容量/质量/缩放。真正改变燃料、体积、质量或节点的 B9 开关不会被放行。两版均通过 0.75／1.25／1 比例下的质量、容量、加注比例、节点、价格及存读档检查。当前 DLL 还为这两个 Part 显式启用 `KIURestoreScaledNodes`：修复原版飞行重载后的节点回退，调用原版节点计算而不移动零件。ConfigurableTank 自身的动态节点和功能性 B9 节点切换不使用此修复。RCS 保留所选 RF 配置的推力参数，不据缩放测试宣称各尺寸的姿控任务性能已重新平衡。
 

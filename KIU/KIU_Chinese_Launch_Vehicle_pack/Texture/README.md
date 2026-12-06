@@ -2,7 +2,7 @@
 
 Integrated on 2026-10-11 from the complete v3.5.7 texture package, which the user reported as fully tested. The 73 MU files and 150 local texture files retain their tested bytes. Public textures are referenced from `KIU/Common/KIU_Common_texture`, with 28 shared images reused rather than copied here.
 
-The 75 Part configurations now point directly to these models. Livery, serial, separation-cover, RealFuels and finish rules remain in `Compatibility/TextureRepair`; localized labels are in `Localization/TextureRepair.cfg`. B9PartSwitch and ModuleManager remain required for the tested switching behavior. The existing package's `KIUSeparationFuel.dll` is carried over unchanged into `KIU/Plugins`.
+The 75 Part configurations now point directly to these models. Livery, serial, separation-cover and RealFuels rules remain in `Compatibility/TextureRepair`, with labels in `Localization/TextureRepair.cfg`. Finish rules have moved to Armor Overhual's `finishTweak`; the frozen integration manifest still records the original v3.5.7 paths and hashes. B9PartSwitch and ModuleManager handle the switching behavior. The existing package's `KIUSeparationFuel.dll` is carried over unchanged into `KIU/Plugins`.
 
 When upgrading an installation, remove the old standalone `GameData/KIU_CZFamily` directory. Do not install the old texture addon alongside this integrated tree. Replace the old KIU installation so the retired models/textures do not remain as unused files; preserve unrelated user mods and files separately. Do not delete the shared library when removing one Part.
 

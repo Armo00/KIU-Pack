@@ -68,7 +68,8 @@ KSP 的 PNG 法线转换可能清空占位贴图名称。`Ref_EndRibs_Normal.png
 
 | 子目录 | 行为 |
 |---|---|
-| `B9PartSwitch` | 燃料箱涂装与三件的 Default Finish／Matte Finish 独立切换；支架始终为独立 Part |
+| `B9PartSwitch` | 燃料箱涂装切换；支架始终为独立 Part |
+| Armor Overhual `finishTweak` | 三件可独立切换表面处理，默认 Matte Finish |
 | `Stock` | 没有 B9 时使用 `ModulePartVariants` 切换涂装 |
 | `RealFuels` | 箱内液氢／液氧，支架内联氨；保留已验证的容量与 RCS 参数 |
 | `RO` | 真实尺寸及 `RSSROConfig` 标记 |

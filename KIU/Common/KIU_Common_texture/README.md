@@ -45,7 +45,7 @@ v3.5.0统一使用本页开头的新运行路径 `GameData/KIU/Common/KIU_Common
 
 ## Finish 高光控制图
 
-`Shared_MatteSpec.v1.0.0.png` 是 4×4、RGBA 四通道全零的控制数据，仅供 B9 Matte Finish 替换 Mapped Specular 材质的 `_SpecMap`。它没有图案，不用于 `_MainTex`，也不改变主色图透明度。CZ-8A 燃料箱／支架及 YF-20／YF-21 共用该文件；切回 Default 恢复原高光图。新增索引项 `MatteSpec` 记录其路径、哈希和消费者，原有公共图片不变。
+`Shared_MatteSpec.v1.0.0.png` 是 4×4、RGBA 四通道全零的控制数据，仅供 B9 Matte Finish 替换 Mapped Specular 材质的 `_SpecMap`。它没有图案，不用于 `_MainTex`，也不改变主色图透明度。开关及其部件清单统一由 Armor Overhual 的 `finishTweak` 管理，切回 Default Finish 可恢复原高光图。
 
 ## 2026-09-25 旧 CASC 退役
 
