@@ -2,7 +2,9 @@
 
 **2026-10-22 项目迁出覆盖要求：** CZ-16、从其拆出的 LaunchTower，以及 ReusableLunarLander / Axiom Lander，后续仅由 sibling ArmorPartPack 的 `cz-16`、`launch-tower`、`axiom-lander` 项目管理与归档；不再适用本文的 KIU-Model 归档、基线对齐或自动逐版提交规则。迁移已验证，KIU-Model 两个旧项目目录已移出当前工作树并保留本机恢复副本及 Git 历史。活动源通过 ArmorPartPack 的本机 `project_workspaces` 配置解析，不得用旧归档覆盖未归档活动工作；新仓库的正式归档须遵守用户直接授权规则。其他项目维持各自现行规则。详见 ArmorPartPack 的 `docs/MIGRATION_CZ16_LAUNCHTOWER_AXIOM_20261022.md`。
 
-规则编号：`KIU-MODEL-ARCHIVE`；规则版本：`1.4`；最新修订：2026-10-08。
+规则 `KIU-MODEL-ARCHIVE` · 版本 `1.5` · 2026-12-18 修订
+
+**KIU-Model 主分支只做快进同步。** 本地 `main` 跟踪 `origin/main`。所有新归档先在项目分支提交，未经明确授权留在本地。发布后把主工作区快进到远端，再核对提交号。具体操作见第 6.1 节。
 
 **2026-10-08 用户确认的覆盖要求：** 遵循 [MODEL_WORKFLOW_PRINCIPLES.md](MODEL_WORKFLOW_PRINCIPLES.md)。未认可方案的反馈修正属于同一工作迭代；不因可审阅或一次局部修改自动升版、出 HTML、归档或提交。完整成果通过审阅，或用户明确要求保留里程碑时才归档。完整版本集中提供 HTML，过程以图片配简短说明为主。
 
@@ -82,10 +84,10 @@ KIU-Model/
 2. **在项目工作区制作。** 原始输入和历史检查点保留；每次只处理本任务要求的部件。
 3. **形成完整归档内容。** 保存带版本号的 Blender，打包所需贴图；无法打包的依赖随版本放入 `resources/` 并改用相对路径。记录必要的插件和 Blender 版本。
 4. **完成对应级别检查。** 从保存的文件重新打开，检查主要场景、装配、材质/依赖；根据修改检查动画、几何或导出。区分未测、离线通过、KSP 原生通过。
-5. **同步到 KIU-Model。** 按项目版本复制，不移动或删除工作区原件；创建文件清单，检查文件与依赖齐全，验证归档副本能独立打开。
+5. **同步到 KIU-Model 项目分支。** 按第 6.1 节准备项目分支，在该分支的工作树中复制项目版本，保留工作区原件。创建文件清单，检查文件与依赖齐全，验证归档副本能独立打开。
 6. **更新 changelog 与保留窗口。** 遵循 KIU-Model 主规则，同时处理版本条目和最近 20 版目录。不先清理旧版来给一个未验证的新副本腾位置。
 7. **记录交付状态。** 只有归档核验成功，才将该版本标为“已归档”。若 KIU 更新先发生而归档受阻，明确记为“运行资源已更新、源归档待完成”，不能宣布整体交付完毕。
-8. **每版一次本地提交。** 核验通过后，暂存本版源、依赖、manifest 和该项目 changelog，并单独提交到 KIU-Model。多个待提交版本按版本顺序分别提交，不混成一次。检查暂存路径，避免夹带其他项目或其他任务的修改；提交后核对版本文件及清单已进入提交，并在本地任务记录或汇报中记录提交号。推送保持未执行。
+8. **每版一次本地提交。** 核验通过后，仅暂存本版源、依赖、manifest 和该项目 changelog，在 KIU-Model 项目分支按版本顺序逐版提交。核对提交中的路径、版本文件和清单，记录分支、版本及提交号。未获明确推送授权时保留分支，标记为“已在本地归档，未发布”。
 
 源版本归档流程不替代现有项目所要求的用户审阅、KSP 测试或运行资源更新流程。
 
@@ -105,6 +107,18 @@ KIU-Model/
 - 不覆盖其他任务的文件或 changelog。写入前重读项目最新状态；同项目归档串行执行，不同项目可以独立工作。
 - **每个已核验的 KIU-Model 归档版本必须单独进行一次本地 commit；不得自动 push、强推或改写历史。** 此持续授权只覆盖模型归档及直接相关记录，不自动扩大到 KIU-Pack-1 运行文件或其他任务。文件进入仓库目录、进入本地提交、推送到远端是三个不同状态，分别记录。
 - 当前 `local_workspace` 继续保持 Git 忽略；不要为了归档而把它整体纳入 KIU-Pack-1 的 Git。
+
+### 6.1 KIU-Model 主分支与发布流程
+
+以下命令仅适用于 KIU-Model。主工作区的 `main` 对应已发布版本，任何会话均不得在其上直接提交、执行 `cherry-pick` 或合入分叉历史。项目分支可以保留尚未获准推送的归档。
+
+1. **核对基线。** 运行 `git fetch --no-tags origin`、`git worktree list` 和 `git status -sb`。检查本项目已有的分支、待发布提交及第 4.1 节的模型版本。主工作区在 `main`、干净且仅落后时，执行 `git merge --ff-only origin/main`。保留其他会话的工作。远端不可达时记录未核实状态，保留本地成果。
+2. **隔离归档。** 从最新的 `origin/main` 为新项目版本开分支，例如 `git worktree add --no-track -b codex/tianwen-2-0.2.0 ../tw2-archive origin/main`。已有同项目待发布版本时先核对其依赖，避免重复归档或越过未发布的前置版本。逐版核验和提交，记录实际工作树位置。
+3. **只发布获准的提交。** 获得推送授权后再次 fetch。在发布工作树用 `git merge-base --is-ancestor origin/main HEAD` 确认可以快进，再检查 `git log --oneline origin/main..HEAD` 和 `git diff --name-status origin/main HEAD`。只在提交及路径均属本次授权时执行 `git push origin HEAD:refs/heads/main`。若远端已前进导致无法快进，从最新远端准备独立发布分支，只引入已授权且尚未发布的改动，复核后重试。禁止强推。
+4. **同步主工作区。** 推送成功后回到主工作区，再次 fetch。确认检出的是跟踪 `origin/main` 的 `main` 且工作区干净，执行 `git merge --ff-only origin/main`。不得把已发布的提交再复制回本地 `main`。若本地领先或已经分叉，保留原分支，比较两边独有提交及文件差异再处理，禁止直接重置、变基或覆盖他人改动。
+5. **回读确认。** 对照 `git ls-remote origin refs/heads/main`、`git rev-parse main` 和 `git rev-parse origin/main`。三个提交号应相同，`git rev-list --left-right --count main...origin/main` 应为 `0 0`，`git status --porcelain` 应为空。复查已发布的版本目录与 changelog。若主工作区暂时无法同步，分别记录远端发布和本地待同步状态，不将两者都标为完成。
+
+本机可在 KIU-Model 内用 `git config --local branch.main.mergeOptions --ff-only` 保护普通合并操作。此设置只影响当前克隆，仍须遵守分支提交与发布核验要求。
 
 ## 7. CZ-12B 首次归档
 
