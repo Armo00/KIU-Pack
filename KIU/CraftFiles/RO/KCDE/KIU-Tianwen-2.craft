@@ -1,6 +1,6 @@
 ship = Tianwen-2
 version = 1.12.3
-description = KCDE Tianwen-2. RealFuels Gen3. Deploy cradles before firing. Collect data before releasing the sample capsule.
+description = KCDE Tianwen-2. RealFuels Gen3. Stage 1: 490 N. Shut down, then deploy both cradles before stage 0 (LIPS pair). Collect data before releasing the sample capsule.
 type = VAB
 size = 3.55900002,3.33176589,3.33586264
 steamPublishedFileId = 0
@@ -1034,7 +1034,7 @@ PART
 	symMethod = Radial
 	autostrutMode = Off
 	rigidAttachment = False
-	istg = 0
+	istg = 1
 	resPri = 0
 	dstg = 0
 	sidx = 0
@@ -1270,7 +1270,7 @@ PART
 	symMethod = Radial
 	autostrutMode = Off
 	rigidAttachment = False
-	istg = -1
+	istg = 0
 	resPri = 0
 	dstg = 0
 	sidx = 0
@@ -1351,8 +1351,8 @@ PART
 		currentThrottle = 0
 		thrustPercentage = 100
 		manuallyOverridden = False
-		includeinDVCalcs = False
-		stagingEnabled = False
+		includeinDVCalcs = True
+		stagingEnabled = True
 		EVENTS
 		{
 		}
@@ -1593,7 +1593,7 @@ PART
 	symMethod = Radial
 	autostrutMode = Off
 	rigidAttachment = False
-	istg = -1
+	istg = 0
 	resPri = 0
 	dstg = 0
 	sidx = 0
@@ -1674,8 +1674,8 @@ PART
 		currentThrottle = 0
 		thrustPercentage = 100
 		manuallyOverridden = False
-		includeinDVCalcs = False
-		stagingEnabled = False
+		includeinDVCalcs = True
+		stagingEnabled = True
 		EVENTS
 		{
 		}
