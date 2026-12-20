@@ -1,0 +1,1440 @@
+ship = CSS Arm - Tianhe (Real)
+version = 1.12.3
+description = Dock a G1-equipped lab at the axial port. 1 grip, verify both latches, undock main, 3 left or 4 right (296 s). Verify side dock, undock grapple, 6 retract. 8 reverse, 7 forward. See KIU/docs/CSS-Robotics.md.
+type = VAB
+size = 6.52637768,19.386158,10.3530865
+steamPublishedFileId = 0
+persistentId = 3921585729
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Station
+OverrideDefault = False,False,False,False
+OverrideActionControl = 0,0,0,0
+OverrideAxisControl = 0,0,0,0
+OverrideGroupNames = ,,,
+PART
+{
+	part = KCHS.Tianhe.DZD_4292449864
+	partName = Part
+	persistentId = 3209024827
+	pos = 0,15,0
+	attPos = 0,0,0
+	attPos0 = 0,15,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.Tianhe.XZD_4292447016
+	link = KCHS.Tianhe.FWC_4292441070
+	attN = top,KCHS.Tianhe.XZD_4292447016
+	attN = bottom,KCHS.Tianhe.FWC_4292441070
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.XZD_4292447016
+	partName = Part
+	persistentId = 3162614042
+	pos = 0,20.3979664,0
+	attPos = 0,0,0
+	attPos0 = 0,5.3979664,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.Tianhe.JDC_4292445864
+	link = KCHS.Tianhe.SolarPanel.R_4292435236
+	link = KCHS.Tianhe.SolarPanel.L_4292432340
+	link = KCHS.Tianhe.antenna_4292418070
+	attN = top,KCHS.Tianhe.JDC_4292445864
+	attN = bottom,KCHS.Tianhe.DZD_4292449864
+	attN = 1,KCHS.Tianhe.SolarPanel.R_4292435236
+	attN = 2,KCHS.Tianhe.SolarPanel.L_4292432340
+	attN = Antenna,KCHS.Tianhe.antenna_4292418070
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.JDC_4292445864
+	partName = Part
+	persistentId = 74546406
+	pos = 0,24.1673088,0
+	attPos = 0,0,0
+	attPos0 = 0,3.7693424,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.Tianhe.DockingPort.Berthing_4292444240
+	link = KCHS.CSS.A1_4184173697
+	link = KCHS.Tianhe.DockingPort.Berthing_4292420550
+	link = KCHS.Tianhe.DockingPort.Berthing_4292420096
+	link = KCHS.Tianhe.DockingPort_4292419622
+	attN = top,KCHS.Tianhe.DockingPort.Berthing_4292444240
+	attN = bottom,KCHS.Tianhe.XZD_4292447016
+	attN = 1,KCHS.Tianhe.DockingPort.Berthing_4292420096
+	attN = 2,KCHS.Tianhe.DockingPort.Berthing_4292420550
+	attN = 3,KCHS.Tianhe.DockingPort_4292419622
+	attN = cssdrive,KCHS.CSS.A1_4184173697
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.DockingPort.Berthing_4292444240
+	partName = Part
+	persistentId = 2141713307
+	pos = 0,25.7185249,0
+	attPos = 0,0,0
+	attPos0 = 0,1.5512161,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.JDC_4292445864
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.CSS.A1_4184173697
+	partName = Part
+	persistentId = 4097886381
+	pos = 0,24.1673088,-2.62
+	attPos = 0,0,0
+	attPos0 = 0,0,-2.62
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.A2_1617706299
+	attN = bottom,KCHS.Tianhe.JDC_4292445864
+	attN = top,KCHS.CSS.A2_1617706299
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticRotationServo
+		isEnabled = True
+		persistentId = 1608001874
+		ACTIONS
+		{
+			ServoEngageLockAction
+			{
+				actionGroup = Custom09
+			}
+			ServoDisgageLockAction
+			{
+				actionGroup = Custom10
+			}
+		}
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+		ACTIONS
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		ACTIONS
+		{
+			TogglePlayAction
+			{
+				actionGroup = Custom03
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom04
+			}
+			SequenceForwardAction
+			{
+				actionGroup = Custom07
+			}
+			SequenceReverseAction
+			{
+				actionGroup = Custom08
+			}
+		}
+		displayName = CSS 90 L
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 296
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Forward
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 4097886381
+				moduleId = 1608001874
+				partNickName = A1 • Slew
+				rowIndex = 0
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.189189189 0 0 0
+					key = 0.253378378 2.486225895 116.198347107 116.198347107
+					key = 0.300675676 12.031680441 287.438016529 287.438016529
+					key = 0.364864865 32.968319559 287.438016529 287.438016529
+					key = 0.412162162 42.513774105 116.198347107 116.198347107
+					key = 0.476351351 45 0 0
+					key = 0.523648649 45 0 0
+					key = 0.587837838 47.486225895 116.198347107 116.198347107
+					key = 0.635135135 57.031680441 287.438016529 287.438016529
+					key = 0.699324324 77.968319559 287.438016529 287.438016529
+					key = 0.746621622 87.513774105 116.198347107 116.198347107
+					key = 0.810810811 90 0 0
+					key = 1 90 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 3568593477
+				moduleId = 2640890986
+				partNickName = A3 • Shoulder
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.02027027 0 0 0
+					key = 0.050675676 0.490909091 48.436363636 48.436363636
+					key = 0.070945946 2.127272727 113.018181818 113.018181818
+					key = 0.094594595 5.45993266 159.062626263 159.062626263
+					key = 0.101351351 6.54006734 159.062626263 159.062626263
+					key = 0.125 9.872727273 113.018181818 113.018181818
+					key = 0.14527027 11.509090909 48.436363636 48.436363636
+					key = 0.175675676 12 0 0
+					key = 0.824324324 12 0 0
+					key = 0.85472973 11.509090909 -48.436363636 -48.436363636
+					key = 0.875 9.872727273 -113.018181818 -113.018181818
+					key = 0.898648649 6.54006734 -159.062626263 -159.062626263
+					key = 0.905405405 5.45993266 -159.062626263 -159.062626263
+					key = 0.929054054 2.127272727 -113.018181818 -113.018181818
+					key = 0.949324324 0.490909091 -48.436363636 -48.436363636
+					key = 0.97972973 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 4031074125
+				moduleId = 1541254834
+				partNickName = A4 • Elbow
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.02027027 0 0 0
+					key = 0.050675676 -0.981818182 -96.872727273 -96.872727273
+					key = 0.070945946 -4.254545455 -226.036363636 -226.036363636
+					key = 0.094594595 -10.91986532 -318.125252525 -318.125252525
+					key = 0.101351351 -13.08013468 -318.125252525 -318.125252525
+					key = 0.125 -19.745454545 -226.036363636 -226.036363636
+					key = 0.14527027 -23.018181818 -96.872727273 -96.872727273
+					key = 0.175675676 -24 0 0
+					key = 0.824324324 -24 0 0
+					key = 0.85472973 -23.018181818 96.872727273 96.872727273
+					key = 0.875 -19.745454545 226.036363636 226.036363636
+					key = 0.898648649 -13.08013468 318.125252525 318.125252525
+					key = 0.905405405 -10.91986532 318.125252525 318.125252525
+					key = 0.929054054 -4.254545455 226.036363636 226.036363636
+					key = 0.949324324 -0.981818182 96.872727273 96.872727273
+					key = 0.97972973 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1270346940
+				moduleId = 3761182019
+				partNickName = A5 • Wrist
+				rowIndex = 3
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.02027027 0 0 0
+					key = 0.050675676 0.490909091 48.436363636 48.436363636
+					key = 0.070945946 2.127272727 113.018181818 113.018181818
+					key = 0.094594595 5.45993266 159.062626263 159.062626263
+					key = 0.101351351 6.54006734 159.062626263 159.062626263
+					key = 0.125 9.872727273 113.018181818 113.018181818
+					key = 0.14527027 11.509090909 48.436363636 48.436363636
+					key = 0.175675676 12 0 0
+					key = 0.824324324 12 0 0
+					key = 0.85472973 11.509090909 -48.436363636 -48.436363636
+					key = 0.875 9.872727273 -113.018181818 -113.018181818
+					key = 0.898648649 6.54006734 -159.062626263 -159.062626263
+					key = 0.905405405 5.45993266 -159.062626263 -159.062626263
+					key = 0.929054054 2.127272727 -113.018181818 -113.018181818
+					key = 0.949324324 0.490909091 -48.436363636 -48.436363636
+					key = 0.97972973 0 0 0
+					key = 1 0 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCHS.CSS.A2_1617706299
+	partName = Part
+	persistentId = 2619864962
+	pos = 0.44,24.1673088,-3.872
+	attPos = 0,0,0
+	attPos0 = 0.44,0,-1.252
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.A3_392891821
+	attN = bottom,KCHS.CSS.A1_4184173697
+	attN = top,KCHS.CSS.A3_392891821
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.CSS.A3_392891821
+	partName = Part
+	persistentId = 3568593477
+	pos = 0,24.1673088,-3.872
+	attPos = 0,0,0
+	attPos0 = -0.44,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.A4_2299500558
+	attN = bottom,KCHS.CSS.A2_1617706299
+	attN = top,KCHS.CSS.A4_2299500558
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticRotationServo
+		isEnabled = True
+		persistentId = 2640890986
+		ACTIONS
+		{
+			MaximumAngleAction
+			{
+				actionGroup = Custom02
+			}
+			MinimumAngleAction
+			{
+				actionGroup = Custom05
+			}
+			ServoEngageLockAction
+			{
+				actionGroup = Custom09
+			}
+			ServoDisgageLockAction
+			{
+				actionGroup = Custom10
+			}
+		}
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+		ACTIONS
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		ACTIONS
+		{
+			TogglePlayAction
+			{
+				actionGroup = Custom04
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom03
+			}
+			SequenceForwardAction
+			{
+				actionGroup = Custom07
+			}
+			SequenceReverseAction
+			{
+				actionGroup = Custom08
+			}
+		}
+		displayName = CSS 90 R
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 296
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Forward
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 4097886381
+				moduleId = 1608001874
+				partNickName = A1 • Slew
+				rowIndex = 0
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.189189189 0 0 0
+					key = 0.253378378 -2.486225895 -116.198347107 -116.198347107
+					key = 0.300675676 -12.031680441 -287.438016529 -287.438016529
+					key = 0.364864865 -32.968319559 -287.438016529 -287.438016529
+					key = 0.412162162 -42.513774105 -116.198347107 -116.198347107
+					key = 0.476351351 -45 0 0
+					key = 0.523648649 -45 0 0
+					key = 0.587837838 -47.486225895 -116.198347107 -116.198347107
+					key = 0.635135135 -57.031680441 -287.438016529 -287.438016529
+					key = 0.699324324 -77.968319559 -287.438016529 -287.438016529
+					key = 0.746621622 -87.513774105 -116.198347107 -116.198347107
+					key = 0.810810811 -90 0 0
+					key = 1 -90 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 3568593477
+				moduleId = 2640890986
+				partNickName = A3 • Shoulder
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.02027027 0 0 0
+					key = 0.050675676 0.490909091 48.436363636 48.436363636
+					key = 0.070945946 2.127272727 113.018181818 113.018181818
+					key = 0.094594595 5.45993266 159.062626263 159.062626263
+					key = 0.101351351 6.54006734 159.062626263 159.062626263
+					key = 0.125 9.872727273 113.018181818 113.018181818
+					key = 0.14527027 11.509090909 48.436363636 48.436363636
+					key = 0.175675676 12 0 0
+					key = 0.824324324 12 0 0
+					key = 0.85472973 11.509090909 -48.436363636 -48.436363636
+					key = 0.875 9.872727273 -113.018181818 -113.018181818
+					key = 0.898648649 6.54006734 -159.062626263 -159.062626263
+					key = 0.905405405 5.45993266 -159.062626263 -159.062626263
+					key = 0.929054054 2.127272727 -113.018181818 -113.018181818
+					key = 0.949324324 0.490909091 -48.436363636 -48.436363636
+					key = 0.97972973 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 4031074125
+				moduleId = 1541254834
+				partNickName = A4 • Elbow
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.02027027 0 0 0
+					key = 0.050675676 -0.981818182 -96.872727273 -96.872727273
+					key = 0.070945946 -4.254545455 -226.036363636 -226.036363636
+					key = 0.094594595 -10.91986532 -318.125252525 -318.125252525
+					key = 0.101351351 -13.08013468 -318.125252525 -318.125252525
+					key = 0.125 -19.745454545 -226.036363636 -226.036363636
+					key = 0.14527027 -23.018181818 -96.872727273 -96.872727273
+					key = 0.175675676 -24 0 0
+					key = 0.824324324 -24 0 0
+					key = 0.85472973 -23.018181818 96.872727273 96.872727273
+					key = 0.875 -19.745454545 226.036363636 226.036363636
+					key = 0.898648649 -13.08013468 318.125252525 318.125252525
+					key = 0.905405405 -10.91986532 318.125252525 318.125252525
+					key = 0.929054054 -4.254545455 226.036363636 226.036363636
+					key = 0.949324324 -0.981818182 96.872727273 96.872727273
+					key = 0.97972973 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1270346940
+				moduleId = 3761182019
+				partNickName = A5 • Wrist
+				rowIndex = 3
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.02027027 0 0 0
+					key = 0.050675676 0.490909091 48.436363636 48.436363636
+					key = 0.070945946 2.127272727 113.018181818 113.018181818
+					key = 0.094594595 5.45993266 159.062626263 159.062626263
+					key = 0.101351351 6.54006734 159.062626263 159.062626263
+					key = 0.125 9.872727273 113.018181818 113.018181818
+					key = 0.14527027 11.509090909 48.436363636 48.436363636
+					key = 0.175675676 12 0 0
+					key = 0.824324324 12 0 0
+					key = 0.85472973 11.509090909 -48.436363636 -48.436363636
+					key = 0.875 9.872727273 -113.018181818 -113.018181818
+					key = 0.898648649 6.54006734 -159.062626263 -159.062626263
+					key = 0.905405405 5.45993266 -159.062626263 -159.062626263
+					key = 0.929054054 2.127272727 -113.018181818 -113.018181818
+					key = 0.949324324 0.490909091 -48.436363636 -48.436363636
+					key = 0.97972973 0 0 0
+					key = 1 0 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCHS.CSS.A4_2299500558
+	partName = Part
+	persistentId = 4031074125
+	pos = 0,26.08251575,-6.943869518
+	attPos = 0,0,0
+	attPos0 = 0,1.91520695,-3.071869518
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.A5_4261980312
+	attN = bottom,KCHS.CSS.A3_392891821
+	attN = top,KCHS.CSS.A5_4261980312
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticRotationServo
+		isEnabled = True
+		persistentId = 1541254834
+		ACTIONS
+		{
+			MinimumAngleAction
+			{
+				actionGroup = Custom02
+			}
+			MaximumAngleAction
+			{
+				actionGroup = Custom05
+			}
+			ServoEngageLockAction
+			{
+				actionGroup = Custom09
+			}
+			ServoDisgageLockAction
+			{
+				actionGroup = Custom10
+			}
+		}
+	}
+}
+PART
+{
+	part = KCHS.CSS.A5_4261980312
+	partName = Part
+	persistentId = 1270346940
+	pos = 0,27.9977227,-3.872
+	attPos = 0,0,0
+	attPos0 = 0,1.91520695,3.071869518
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.A6_1728182562
+	attN = bottom,KCHS.CSS.A4_2299500558
+	attN = top,KCHS.CSS.A6_1728182562
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticRotationServo
+		isEnabled = True
+		persistentId = 3761182019
+		ACTIONS
+		{
+			MaximumAngleAction
+			{
+				actionGroup = Custom02
+			}
+			MinimumAngleAction
+			{
+				actionGroup = Custom05
+			}
+			ServoEngageLockAction
+			{
+				actionGroup = Custom09
+			}
+			ServoDisgageLockAction
+			{
+				actionGroup = Custom10
+			}
+		}
+	}
+}
+PART
+{
+	part = KCHS.CSS.A6_1728182562
+	partName = Part
+	persistentId = 2362655741
+	pos = 0.44,27.9977227,-3.872
+	attPos = 0,0,0
+	attPos0 = 0.44,0,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.A7_268880308
+	attN = bottom,KCHS.CSS.A5_4261980312
+	attN = top,KCHS.CSS.A7_268880308
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.CSS.A7_268880308
+	partName = Part
+	persistentId = 3424992116
+	pos = 0,27.9977227,-3.325
+	attPos = 0,0,0
+	attPos0 = -0.44,0,0.547
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.Contact_2212487076
+	attN = bottom,KCHS.CSS.A6_1728182562
+	attN = top,KCHS.CSS.Contact_2212487076
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.CSS.Contact_2212487076
+	partName = Part
+	persistentId = 1706842512
+	pos = -0.01849,27.9977227,-3.08
+	attPos = 0,0,0
+	attPos0 = -0.01849,0,0.245
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.CSS.LEE_226075625
+	attN = bottom,KCHS.CSS.A7_268880308
+	attN = top,KCHS.CSS.LEE_226075625
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticServoPiston
+		isEnabled = True
+		ACTIONS
+		{
+			ExtendPistonAction
+			{
+				actionGroup = Custom01
+			}
+			RetractPistonAction
+			{
+				actionGroup = Custom06
+			}
+			ServoEngageLockAction
+			{
+				actionGroup = Custom09
+			}
+			ServoDisgageLockAction
+			{
+				actionGroup = Custom10
+			}
+		}
+	}
+}
+PART
+{
+	part = KCHS.CSS.LEE_226075625
+	partName = Part
+	persistentId = 761361450
+	pos = -0.01849,27.9977227,-2.74
+	attPos = 0,0,0
+	attPos0 = 0,0,0.34
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.CSS.Contact_2212487076
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDockingNode
+		isEnabled = True
+		ACTIONS
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleAnimateGeneric
+		isEnabled = True
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = Custom01, Custom06
+			}
+		}
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.DockingPort.Berthing_4292420550
+	partName = Part
+	persistentId = 1674688168
+	pos = -1.55121684,24.1673088,0
+	attPos = 0,0,0
+	attPos0 = -1.55121684,0,0
+	rot = 0,0,0.707106829,0.707106829
+	attRot = 0,0,0.707106829,0.707106829
+	attRot0 = 0,0,0.707106829,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.JDC_4292445864
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.DockingPort.Berthing_4292420096
+	partName = Part
+	persistentId = 550280826
+	pos = 1.55121684,24.1673088,0
+	attPos = 0,0,0
+	attPos0 = 1.55121684,0,0
+	rot = 0,0,-0.707106829,0.707106829
+	attRot = 0,0,-0.707106829,0.707106829
+	attRot0 = 0,0,-0.707106829,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.JDC_4292445864
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.DockingPort_4292419622
+	partName = Part
+	persistentId = 3199017589
+	pos = 0,24.1673088,1.55121696
+	attPos = 0,0,0
+	attPos0 = 0,0,1.55121696
+	rot = 0.707106829,0,0,0.707106829
+	attRot = 0.707106829,0,0,0.707106829
+	attRot0 = 0.707106829,0,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.JDC_4292445864
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.SolarPanel.R_4292435236
+	partName = Part
+	persistentId = 1090172100
+	pos = 1.20810544,18.5644665,0
+	attPos = 0,0,0
+	attPos0 = 1.20810544,-1.8334999,0
+	rot = 0,-0.707106829,0.707106829,0
+	attRot = 0,-0.707106829,0.707106829,0
+	attRot0 = 0,-0.707106829,0.707106829,0
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.XZD_4292447016
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.SolarPanel.L_4292432340
+	partName = Part
+	persistentId = 2682579802
+	pos = -1.20810544,18.5644665,0
+	attPos = 0,0,0
+	attPos0 = -1.20810544,-1.8334999,0
+	rot = 0.707106829,0,0,0.707106829
+	attRot = 0.707106829,0,0,0.707106829
+	attRot0 = 0.707106829,0,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.XZD_4292447016
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.antenna_4292418070
+	partName = Part
+	persistentId = 3227077433
+	pos = 0,19.470665,-1.31359351
+	attPos = 0,0,0
+	attPos0 = 0,-0.9273014,-1.31359351
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.XZD_4292447016
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.FWC_4292441070
+	partName = Part
+	persistentId = 3092124776
+	pos = 0,11.0343103,-0.051927
+	attPos = 0,0,0
+	attPos0 = 0,-3.9656897,-0.051927
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.LHT.100_4292423998
+	link = KCHS.LHT.100_4292423246
+	link = KCHS.LHT.100_4292421532
+	link = KCHS.LHT.100_4292421104
+	link = KCHS.Tianhe.DockingPort_4292418444
+	attN = top,KCHS.Tianhe.DZD_4292449864
+	attN = 1,KCHS.Tianhe.DockingPort_4292418444
+	attN = KHT1,KCHS.LHT.100_4292421532
+	attN = KHT2,KCHS.LHT.100_4292421104
+	attN = KHT3,KCHS.LHT.100_4292423998
+	attN = KHT4,KCHS.LHT.100_4292423246
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LHT.100_4292423998
+	partName = Part
+	persistentId = 776427781
+	pos = 0.222516596,9.99445915,-2.07246304
+	attPos = 0,0,0
+	attPos0 = 0.222516596,-1.03985115,-2.02053604
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,KCHS.Tianhe.FWC_4292441070
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LHT.100_4292423246
+	partName = Part
+	persistentId = 1879369134
+	pos = -0.222516596,9.99445915,-2.07246304
+	attPos = 0,0,0
+	attPos0 = -0.222516596,-1.03985115,-2.02053604
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,KCHS.Tianhe.FWC_4292441070
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LHT.100_4292421532
+	partName = Part
+	persistentId = 2540595582
+	pos = 0.222516596,9.99445915,1.96860898
+	attPos = 0,0,0
+	attPos0 = 0.222516596,-1.03985115,2.02053598
+	rot = 0,-1,0,0
+	attRot = 0,-1,0,0
+	attRot0 = 0,-1,0,0
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,KCHS.Tianhe.FWC_4292441070
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LHT.100_4292421104
+	partName = Part
+	persistentId = 1378432852
+	pos = -0.222516596,9.99445915,1.96860898
+	attPos = 0,0,0
+	attPos0 = -0.222516596,-1.03985115,2.02053598
+	rot = 0,-1,0,0
+	attRot = 0,-1,0,0
+	attRot0 = 0,-1,0,0
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,KCHS.Tianhe.FWC_4292441070
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.Tianhe.DockingPort_4292418444
+	partName = Part
+	persistentId = 3131872205
+	pos = 0,9.24334145,-0.051927
+	attPos = 0,0,0
+	attPos0 = 0,-1.79096885,0
+	rot = 1,0,0,0
+	attRot = 1,0,0,0
+	attRot0 = 1,0,0,0
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.Tianhe.FWC_4292441070
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}

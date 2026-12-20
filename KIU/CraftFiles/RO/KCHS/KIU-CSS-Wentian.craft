@@ -1,0 +1,513 @@
+ship = CSS Wentian G1 (Real)
+version = 1.12.3
+description = Point the grapple fixture at the arm side of Tianhe before docking. Leave the wings folded. Verify the G1/W2 link before releasing the axial port.
+type = VAB
+size = 6.25661564,18.5264835,6.25929403
+steamPublishedFileId = 0
+persistentId = 1297702879
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Ship
+OverrideDefault = False,False,False,False
+OverrideActionControl = 0,0,0,0
+OverrideAxisControl = 0,0,0,0
+OverrideGroupNames = ,,,
+PART
+{
+	part = KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	partName = Part
+	persistentId = 2969075270
+	pos = 0,15,0
+	attPos = 0,0,0
+	attPos0 = 0,15,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	link = KCHS.LaboratoryCabinModule.DockingPort.Berthing_4291360592
+	link = KCHS.CSS.Grapple_1532598139
+	attN = top,KCHS.LaboratoryCabinModule.DockingPort.Berthing_4291360592
+	attN = bottom,KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	attN = cssgrip,KCHS.CSS.Grapple_1532598139
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleFuelTanks
+		isEnabled = True
+		type = ServiceModule
+		utilization = 86
+		mass = 0
+		_numberOfAddedMLILayers = 0
+		stagingEnabled = True
+		volume = 2500
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		TANK
+		{
+			name = NTO
+			note = (pressurized)
+			utilization = 1
+			mass = 8.09999983E-05
+			cost = 0
+			loss_rate = 0
+			temperature = 300
+			fillable = True
+			techRequired = 
+			amount = 1250.4959678649902
+			maxAmount = 1250.4959678649902
+		}
+		TANK
+		{
+			name = MMH
+			note = (pressurized)
+			utilization = 1
+			mass = 8.09999983E-05
+			cost = 0
+			loss_rate = 0
+			temperature = 300
+			fillable = True
+			techRequired = 
+			amount = 1245.5040321350098
+			maxAmount = 1245.5040321350098
+		}
+		TANK
+		{
+			name = ElectricCharge
+			note = (pressurized)
+			utilization = 1000
+			mass = 0.00288999989
+			cost = 0
+			loss_rate = 0
+			temperature = 300
+			fillable = True
+			techRequired = 
+			amount = 4000
+			maxAmount = 4000
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = ElectricCharge
+		amount = 4000
+		maxAmount = 4000
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+	RESOURCE
+	{
+		name = MMH
+		amount = 1245.5040321350098
+		maxAmount = 1245.5040321350098
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+	RESOURCE
+	{
+		name = NTO
+		amount = 1250.4959678649902
+		maxAmount = 1250.4959678649902
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	partName = Part
+	persistentId = 3026647114
+	pos = 0,8.6492796,0
+	attPos = 0,0,0
+	attPos0 = 0,-6.3507204,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.LaboratoryCabinModule.XJXB_4291382420
+	link = KCHS.LaboratoryCabinModule.FWC_4291368646
+	attN = top,KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	attN = bottom,KCHS.LaboratoryCabinModule.FWC_4291368646
+	attN = XJXBDJK,KCHS.LaboratoryCabinModule.XJXB_4291382420
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.XJXB_4291382420
+	partName = Part
+	persistentId = 3003512102
+	pos = -1.538501837,8.6492805,1.051750728
+	attPos = 0,0,0
+	attPos0 = -1.538501837,0.0000009,1.051750728
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = XJXBDJK,KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.FWC_4291368646
+	partName = Part
+	persistentId = 2614853914
+	pos = 0,5.3993397,0
+	attPos = 0,0,0
+	attPos0 = 0,-3.2499399,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.LaboratoryCabinModule.antenna_4291361920
+	link = KCHS.LaboratoryCabinModule.SP_4293253324
+	attN = top,KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	attN = bottom,KCHS.LaboratoryCabinModule.SP_4293253324
+	attN = Node1,KCHS.LaboratoryCabinModule.antenna_4291361920
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleFuelTanks
+		isEnabled = True
+		type = ServiceModule
+		utilization = 86
+		mass = 0
+		_numberOfAddedMLILayers = 0
+		stagingEnabled = True
+		volume = 3000
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		TANK
+		{
+			name = NTO
+			note = (pressurized)
+			utilization = 1
+			mass = 8.09999983E-05
+			cost = 0
+			loss_rate = 0
+			temperature = 300
+			fillable = True
+			techRequired = 
+			amount = 1500.4949614405632
+			maxAmount = 1500.4949614405632
+		}
+		TANK
+		{
+			name = MMH
+			note = (pressurized)
+			utilization = 1
+			mass = 8.09999983E-05
+			cost = 0
+			loss_rate = 0
+			temperature = 300
+			fillable = True
+			techRequired = 
+			amount = 1494.5050385594368
+			maxAmount = 1494.5050385594368
+		}
+		TANK
+		{
+			name = ElectricCharge
+			note = (pressurized)
+			utilization = 1000
+			mass = 0.00288999989
+			cost = 0
+			loss_rate = 0
+			temperature = 300
+			fillable = True
+			techRequired = 
+			amount = 5000
+			maxAmount = 5000
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = ElectricCharge
+		amount = 5000
+		maxAmount = 5000
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+	RESOURCE
+	{
+		name = MMH
+		amount = 1494.5050385594368
+		maxAmount = 1494.5050385594368
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+	RESOURCE
+	{
+		name = NTO
+		amount = 1500.4949614405632
+		maxAmount = 1500.4949614405632
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.antenna_4291361920
+	partName = Part
+	persistentId = 3842432140
+	pos = 0.429225947,5.4172239,-1.035725162
+	attPos = 0,0,0
+	attPos0 = 0.429225947,0.0178842,-1.035725162
+	rot = -0.090456806,-0.192848489,0.000000029,0.977050185
+	attRot = -0.090456806,-0.192848489,0.000000029,0.977050185
+	attRot0 = -0.090456806,-0.192848489,0.000000029,0.977050185
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = TXJD,KCHS.LaboratoryCabinModule.FWC_4291368646
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.SP_4293253324
+	partName = Part
+	persistentId = 1010952278
+	pos = 0,2.20799922,0
+	attPos = 0,0,0
+	attPos0 = 0,-3.19134048,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,KCHS.LaboratoryCabinModule.FWC_4291368646
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.DockingPort.Berthing_4291360592
+	partName = Part
+	persistentId = 2478644686
+	pos = 0,20.0124817,0
+	attPos = 0,0,0
+	attPos0 = 0,5.0124817,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.CSS.Grapple_1532598139
+	partName = Part
+	persistentId = 2988480074
+	pos = 0.01849,18.07773,-2.25
+	attPos = 0,0,0
+	attPos0 = 0.01849,3.07773,-2.25
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}

@@ -1,0 +1,323 @@
+ship = CSS Wentian G1 (Stock)
+version = 1.12.3
+description = Point the grapple fixture at the arm side of Tianhe before docking. Leave the wings folded. Verify the G1/W2 link before releasing the axial port.
+type = VAB
+size = 3.75396919,11.0950832,3.75557661
+steamPublishedFileId = 0
+persistentId = 964792805
+rot = 0,0,0,1
+missionFlag = Squad/Flags/default
+vesselType = Ship
+OverrideDefault = False,False,False,False
+OverrideActionControl = 0,0,0,0
+OverrideAxisControl = 0,0,0,0
+OverrideGroupNames = ,,,
+PART
+{
+	part = KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	partName = Part
+	persistentId = 2969075270
+	pos = 0,9,0
+	attPos = 0,0,0
+	attPos0 = 0,9,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	link = KCHS.LaboratoryCabinModule.DockingPort.Berthing_4291360592
+	link = KCHS.CSS.Grapple_1532598139
+	attN = top,KCHS.LaboratoryCabinModule.DockingPort.Berthing_4291360592
+	attN = bottom,KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	attN = cssgrip,KCHS.CSS.Grapple_1532598139
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	partName = Part
+	persistentId = 3026647114
+	pos = 0,5.18956776,0
+	attPos = 0,0,0
+	attPos0 = 0,-3.81043224,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.LaboratoryCabinModule.XJXB_4291382420
+	link = KCHS.LaboratoryCabinModule.FWC_4291368646
+	attN = top,KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	attN = bottom,KCHS.LaboratoryCabinModule.FWC_4291368646
+	attN = XJXBDJK,KCHS.LaboratoryCabinModule.XJXB_4291382420
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.XJXB_4291382420
+	partName = Part
+	persistentId = 3003512102
+	pos = -0.923101102,5.1895683,0.631050437
+	attPos = 0,0,0
+	attPos0 = -0.923101102,0.00000054,0.631050437
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = XJXBDJK,KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.FWC_4291368646
+	partName = Part
+	persistentId = 2614853914
+	pos = 0,3.23960382,0
+	attPos = 0,0,0
+	attPos0 = 0,-1.94996394,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCHS.LaboratoryCabinModule.antenna_4291361920
+	link = KCHS.LaboratoryCabinModule.SP_4293253324
+	attN = top,KCHS.LaboratoryCabinModule.WENTIAN.XZD_4291385044
+	attN = bottom,KCHS.LaboratoryCabinModule.SP_4293253324
+	attN = Node1,KCHS.LaboratoryCabinModule.antenna_4291361920
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.antenna_4291361920
+	partName = Part
+	persistentId = 3842432140
+	pos = 0.257535568,3.25033434,-0.621435097
+	attPos = 0,0,0
+	attPos0 = 0.257535568,0.01073052,-0.621435097
+	rot = -0.090456806,-0.192848489,0.000000029,0.977050185
+	attRot = -0.090456806,-0.192848489,0.000000029,0.977050185
+	attRot0 = -0.090456806,-0.192848489,0.000000029,0.977050185
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = TXJD,KCHS.LaboratoryCabinModule.FWC_4291368646
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.SP_4293253324
+	partName = Part
+	persistentId = 1010952278
+	pos = 0,1.324799532,0
+	attPos = 0,0,0
+	attPos0 = 0,-1.914804288,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = top,KCHS.LaboratoryCabinModule.FWC_4291368646
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.LaboratoryCabinModule.DockingPort.Berthing_4291360592
+	partName = Part
+	persistentId = 2478644686
+	pos = 0,11.99646033,0
+	attPos = 0,0,0
+	attPos0 = 0,2.99646033,0
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
+PART
+{
+	part = KCHS.CSS.Grapple_1532598139
+	partName = Part
+	persistentId = 2988480074
+	pos = 0.011094,10.846638,-1.35
+	attPos = 0,0,0
+	attPos0 = 0.011094,1.846638,-1.35
+	rot = 0,0,0,1
+	attRot = 0,0,0,1
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = 0
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = bottom,KCHS.LaboratoryCabinModule.Wentian.DZD_4291395598
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+}
