@@ -1,9 +1,9 @@
 {
   "project": "CZ-10B",
-  "version": "1.0.4",
-  "status": "栅格舵更新为深钛灰，KSP 验证材质与展开、收拢通过。",
-  "baseline_runtime_commit": "6753a833df180f216cf64cdb6db97cb8a29845b4",
-  "baseline_archive": "CZ-10B/v1.0.0-final",
+  "version": "1.0.5",
+  "status": "YF-219E 三种构型与兼容模型精修，新增喷管热发光。",
+  "baseline_runtime_commit": "8dfedbc24379f798aa8266ffdb02eb7f13ca2202",
+  "baseline_archive": "CZ-10B/versions/v1.0.4",
   "changes": [
     "全套Part脏污与材质统一",
     "二级龙纹与logo边缘清晰度",
@@ -19,31 +19,11 @@
   ],
   "working_sources": [
     {
-      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_1.0.2_WORKING.blend",
-      "sha256": "8e3175c035c7bd47bdf950fa92ecf58edb04ceba461abc1423431895c008df16"
-    },
-    {
-      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_Base_1.0.2_WORKING.blend",
-      "sha256": "e0a70cfeb791b5cd24aa45d5d32253266ab209e81d9199cd8287a220c1f20422"
-    },
-    {
-      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_Interfaces_1.0.2_WORKING.blend",
-      "sha256": "b79ab1e82423ca02b323da3220270c681240deb27e7209ebffe9ea978e70e430"
-    },
-    {
-      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_NineBay_1.0.2_WORKING.blend",
-      "sha256": "66d2ec42b1479b205b1a8d39a3e5fafe8647620ab9494338a55920055b07904f"
-    },
-    {
-      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/YF219E_PumpAfter_1.0.2_RIG.blend",
-      "sha256": "78fb178914b2e1d36567228ac258847536b376ece3c7633f2d6f4bcec271554f"
-    },
-    {
-      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/YF219E_PumpAfter_1.0.2_WORKING.blend",
-      "sha256": "1fedd4501310dc8891d1485e44156ce676fcc280482696001cfdababf3ff2980"
+      "path": "CZ-10B/versions/v1.0.5/CZ10B_1.0.5.blend",
+      "sha256": "10d842ca6d7d0222da388dd92484c9920a3459ee366a9075f3ecda7c8ef0c15e"
     }
   ],
-  "source_archive_status": "Current editable1.0.2 working sources retained for review;1.0.0-final archive unchanged",
+  "source_archive_status": "1.0.5",
   "default_orientation": {
     "rocket_model_unity_y_degrees": 45,
     "launch_erector_model_unity_y_degrees": 180,
@@ -60,12 +40,8 @@
     "Shared_CHN.v1.0.0.dds",
     "Shared_ChinaRocketText.v1.0.1.dds"
   ],
-  "validation_state": {
-    "offline": "passed",
-    "native_latest_candidate": "passed A for unchanged affected parts; C for final interior-only adapter",
-    "native_pending": []
-  },
-  "source_archive": "unchanged; working1.0.1 awaiting review",
+  "validation_state": "KSP 1.12.3 (isolated): three B9 modes on a restrained test stand. Non-B9 fallback inspected offline only.",
+  "source_archive": "CZ-10B/versions/v1.0.5/CZ10B_1.0.5.blend",
   "previous_native_verification": {
     "report": "local_workspace/CZ-10B/working/refinement_1.0.1/Report.html",
     "record": "local_workspace/CZ-10B/working/refinement_1.0.1/checks/final_verification101.json",
@@ -122,10 +98,15 @@
     "海平面喷管 TVC 环仅调整伸入喷管内壁的顶点；外轮廓及真空分支不改。"
   ],
   "verification": {
-    "passed": true,
-    "stage": "offline",
-    "native_retested": false,
-    "record": "local_workspace/CZ-10B/working/refinement_1.0.2/review/interstage_fin_cleanup_20261030/verified.json"
+    "stage": "KSP 1.12.3",
+    "scope": [
+      "SeaLevel",
+      "Stage2Temporary",
+      "Vacuum"
+    ],
+    "restrained_stand": true,
+    "unrestrained_flight_verified": false,
+    "limits": "Unrestrained preliminary Stage2Temporary flame-out unresolved. No flight qualification."
   },
   "changes_102": [
     "YF-219E 海平面泵后摆版本",
@@ -640,5 +621,54 @@
     "reference": "Grid Fin L Titanium",
     "native_check": "KSP VAB material, deploy and retract passed",
     "default_control_check": "Stock Mk1-3 and Stage 1 agree in the zero-roll test craft"
-  }
+  },
+  "verification_104_baseline": {
+    "passed": true,
+    "stage": "offline",
+    "native_retested": false,
+    "record": "local_workspace/CZ-10B/working/refinement_1.0.2/review/interstage_fin_cleanup_20261030/verified.json"
+  },
+  "yf219e_20261220": {
+    "changes": [
+      "Refined pump and actuator details, revised feed lines and nozzle liners",
+      "Native throttle-driven heat glow and cooldown",
+      "Preserved part ID, nodes, thrust, propellants and gimbal range"
+    ],
+    "meshes": {
+      "YF219.mu": "38873e63bf4d11ed2fab6140350f7da46553f146894bebb49be59429f15fd97d",
+      "YF219Switch.mu": "db271df4d21ada4d2894db4cc7d94057a82f49b5756d50e3bb1a12c384f0b99e"
+    },
+    "new_textures": [
+      "YF219E_Alloy.dds",
+      "YF219E_ChannelNRM.dds",
+      "YF219E_Machinery.dds",
+      "YF219E_Thermal.dds"
+    ]
+  },
+  "working_sources_102": [
+    {
+      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_1.0.2_WORKING.blend",
+      "sha256": "8e3175c035c7bd47bdf950fa92ecf58edb04ceba461abc1423431895c008df16"
+    },
+    {
+      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_Base_1.0.2_WORKING.blend",
+      "sha256": "e0a70cfeb791b5cd24aa45d5d32253266ab209e81d9199cd8287a220c1f20422"
+    },
+    {
+      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_Interfaces_1.0.2_WORKING.blend",
+      "sha256": "b79ab1e82423ca02b323da3220270c681240deb27e7209ebffe9ea978e70e430"
+    },
+    {
+      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/CZ10B_NineBay_1.0.2_WORKING.blend",
+      "sha256": "66d2ec42b1479b205b1a8d39a3e5fafe8647620ab9494338a55920055b07904f"
+    },
+    {
+      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/YF219E_PumpAfter_1.0.2_RIG.blend",
+      "sha256": "78fb178914b2e1d36567228ac258847536b376ece3c7633f2d6f4bcec271554f"
+    },
+    {
+      "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/YF219E_PumpAfter_1.0.2_WORKING.blend",
+      "sha256": "1fedd4501310dc8891d1485e44156ce676fcc280482696001cfdababf3ff2980"
+    }
+  ]
 }
