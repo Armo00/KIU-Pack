@@ -9,6 +9,8 @@ Author:Armor00, Launcelot, Old_Copper
 
 License:CC BY-NC-SA 4.0
 
+Xuntian (CSST) has moved to KCHS. See the KCHS upgrade note before installing over KCDE.
+
 KCDE Changelog:
 -Xuntian asset revision v0.2.5: repaired continuous service shells and mounting support, baked dedicated shell shadows, restored v0.2.3 vessel bands, and replaced unsupported uncompressed DDS with lossless PNG verified in KSP. KCDE part IDs, localization and compatibility configs retained.
 -Xuntian asset revision v0.2.4: retained the supplied optimized meshes, restored service shell placement, corrected the cover mount and stay motion, and exported the telescope atlas as lossless RGBA8 DDS to remove RGB565 color tint. KCDE part IDs, localization and compatibility configs retained.

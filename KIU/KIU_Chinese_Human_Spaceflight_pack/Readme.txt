@@ -9,6 +9,10 @@ Author: Armor00, Icecovery, Launcelot, Old_Copper, zmjt-cn
 
 License:CC BY-NC-SA 4.0
 
+Xuntian (CSST) is included in KCHS. Existing vessels keep the KCDE_XT_* part names.
+When upgrading, remove the old KCDE Parts/Xuntian directory, Science/KCDE_XT_Science.cfg
+and Compatibility/*/Xuntian.cfg. Update both packs and KIU/Common together.
+
 KCHS Changelog:
 -1.0.11
 -Fixed Mengzhou craft file can not be open
