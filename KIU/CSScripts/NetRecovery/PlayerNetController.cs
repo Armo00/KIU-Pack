@@ -76,13 +76,18 @@ namespace KIU.NetRecovery {
    DrawBufferedRopes();
   }
 
+  string previousStateKey,previousReason,previousLanguage;
+  bool lastStation;
   public void Update(){
    if(!HighLogic.LoadedSceneIsFlight)return;
    EnsureToolbar();
    string key=releaseRequested?"Releasing":recoveryState=="Locked"?"Locked":recoveryState=="Tracking"?"Tracking":recoveryState=="Released"?"Released":recoveryState=="Failed"?"Failed":recoveryState.StartsWith("Rejected")?"Rejected":automatic?"Armed":"Ready";
-   displayedState=KSP.Localization.Localizer.Format("#LHZ_State_"+key);
-   displayedReason=ReasonText(lastRejectReason);
-   displayedStation=KSP.Localization.Localizer.Format(stationKeeping?"#LHZ_On":"#LHZ_Off");
+   string language=KSP.Localization.Localizer.CurrentLanguage;
+   bool relocalize=previousStateKey==null||previousLanguage!=language;
+   if(relocalize||previousStateKey!=key)displayedState=KSP.Localization.Localizer.Format("#LHZ_State_"+key);
+   if(relocalize||previousReason!=lastRejectReason)displayedReason=ReasonText(lastRejectReason);
+   if(relocalize||lastStation!=stationKeeping)displayedStation=KSP.Localization.Localizer.Format(stationKeeping?"#LHZ_On":"#LHZ_Off");
+   previousStateKey=key;previousReason=lastRejectReason;lastStation=stationKeeping;previousLanguage=language;
    bool held=lockedHook!=null;Events["ArmNet"].active=!held&&!automatic;Events["DisarmNet"].active=!held&&automatic;Events["ReleaseStage"].active=held&&!releaseRequested;Events["ResetNet"].active=!held;Events["ReplayBuffer"].active=held;
   }
   [KSPAction("#LHZ_Arm")] public void ArmAction(KSPActionParam p){ArmNet();}

@@ -1,8 +1,9 @@
 # Linghangzhe / 领航者
 
-Latest archived editable model: 2.9.0-dev.
-Current working update (2026-10-24): collider optimization and native core
-uprighting based on that archive; not a new archived release.
+Current model and source archive: 2.10.0-dev (2026-12-25).
+Use the bundled KIUNetRecovery.dll with this model and both localization files.
+The DLL retains its 2.9.0.0 assembly identity for compatibility.
+Remove the trial GameData/LHZRefinement folder if previously installed.
 Install the complete KIU directory as GameData/KIU, including
 Plugins/KIUNetRecovery.dll, Plugins/ConfigurableTank.dll (shared renderer-cache
 helper), the current CZ-10B RecoveryHook and Common textures.
@@ -216,4 +217,33 @@ describes the earlier MU. The editable working source and verification are in
 the ignored `local_workspace/Linghangzhe/modeling/optimization_review_20261025`.
 The accepted editable source and standalone exporter are archived as
 `KIU-Model/Linghangzhe/versions/v2.9.1-dev`; the archive reopens independently
-and exports exactly the current MU. The runtime plugin remains 2.9.0.0.
+and reproduces the 2.9.1 MU. The assembly identity was 2.9.0.0.
+
+## Ship surfaces and recovery system 2.10.0-dev (2026-12-25)
+
+The production part loads Linghangzhe.mu, LHZ_ShipSurface.dds and
+LHZ_Inscription.dds from the adjacent Assets directory. The nameplates
+are flush panels. The separate shared white texture remains in use for
+runtime cables. The trial ModuleManager patch is no longer needed.
+
+The deck, bridge, rails and winch assemblies have additional detail.
+Rail shoes follow horizontal motion while the winch frames slide vertically.
+Motion groups and single-material meshes reduce the default ship to 45 active
+model renderers and 128,249 triangles. At 15 m the model uses 46 renderers
+and 163,289 triangles. Fully deployed runtime lines add 3,584 triangles.
+The 15 collider boxes and the height and attachment interfaces are unchanged.
+
+Hook selection accounts for inward travel during retraction. The X-running
+ropes stay above the Z-running ropes through capture and release. Crossover
+height separation is 0.20 m. Each main cable keeps 33 samples. Settled mesh
+updates compare movement with the last uploaded shape at a 0.25 mm tolerance.
+The toolbar reads the 3.2 s buffer duration from the controller.
+
+KSP 1.12.3 tests used the same model, textures and plugin via the trial
+model path. Nine unpowered, core-controlled captures and ten short release
+checks passed. Tests covered tilted and offset approaches, multiple yaw angles,
+save restoration and replay. The direct part configuration was checked offline.
+No powered return, sustained sea-state or uncapped FPS claim is made here.
+
+Editable source and standalone export tools are in
+KIU-Model/Linghangzhe/versions/v2.10.0-dev.

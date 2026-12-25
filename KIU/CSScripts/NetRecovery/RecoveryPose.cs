@@ -56,7 +56,17 @@ namespace KIU.NetRecovery {
    // correct. Resume only an unfinished motion or an explicitly requested replay.
    if(bufferElapsed<BufferDuration)BeginNativePoseMotion();
   }
-  Rigidbody[] VesselBodiesIncludingKinematic(){return vessel.parts.SelectMany(p=>new[]{p.rb,p.servoRb}).Where(b=>b!=null).Distinct().ToArray();}
+  readonly List<Rigidbody> boundaryBodies=new List<Rigidbody>(32);
+  readonly HashSet<Rigidbody> boundarySeen=new HashSet<Rigidbody>();
+  readonly List<ConfigurableJoint> boundaryJoints=new List<ConfigurableJoint>(16);
+  List<Rigidbody> VesselBodiesIncludingKinematic(){
+   boundaryBodies.Clear();boundarySeen.Clear();
+   foreach(var p in vessel.parts){
+    if(p.rb!=null&&boundarySeen.Add(p.rb))boundaryBodies.Add(p.rb);
+    if(p.servoRb!=null&&boundarySeen.Add(p.servoRb))boundaryBodies.Add(p.servoRb);
+   }
+   return boundaryBodies;
+  }
   void RetireCaptureBoundary(){
    FreeBoundaryJoints(VesselBodiesIncludingKinematic(),recoveryBodySet,recoveryRetiredJoints);
    var root=lockedHook.part;
@@ -95,13 +105,6 @@ namespace KIU.NetRecovery {
    foreach(var p in recoveryParts)if(p.part!=null)p.part.UpdateOrgPosAndRot(vessel.rootPart);
    poseUpdates++;InvalidateFeedback();
   }
-  Vector3 NativeRecoveryPointAtHold(Vector3 currentShipPoint){
-   Vector3 up=SeaUp(),pivot=part.transform.TransformPoint(RecoveryPivot);Quaternion initial=part.transform.rotation*CaptureRootRotation;
-   Quaternion turn=Quaternion.FromToRotation(initial*new Vector3(recoveryAxisX,recoveryAxisY,recoveryAxisZ),up);
-   Vector3 origin=pivot+turn*(part.transform.TransformPoint(CaptureRootPosition)-pivot)-up*targetSink;
-   Vector3 relative=Quaternion.Inverse(lockedHook.part.transform.rotation)*(part.transform.TransformPoint(currentShipPoint)-lockedHook.part.transform.position);
-   return part.transform.InverseTransformPoint(origin+turn*initial*relative);
-  }
   void FinishNativePoseMotion(){
    if(!nativePoseMoving||lockedHook==null)return;
    RetireCaptureBoundary();var root=lockedHook.part;
@@ -123,16 +126,23 @@ namespace KIU.NetRecovery {
   void ClearNativeRecoveryCache(){
    foreach(var j in recoverySupports)if(j!=null){j.xMotion=j.yMotion=j.zMotion=j.angularXMotion=j.angularYMotion=j.angularZMotion=ConfigurableJointMotion.Free;UnityEngine.Object.Destroy(j);}recoverySupports.Clear();
    if(nativePoseMoving)RestoreNativeBodyDynamics();nativePoseMoving=false;
-   recoveryParts=null;recoveryBodies=null;recoveryBodySet=null;recoveryAxisPart=null;recoveryRetiredJoints.Clear();
+   recoveryParts=null;recoveryBodies=null;recoveryBodySet=null;recoveryAxisPart=null;boundaryBodies.Clear();boundarySeen.Clear();boundaryJoints.Clear();recoveryRetiredJoints.Clear();
   }
   float CoreTiltToSea(){return recoveryAxisPart==null?0:Vector3.Angle(recoveryAxisPart.transform.up,SeaUp());}
+  bool HasRecoverySupport(Rigidbody target){
+   for(int i=0;i<recoverySupports.Count;i++){
+    var joint=recoverySupports[i];
+    if(joint!=null&&joint.GetComponent<Rigidbody>()==target)return true;
+   }
+   return false;
+  }
   void EnsureRecoverySupports(){
    if(nativePoseMoving||releaseRequested||lockedHook==null||hookPoses==null||part.rb==null||lockedHook.part.attachJoint==null)return;
    recoverySupports.RemoveAll(j=>j==null);
    // Four contact points must share the load. Relying on one rerooted hook's
    // attachment lets the long core sag after the kinematic recovery ends.
    foreach(var h in hookPoses){
-    if(h.part==null||h.part==lockedHook.part||h.part.rb==null||recoverySupports.Any(support=>support.GetComponent<Rigidbody>()==h.part.rb))continue;
+    if(h.part==null||h.part==lockedHook.part||h.part.rb==null||HasRecoverySupport(h.part.rb))continue;
     // Save restoration prepares hooks in their deployed calibration pose.
     // Restore the held clip before choosing an actual support anchor.
     SamplePose(h,h.targetTime);

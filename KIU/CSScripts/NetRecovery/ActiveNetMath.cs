@@ -37,7 +37,15 @@ namespace KIU.NetRecovery {
     var next=(double[])costs.Clone();var chosen=(int[][])picks.Clone();
     for(int mask=0;mask<16;mask++)if(picks[mask]!=null)for(int r=0;r<4;r++)if((mask&(1<<r))==0){
      double cross=Cross(points[i],r)-(r<2?cz:cx),outward=(r%2==0?-1:1)*cross,along=Along(points[i],r)-(r<2?cx:cz),missing=Math.Max(0,clearance/2-outward);
-     double travel=currentRails==null?0:Cross(points[i],r)-currentRails[r],outsideRail=Math.Max(0,Math.Abs(Cross(points[i],r))-RailLimit),outsideSpan=Math.Max(0,Math.Abs(Along(points[i],r))-HalfSpan);double score=costs[mask]+100*missing*missing+travel*travel+1000000*(outsideRail*outsideRail+outsideSpan*outsideSpan)-.01*outward+.001*along*along;int m=mask|(1<<r);
+     double travel=currentRails==null?0:Cross(points[i],r)-currentRails[r],outsideRail=Math.Max(0,Math.Abs(Cross(points[i],r))-RailLimit),outsideSpan=Math.Max(0,Math.Abs(Along(points[i],r))-HalfSpan);
+     // A near-tangential assignment can save rail travel on approach and
+     // then close through the core as the hook retracts. Prefer radial
+     // support, retaining priority for finite rail and span limits.
+     double radial=Math.Sqrt(outward*outward+along*along);
+     double reserve=Math.Max(0,Math.Min(radial*.7,clearance*.5/.75)-outward);
+     double score=costs[mask]+100*missing*missing+travel*travel
+      +1000000*(outsideRail*outsideRail+outsideSpan*outsideSpan)
+      +4*along*along+500*reserve*reserve-.01*outward;int m=mask|(1<<r);
      if(score<next[m]){next[m]=score;chosen[m]=(int[])picks[mask].Clone();chosen[m][r]=i;}
     }costs=next;picks=chosen;
    }return picks[15];

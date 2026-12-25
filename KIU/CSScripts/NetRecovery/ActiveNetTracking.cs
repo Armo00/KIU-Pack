@@ -31,9 +31,17 @@ namespace KIU.NetRecovery {
    // One-time migration for older center-only saves, based on stage-relative geometry.
    var ps=hs.Select(p=>TrackingPoint(Local(p))).ToArray();var indices=ActiveNetMath.SelectHooks(ps,minimumAperture);if(indices==null)throw new Exception("Legacy net pairing cannot be migrated");SavePairs(new Approach{hooks=indices.Select(i=>hs[i]).ToArray(),rope=new[]{0,1,2,3}});
   }
+  readonly List<Vessel> nearbyCandidates=new List<Vessel>();
+  readonly Point3[] approachPoints=new Point3[4],approachVelocities=new Point3[4],relativeBeforeStep=new Point3[4];
+  readonly double[] goalPositions=new double[4],goalVelocities=new double[4],contactHeights=new double[4];
   void TickTracking(float dt){
-   InitTracking();NoticeActiveTarget("TargetRange");var candidates=FlightGlobals.Vessels.Where(v=>v!=null&&v!=vessel&&v.loaded&&!v.packed&&Vector3.Distance(v.transform.position,part.transform.position)<180).ToArray();
-   if(trackedVessel!=null&&(!candidates.Contains(trackedVessel)||tracked.hooks.Any(p=>p==null||p.rb==null||p.vessel!=trackedVessel))){ForgetTarget();recoveryState="Armed: target lost";}
+   InitTracking();NoticeActiveTarget("TargetRange");var candidates=nearbyCandidates;candidates.Clear();
+   var vessels=FlightGlobals.VesselsLoaded;
+   for(int k=0;k<vessels.Count;k++){
+    var other=vessels[k];
+    if(other!=null&&other!=vessel&&other.loaded&&!other.packed&&(other.transform.position-part.transform.position).sqrMagnitude<180*180)candidates.Add(other);
+   }
+   if(tracked!=null&&(trackedVessel==null||!candidates.Contains(trackedVessel)||tracked.hooks.Any(p=>p==null||p.rb==null||p.vessel!=trackedVessel))){ForgetTarget();recoveryState="Armed: target lost";}
    if(tracked==null){
     float best=float.MaxValue;Approach chosen=null;Vessel target=null;string rejection="Armed";
     foreach(var v in candidates){
@@ -46,11 +54,13 @@ namespace KIU.NetRecovery {
     }
     if(chosen==null){HomeTracking(dt);recoveryState=rejection;return;}tracked=chosen;trackedVessel=target;recoveryState="Tracking";NoticeTarget(target,"");
    }
-   var a=tracked;var points=a.hooks.Select(p=>TrackingPoint(Local(p))).ToArray();var velocities=a.hooks.Select(Velocity).ToArray();string reachReason=ActiveNetMath.EnvelopeReason(points,a.rope,captureThroatRadius);trackingEnvelope=reachReason=="";
+   var a=tracked;var points=approachPoints;var velocities=approachVelocities;
+   for(int k=0;k<4;k++){points[k]=TrackingPoint(Local(a.hooks[k]));velocities[k]=Velocity(a.hooks[k]);}
+   string reachReason=ActiveNetMath.EnvelopeReason(points,a.rope,captureThroatRadius);trackingEnvelope=reachReason=="";
    if(!trackingEnvelope){RejectApproach(reachReason);HomeTracking(dt);return;}
    NoticeTarget(trackedVessel,"");feedbackContacts=a.contacts.Count;
-   double[] before=axes.Select(x=>x.position).ToArray();var priorRelative=new Point3[4];for(int i=0;i<4;i++)priorRelative[i]=Relative(a.previous[i],a.rope[i],(float)before[a.rope[i]]);
-   var goals=new double[4];var feeds=new double[4];for(int i=0;i<4;i++){int r=a.rope[i];double goal=ActiveNetMath.Goal(points[i],velocities[i],r,a.contacts.hit[i]);
+   var priorRelative=relativeBeforeStep;for(int i=0;i<4;i++)priorRelative[i]=Relative(a.previous[i],a.rope[i],(float)axes[a.rope[i]].position);
+   var goals=goalPositions;var feeds=goalVelocities;for(int i=0;i<4;i++){int r=a.rope[i];double goal=ActiveNetMath.Goal(points[i],velocities[i],r,a.contacts.hit[i]);
     feeds[r]=Math.Max(-ActiveNetMath.MaxSpeed,Math.Min(ActiveNetMath.MaxSpeed,trackingGoalsReady?(goal-trackingGoals[r])/dt:ActiveNetMath.Cross(velocities[i],r)));goals[r]=goal;trackingGoals[r]=(float)goal;}trackingGoalsReady=true;
    ActiveNetMath.StepRails(axes,goals,feeds,dt,minimumAperture);DrawNet();
    for(int i=0;i<4;i++){
@@ -62,7 +72,8 @@ namespace KIU.NetRecovery {
    feedbackContacts=a.contacts.Count;
    // Every previously accepted contact must still be in its retained throat,
    // stroke and safe speed/attitude when the fourth hook arrives.
-   string expired=a.contacts.Expired(Time.time,points.Select((p,i)=>p.y-CableLayer(a.rope[i])).ToArray());
+   for(int k=0;k<4;k++)contactHeights[k]=points[k].y-CableLayer(a.rope[k]);
+   string expired=a.contacts.Expired(Time.time,contactHeights);
    for(int i=0;i<4&&expired==null;i++)if(a.contacts.hit[i]){var p=a.hooks[i];var v=velocities[i];if(!Deployed(p))expired="HookClosed";else if(Vector3.Dot(p.transform.up,part.transform.up)<Math.Cos(maxCaptureTiltDegrees*Math.PI/180))expired="BadOrientation";else if(v.x*v.x+v.y*v.y+v.z*v.z>maxCaptureSpeed*maxCaptureSpeed)expired="TooFast";else if(Math.Abs(ActiveNetMath.Cross(points[i],a.rope[i])-axes[a.rope[i]].position)>captureThroatRadius)expired="OutsideThroat";}
    if(expired!=null){RejectApproach(expired);ForgetTarget();SaveRails();DrawNet();return;}
    SaveRails();DrawNet();if(a.contacts.Complete){SavePairs(a);Capture(a.hooks[0]);ForgetTarget();return;}

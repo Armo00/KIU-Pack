@@ -62,7 +62,11 @@ namespace KIU.NetRecovery {
     float scale=size/48;GUI.color=new Color(.3f,.8f,1);
     for(int i=0;i<4;i++){float offset=(float)c.axes[i].position;Rect line=i<2?new Rect(box.x,box.center.y-offset*scale,size,1):new Rect(box.center.x+offset*scale,box.y,1,size);GUI.DrawTexture(line,Texture2D.whiteTexture);}
     GUI.color=Color.white;GUI.DrawTexture(new Rect(box.center.x-2,box.center.y-2,4,4),Texture2D.whiteTexture);
-    if(e.hookPositions!=null)for(int i=0;i<e.hookPositions.Length;i++){var p=e.hookPositions[i];GUI.color=i<4&&e.hookContacts[i]?Color.green:Color.yellow;GUI.DrawTexture(new Rect(box.center.x+p[0]*scale-2,box.center.y-p[1]*scale-2,4,4),Texture2D.whiteTexture);}
+    if(e.hookPositions!=null)for(int i=0;i<e.hookPositions.Length;i++){
+     var p=e.hookPositions[i];bool outside=Mathf.Abs(p[0])>22||Mathf.Abs(p[1])>22;
+     GUI.color=outside?new Color(1,.38f,.2f):i<4&&e.hookContacts[i]?Color.green:Color.yellow;
+     GUI.DrawTexture(new Rect(box.center.x+Mathf.Clamp(p[0],-22,22)*scale-2,box.center.y-Mathf.Clamp(p[1],-22,22)*scale-2,4,4),Texture2D.whiteTexture);
+    }
     GUI.color=before;
    }
  }

@@ -1,5 +1,5 @@
 using System.Reflection;
 [assembly: AssemblyTitle("KIU Net Recovery")]
-[assembly: AssemblyDescription("Linghangzhe active cable tracking and native CZ-10B capture")]
+[assembly: AssemblyDescription("Linghangzhe visual refinement candidate / compatible with buffer revision 5")]
 [assembly: AssemblyVersion("2.9.0.0")]
 [assembly: AssemblyFileVersion("2.9.0.0")]

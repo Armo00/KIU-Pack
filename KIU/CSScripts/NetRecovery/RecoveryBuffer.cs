@@ -59,7 +59,7 @@ namespace KIU.NetRecovery {
    try{PrepareVisualBuffer();bufferError="";return modelPoses!=null;}
    catch(Exception e){ClearNativeRecoveryCache();modelPoses=null;hookPoses=null;extraHookPoses=null;bufferError=e.Message;bufferRetryAt=Time.time+1;Debug.LogError("[KIUNetRecovery] buffer preparation failed: "+bufferError);return false;}
   }
-  void BeginVisualBuffer(){bufferActive=true;bufferElapsed=0;bufferRevision=BufferRevision;bufferError="";bufferRetryAt=0;bufferCompletionLogged=false;lastVisualTime=-1;shapeInitialized=false;cableGeometry.ResetOrder();releaseRequested=false;releaseElapsed=0;stabilizeElapsed=0;TryPrepareVisualBuffer();}
+  void BeginVisualBuffer(){bufferActive=true;bufferElapsed=0;bufferRevision=BufferRevision;bufferError="";bufferRetryAt=0;bufferCompletionLogged=false;lastVisualTime=-1;shapeInitialized=false;releaseRequested=false;releaseElapsed=0;stabilizeElapsed=0;TryPrepareVisualBuffer();}
   [KSPEvent(guiActive=true,guiName="#LHZ_ReplayBuffer")]
   public void ReplayBuffer(){if(lockedHook==null||vessel==null||vessel.packed)return;ResetVisualBuffer();BeginVisualBuffer();DrawNet();}
   void PrepareVisualBuffer(){
@@ -78,7 +78,6 @@ namespace KIU.NetRecovery {
    }
    if(hookPoses.Count!=4||hookPoses.Select(h=>h.rope).Distinct().Count()!=4)throw new Exception("Recovery-buffer requires four distinct hook/rope pairs");
    PrepareNativeRecovery();
-   var finalMouths=new Point3[4];foreach(var h in hookPoses){var p=NativeRecoveryPointAtHold(h.finalMouth);finalMouths[h.rope]=new Point3(p.x,p.y,p.z);}cableGeometry.ChooseOrder(finalMouths,Plane-guideDropDistance,Span,CenterZ);
    animatedExtraHookIds=String.Join(",",extraHookPoses.Select(h=>h.part.persistentId.ToString()).ToArray());
    Debug.Log("[KIUNetRecovery] buffer prepared revision="+BufferRevision+" hooks="+hookPoses.Count+" targetSink="+targetSink);
   }
@@ -113,18 +112,31 @@ namespace KIU.NetRecovery {
   }
   void DrawBufferedRopes(){
    InitTracking();PrepareGuides();float endY=Plane-(lockedHook!=null?guideDrop:0);
+   // Keep acquisition and in-motion contact checks at full precision.
+   float tolerance=lockedHook!=null&&bufferElapsed>=BufferDuration&&!releaseRequested?.00025f:.00001f;
    bool changed=!shapeInitialized||Math.Abs(endY-previousEndY)>.00001f;
    for(int i=0;i<4;i++){
-    bool alongX=i<2;float offset=(float)axes[i].position;HookPose h=hookPoses==null?null:hookPoses.FirstOrDefault(x=>x.rope==i);Vector3 contact=Vector3.zero;
+    bool alongX=i<2;float offset=(float)axes[i].position;HookPose h=null;
+    if(hookPoses!=null)for(int k=0;k<hookPoses.Count;k++)if(hookPoses[k].rope==i){h=hookPoses[k];break;}
+    Vector3 contact=Vector3.zero;
     if(lockedHook!=null&&h!=null){contact=BufferedMouth(h);offset=alongX?contact.z-CenterZ:contact.x;axes[i].position=offset;axes[i].velocity=0;}ropeOffsets[i]=offset;
     bool retained=false;if(lockedHook==null&&tracked!=null)for(int k=0;k<4;k++)if(tracked.rope[k]==i&&tracked.contacts.hit[k]){contact=Local(tracked.hooks[k]);retained=true;break;}
     bool held=lockedHook!=null&&h!=null||retained;
-    changed|=Math.Abs(offset-previousOffsets[i])>.00001f||cableHeld[i]!=held||(held&&(contact-previousMouths[i]).sqrMagnitude>1e-10f);
-    previousMouths[i]=contact;previousOffsets[i]=offset;cableOffsets[i]=offset;cableHeld[i]=held;
+    changed|=Math.Abs(offset-previousOffsets[i])>tolerance||cableHeld[i]!=held||(held&&(contact-previousMouths[i]).sqrMagnitude>tolerance*tolerance);
+    // Compare against the last uploaded mesh, not the preceding frame.
+    // This also prevents accumulation of movements below the tolerance.
+    cableOffsets[i]=offset;cableHeld[i]=held;
     cableMouths[i]=new Point3(contact.x,contact.y,contact.z);
    }
-   if(!changed)return;shapeInitialized=true;previousEndY=endY;
-   cableGeometry.Solve(cableMouths,cableOffsets,cableHeld,endY,Span,CenterZ,.12);
+   if(!changed)return;
+   shapeInitialized=true;previousEndY=endY;
+   for(int i=0;i<4;i++){
+    previousMouths[i]=new Vector3((float)cableMouths[i].x,(float)cableMouths[i].y,(float)cableMouths[i].z);
+    previousOffsets[i]=ropeOffsets[i];
+   }
+   // Vertical separation overstates closest approach on inclined spans.
+   // Keep the 60 mm tubes clear, including at offset corner approaches.
+   cableGeometry.Solve(cableMouths,cableOffsets,cableHeld,endY,Span,CenterZ,.20);
    for(int i=0;i<4;i++){cableMouthIndices[i]=cableGeometry.mouthIndex[i];for(int j=0;j<33;j++){var p=cableGeometry.points[i][j];tubePoints[i][j]=new Vector3((float)p.x,(float)p.y,(float)p.z);}ropes[i].SetPositions(tubePoints[i],.03f);}meshUpdates++;
    foreach(var g in guidePoses){if(g.transform==null)continue;float baseline=(g.rope%2==0?-1:1)*Gap,delta=ropeOffsets[g.rope]-baseline;float drop=endY+CableLayer(g.rope)-Plane;var move=g.rope<2?new Vector3(0,drop,delta):new Vector3(delta,drop,0);g.transform.localPosition=g.origin+g.transform.parent.InverseTransformVector(part.transform.TransformVector(move));}
    UpdateWinches();
@@ -144,7 +156,7 @@ namespace KIU.NetRecovery {
   }
   void ClearVisualBufferState(){
    ClearNativeRecoveryCache();
-   releaseRequested=false;releaseElapsed=0;lastVisualTime=-1;shapeInitialized=false;cableGeometry.ResetOrder();stabilizeElapsed=0;ResetRecoveryMechanisms();
+   releaseRequested=false;releaseElapsed=0;lastVisualTime=-1;shapeInitialized=false;stabilizeElapsed=0;ResetRecoveryMechanisms();
    modelPoses=null;hookPoses=null;extraHookPoses=null;animatedExtraHookIds="";visualParts=0;visualSink=guideDrop=bufferElapsed=0;hookAnimationTime=1;bufferActive=false;bufferError="";bufferRetryAt=0;bufferCompletionLogged=false;
   }
  }

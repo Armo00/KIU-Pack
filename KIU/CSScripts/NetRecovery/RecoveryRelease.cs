@@ -8,15 +8,19 @@ namespace KIU.NetRecovery {
   [KSPField(isPersistant=true)] public float releaseElapsed;
   public float lastReleasePositionJump=-1;
   public int lastReleaseClearedJoints;
-  static int FreeBoundaryJoints(Rigidbody[] all,HashSet<Rigidbody> recovered,HashSet<ConfigurableJoint> released){
-   int count=0;foreach(var body in all)if(body!=null)foreach(var j in body.GetComponents<ConfigurableJoint>()){
+  int FreeBoundaryJoints(IList<Rigidbody> all,HashSet<Rigidbody> recovered,HashSet<ConfigurableJoint> released){
+   int count=0;for(int i=0;i<all.Count;i++){
+    var body=all[i];if(body==null)continue;
+    boundaryJoints.Clear();body.GetComponents<ConfigurableJoint>(boundaryJoints);
+    foreach(var j in boundaryJoints){
     if(j==null||j.connectedBody==null||recovered.Contains(body)==recovered.Contains(j.connectedBody)||!released.Add(j))continue;
     // Stock and KJR destruction is deferred until the frame ends. Remove their
     // solver response before translating the newly released native vessel.
     j.xMotion=j.yMotion=j.zMotion=j.angularXMotion=j.angularYMotion=j.angularZMotion=ConfigurableJointMotion.Free;
     var drive=new JointDrive();j.xDrive=j.yDrive=j.zDrive=j.angularXDrive=j.angularYZDrive=j.slerpDrive=drive;
     UnityEngine.Object.Destroy(j);count++;
-   }return count;
+    }
+   }boundaryJoints.Clear();return count;
   }
   [KSPEvent(guiActive=true,guiName="#LHZ_Release")]
   public void ReleaseStage(){

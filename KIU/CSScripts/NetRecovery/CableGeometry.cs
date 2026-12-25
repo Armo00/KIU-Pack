@@ -12,20 +12,17 @@ namespace KIU.NetRecovery {
   readonly int[,] crossing=new int[4,2];
   readonly int[,] roles=new int[4,5];
   readonly double[] offsets=new double[4];
-  readonly int[] order=new int[4];bool orderSet;
+  readonly double[,] leftWeight=new double[4,5],rightWeight=new double[4,5],mobility=new double[4,5],lastHeight=new double[4,5];
+  public int lastIterations { get; private set; }
+  // The two X winches are mounted 0.6 m above the two Z winches.
+  // Preserve this routing through acquisition, partial contact, lock,
+  // save/load, rebound and release. Free-hanging lines cannot exchange sides.
   public double minimumCrossingGap;
   public CableGeometry(){for(int i=0;i<4;i++)points[i]=new Point3[Samples];}
-  public void ResetOrder(){orderSet=false;}
-  public void ChooseOrder(Point3[] mouths,double plane,double span,double centerZ){
-   for(int x=0;x<2;x++)for(int z=0;z<2;z++){
-    double a=NaturalHeight(mouths[x].x,mouths[x].y,mouths[z+2].x,-span,span,plane+.3);
-    double b=NaturalHeight(mouths[z+2].z,mouths[z+2].y,mouths[x].z,centerZ-span,centerZ+span,plane-.3);
-    order[x*2+z]=a>=b?1:-1;
-   }orderSet=true;
-  }
-  static double NaturalHeight(double hookAlong,double hookY,double along,double lo,double hi,double endY){return along<=hookAlong?Lerp(endY,hookY,(along-lo)/Math.Max(.00001,hookAlong-lo)):Lerp(hookY,endY,(along-hookAlong)/Math.Max(.00001,hi-hookAlong));}
+  // Preserve public entry points for clients built against the earlier DLL.
+  public void ResetOrder(){}
+  public void ChooseOrder(Point3[] mouths,double plane,double span,double centerZ){}
   public void Solve(Point3[] mouths,double[] railOffsets,bool[] held,double plane,double span,double centerZ,double separation){
-   if(!orderSet){bool all=true;for(int i=0;i<4;i++)all&=held[i];if(all)ChooseOrder(mouths,plane,span,centerZ);else for(int i=0;i<4;i++)order[i]=1;}
    for(int r=0;r<4;r++){
     bool x=r<2;double origin=x?0:centerZ;offsets[r]=railOffsets[r];
     double along=x?mouths[r].x:mouths[r].z;
@@ -44,20 +41,39 @@ namespace KIU.NetRecovery {
      if(held[r]&&Math.Abs(t-along)<.002){pinned[r,j]=true;height[r,j]=mouths[r].y;}
     }
    }
+   // Distances and pin states remain fixed during projection. Cache both
+   // weights and compliance once. Check convergence of the complete sweep,
+   // because individual rope relaxations can undo a crossover correction.
+   for(int r=0;r<4;r++)for(int j=1;j<4;j++){
+    double a=1/Math.Max(.002,coordinate[r,j]-coordinate[r,j-1]);
+    double b=1/Math.Max(.002,coordinate[r,j+1]-coordinate[r,j]);
+    leftWeight[r,j]=a;rightWeight[r,j]=b;mobility[r,j]=pinned[r,j]?0:1/(a+b);
+    lastHeight[r,j]=height[r,j];
+   }
+   lastIterations=0;
    for(int iteration=0;iteration<120;iteration++){
     for(int r=0;r<4;r++)for(int j=1;j<4;j++)if(!pinned[r,j]){
-     double a=1/Math.Max(.002,coordinate[r,j]-coordinate[r,j-1]),b=1/Math.Max(.002,coordinate[r,j+1]-coordinate[r,j]);
+     double a=leftWeight[r,j],b=rightWeight[r,j];
      height[r,j]=(a*height[r,j-1]+b*height[r,j+1])/(a+b);
     }
     for(int x=0;x<2;x++)for(int z=0;z<2;z++){
-     int xi=crossing[x,z],zi=crossing[z+2,x],sign=order[x*2+z];double missing=separation-sign*(height[x,xi]-height[z+2,zi]);
+     int xi=crossing[x,z],zi=crossing[z+2,x];double missing=separation-(height[x,xi]-height[z+2,zi]);
      if(missing<=0)continue;
-     double wx=pinned[x,xi]?0:Compliance(x,xi),wz=pinned[z+2,zi]?0:Compliance(z+2,zi),sum=wx+wz;
-     if(sum>0){height[x,xi]+=sign*missing*wx/sum;height[z+2,zi]-=sign*missing*wz/sum;}
+     double wx=mobility[x,xi],wz=mobility[z+2,zi],sum=wx+wz;
+     if(sum>0){height[x,xi]+=missing*wx/sum;height[z+2,zi]-=missing*wz/sum;}
+    }
+    lastIterations=iteration+1;
+    if(iteration==0 || (iteration&3)==3){
+     double worst=0;
+     for(int r=0;r<4;r++)for(int j=1;j<4;j++){
+      worst=Math.Max(worst,Math.Abs(height[r,j]-lastHeight[r,j]));
+      lastHeight[r,j]=height[r,j];
+     }
+     if(worst<1e-10)break;
     }
    }
    minimumCrossingGap=Double.PositiveInfinity;
-   for(int x=0;x<2;x++)for(int z=0;z<2;z++)minimumCrossingGap=Math.Min(minimumCrossingGap,order[x*2+z]*(height[x,crossing[x,z]]-height[z+2,crossing[z+2,x]]));
+   for(int x=0;x<2;x++)for(int z=0;z<2;z++)minimumCrossingGap=Math.Min(minimumCrossingGap,(height[x,crossing[x,z]]-height[z+2,crossing[z+2,x]]));
    for(int r=0;r<4;r++){
     lengths[r]=0;
     for(int j=0;j<Samples;j++){
@@ -72,7 +88,6 @@ namespace KIU.NetRecovery {
     }
    }
   }
-  double Compliance(int r,int j){if(j==0||j==4)return 0;return 1/(1/Math.Max(.002,coordinate[r,j]-coordinate[r,j-1])+1/Math.Max(.002,coordinate[r,j+1]-coordinate[r,j]));}
   static double Lerp(double a,double b,double t){return a+(b-a)*Math.Max(0,Math.Min(1,t));}
  }
 }
