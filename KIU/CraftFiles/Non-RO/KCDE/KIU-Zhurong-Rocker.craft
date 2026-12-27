@@ -1,0 +1,4460 @@
+ship = Zhurong · Rocker
+version = 1.12.3
+description = 60% | Breaking Ground | 停稳并保持制动 / Park brake ON. 1 升 Raise · 2 降 Lower · 3 蠕动 Walk · 4–6 左 L · 7–9 右 R (前中后 F/M/R) · 再按落轮 Repeat to lower · 0 暂停 Pause. 恢复车高后逐项操作 / Return to normal height. One at a time.
+type = VAB
+size = 1.159216116,0.617357256,1.093795536
+steamPublishedFileId = 0
+persistentId = 1890464103
+rot = 0,0,0,0
+missionFlag = Squad/Flags/China
+vesselType = Rover
+OverrideDefault = False,False,False,False
+OverrideActionControl = 0,0,0,0
+OverrideAxisControl = 0,0,0,0
+OverrideGroupNames = ,,,
+PART
+{
+	part = KCDE.Tianwen1.Zhurong_4293838494
+	partName = Part
+	persistentId = 1394356231
+	pos = 7.93486834E-07,15.000001,4.76837158E-07
+	attPos = 0,0,0
+	attPos0 = 7.93486834E-07,15.000001,4.76837158E-07
+	rot = 0.707106829,0,0,0.707106829
+	attRot = 0.707106769,0,0,0.707106769
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.ZhurongCradle_4293834092
+	link = KCDE.Tianwen1.ZHurong.Antenna_4293822838
+	attN = top,KCDE.Tianwen1.ZhurongCradle_4293834092_0|0.112941004|-0.0644322038_0|0|0.600000024_0|0.112941004|-0.0644322038_0|0|0.600000024
+	attN = Antenna,KCDE.Tianwen1.ZHurong.Antenna_4293822838_-9.51290203E-05|-0.40140003|-0.256199956_0|0|-1_-9.51290203E-05|-0.40140003|-0.256199956_0|0|-1
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleDataTransmitter
+		isEnabled = True
+		xmitIncomplete = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			StartTransmissionAction
+			{
+				actionGroup = None
+				active = False
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleCommand
+		isEnabled = True
+		hibernation = False
+		hibernateOnWarp = False
+		activeControlPointName = _default
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MakeReferenceToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			HibernateToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleReactionWheel
+		isEnabled = True
+		actuatorModeCycle = 1
+		authorityLimiter = 100
+		stateString = 运行中
+		stagingEnabled = True
+		WheelState = Active
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			CycleAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			Activate
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			Deactivate
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			Toggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleSAS
+		isEnabled = True
+		standaloneToggle = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = KopernicusSolarPanel
+		isEnabled = True
+		trackingBodyName =
+		_manualTracking = False
+		efficiencyMult = 1
+		launchUT = -1
+		currentRotation = (0.5, 0.5, 0.5, -0.5)
+		storedAnimationTime = 0
+		storedAnimationSpeed = 1
+		deployState = RETRACTED
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ExtendPanelsAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ExtendAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			RetractAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleAnimateGeneric
+		isEnabled = True
+		aniState = LOCKED
+		animSwitch = True
+		animTime = 0
+		animSpeed = 1
+		deployPercent = 100
+		animationIsDisabled = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			deployPercent
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+				overrideIncremental0 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental1 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental2 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental3 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleAnimateGeneric
+		isEnabled = True
+		aniState = LOCKED
+		animSwitch = True
+		animTime = 0
+		animSpeed = 1
+		deployPercent = 100
+		animationIsDisabled = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			deployPercent
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+				overrideIncremental0 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental1 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental2 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental3 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleEnviroSensor
+		isEnabled = True
+		sensorActive = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleScienceExperiment
+		isEnabled = True
+		Deployed = False
+		Inoperable = False
+		cooldownToGo = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DeployAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ResetAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleEnviroSensor
+		isEnabled = True
+		sensorActive = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleScienceExperiment
+		isEnabled = True
+		Deployed = False
+		Inoperable = False
+		cooldownToGo = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			DeployAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ResetAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 5000
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.930000007
+		defaultScale = 0.930000007
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 5000
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = MechJebCore
+		isEnabled = True
+		running = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			OnOrbitProgradeAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnOrbitRetrogradeAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnOrbitNormalAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnOrbitAntinormalAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnOrbitRadialInAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnOrbitRadialOutAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnKillRotationAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnDeactivateSmartASSAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnLandsomewhereAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnLandTargetAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnPanicAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnTranslatronOffAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnTranslatronKeepVertAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnTranslatronZeroSpeedAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnTranslatronPlusOneSpeedAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnTranslatronMinusOneSpeedAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnTranslatronToggleHSAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			OnAscentAPToggleAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		MechJebLocalSettings
+		{
+			MechJebModuleMenu
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleRoverWindow
+			{
+				unlockParts =
+				unlockTechs = fieldScience
+			}
+			MechJebModuleAttitudeAdjustment
+			{
+				unlockParts =
+				unlockTechs = advFlightControl
+			}
+			MechJebModuleAscentNavBall
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleLogicalStageTracking
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleRCSBalancerWindow
+			{
+				unlockParts =
+				unlockTechs = advFlightControl
+			}
+			MechJebModuleRoverController
+			{
+				ControlHeading = False
+				ControlSpeed = False
+				BrakeOnEject = False
+				BrakeOnEnergyDepletion = False
+				WarpToDaylight = False
+				StabilityControl = False
+				LimitAcceleration = False
+				unlockParts =
+				unlockTechs =
+				heading
+				{
+					_val = 0
+					_text = 0
+				}
+				speed
+				{
+					_val = 10
+					_text = 10
+				}
+			}
+			MechJebModuleSpaceplaneGuidance
+			{
+				runwayIndex = 0
+				unlockParts =
+				unlockTechs = unmannedTech
+			}
+			MechJebModuleAscentPVG
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleInfoItems
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleSmartRcs
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleAscentClassic
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleSpaceplaneAutopilot
+			{
+				bBreakAsSoonAsLanded = False
+				unlockParts =
+				unlockTechs =
+				glideslope
+				{
+					_val = 2.5
+					_text = 2.5
+				}
+				approachSpeed
+				{
+					_val = 80
+					_text = 80
+				}
+				touchdownSpeed
+				{
+					_val = 60
+					_text = 60
+				}
+				maximumSafeBankAngle
+				{
+					_val = 25
+					_text = 25
+				}
+			}
+			MechJebModuleAirplaneAutopilot
+			{
+				HeadingHoldEnabled = False
+				AltitudeHoldEnabled = False
+				VertSpeedHoldEnabled = False
+				RollHoldEnabled = False
+				SpeedHoldEnabled = False
+				AltitudeTarget = 0
+				HeadingTarget = 90
+				RollTarget = 0
+				SpeedTarget = 0
+				VertSpeedTarget = 0
+				BankAngle = 30
+				unlockParts =
+				unlockTechs =
+				AccKp
+				{
+					_val = 0.5
+					_text = 0.5
+				}
+				AccKi
+				{
+					_val = 0.5
+					_text = 0.5
+				}
+				AccKd
+				{
+					_val = 0.0050000000000000001
+					_text = 0.005
+				}
+				PitKp
+				{
+					_val = 2
+					_text = 2
+				}
+				PitKi
+				{
+					_val = 1
+					_text = 1
+				}
+				PitKd
+				{
+					_val = 0.0050000000000000001
+					_text = 0.005
+				}
+				RolKp
+				{
+					_val = 0.5
+					_text = 0.5
+				}
+				RolKi
+				{
+					_val = 0.02
+					_text = 0.02
+				}
+				RolKd
+				{
+					_val = 0.5
+					_text = 0.5
+				}
+				YawKp
+				{
+					_val = 1
+					_text = 1
+				}
+				YawKi
+				{
+					_val = 0.25
+					_text = 0.25
+				}
+				YawKd
+				{
+					_val = 0.02
+					_text = 0.02
+				}
+				YawLimit
+				{
+					_val = 10
+					_text = 10
+				}
+				RollLimit
+				{
+					_val = 45
+					_text = 45
+				}
+				PitchDownLimit
+				{
+					_val = 15
+					_text = 15
+				}
+				PitchUpLimit
+				{
+					_val = 25
+					_text = 25
+				}
+			}
+			MechJebModuleDockingGuidance
+			{
+				unlockParts =
+				unlockTechs = advUnmanned
+			}
+			MechJebModuleSettings
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleAscentGT
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleDebugArrows
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleSmartASS
+			{
+				mode = ORBITAL
+				target = OFF
+				advReference = INERTIAL
+				advDirection = FORWARD
+				forceRol = False
+				forcePitch = True
+				forceYaw = True
+				unlockParts =
+				unlockTechs = flightControl
+				srfHdg
+				{
+					_val = 90
+					_text = 90
+				}
+				srfPit
+				{
+					_val = 90
+					_text = 90
+				}
+				srfRol
+				{
+					_val = 0
+					_text = 0
+				}
+				srfVelYaw
+				{
+					_val = 0
+					_text = 0
+				}
+				srfVelPit
+				{
+					_val = 0
+					_text = 0
+				}
+				srfVelRol
+				{
+					_val = 0
+					_text = 0
+				}
+				rol
+				{
+					_val = 0
+					_text = 0
+				}
+			}
+			MechJebModuleDockingAutopilot
+			{
+				forceRol = False
+				overrideSafeDistance = False
+				overrideTargetSize = False
+				unlockParts =
+				unlockTechs =
+				rol
+				{
+					_val = 0
+					_text = 0
+				}
+			}
+			ModExtensionDemo
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleThrustWindow
+			{
+				autostageSavedState = False
+				unlockParts =
+				unlockTechs = advFlightControl
+			}
+			MechJebModuleWarpHelper
+			{
+				unlockParts =
+				unlockTechs = advFlightControl
+				phaseAngle
+				{
+					_val = 0
+					_text = 0
+				}
+			}
+			MechJebModuleCustomWindowEditor
+			{
+				unlockParts =
+				unlockTechs = flightControl
+			}
+			MechJebModuleAscentAutopilot
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleRendezvousAutopilotWindow
+			{
+				unlockParts =
+				unlockTechs = advUnmanned
+			}
+			MechJebModuleNodeExecutor
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleNodeEditor
+			{
+				unlockParts =
+				unlockTechs = advFlightControl
+			}
+			MechJebModuleLandingAutopilot
+			{
+				deployGears = True
+				deployChutes = False
+				rcsAdjustment = False
+				unlockParts =
+				unlockTechs =
+				touchdownSpeed
+				{
+					_val = 2
+					_text = 2
+				}
+				limitGearsStage
+				{
+					val = 0
+					_text = 0
+				}
+				limitChutesStage
+				{
+					val = 0
+					_text = 0
+				}
+			}
+			MechJebModuleScript
+			{
+				minifiedGUI = False
+				selectedSlot = 0
+				selectedMemorySlotType = 0
+				activeSavepoint = -1
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleLandingGuidance
+			{
+				landingSiteIdx = 0
+				unlockParts =
+				unlockTechs = unmannedTech
+			}
+			MechJebModuleLandingPredictions
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleTranslatron
+			{
+				unlockParts =
+				unlockTechs = advFlightControl
+				trans_spd
+				{
+					_val = 0
+					_text = 0
+				}
+			}
+			MechJebModuleAscentGuidance
+			{
+				unlockParts =
+				unlockTechs = unmannedTech
+			}
+			MechJebModuleRendezvousAutopilot
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleWaypointWindow
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleWaypointHelpWindow
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleTargetController
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleManeuverPlanner
+			{
+				unlockParts =
+				unlockTechs = advFlightControl
+			}
+			MechJebModuleStageStats
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleAirplaneGuidance
+			{
+				showpid = False
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleGuidanceController
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleRendezvousGuidance
+			{
+				unlockParts =
+				unlockTechs = advUnmanned
+			}
+			MechJebModuleAscentClassicMenu
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleCustomInfoWindow
+			{
+			}
+			MechJebModuleWarpController
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleDeployableAntennaController
+			{
+				prev_shouldDeploy = False
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleSolarPanelController
+			{
+				prev_shouldDeploy = False
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleThrustController
+			{
+				limitThrottle = False
+				limiterMinThrottle = False
+				electricThrottle = False
+				unlockParts =
+				unlockTechs =
+				maxThrottle
+				{
+					_val = 1
+					_text = 100
+				}
+				minThrottle
+				{
+					_val = 0.050000000000000003
+					_text = 5
+				}
+				electricThrottleLo
+				{
+					_val = 0.050000000000000003
+					_text = 5
+				}
+				electricThrottleHi
+				{
+					_val = 0.14999999999999999
+					_text = 15
+				}
+			}
+			MechJebModuleRCSController
+			{
+				unlockParts =
+				unlockTechs =
+				Tf
+				{
+					_val = 1
+					_text = 1
+				}
+				Kp
+				{
+					_val = 0.12492219800962338
+					_text = 0.124922198009623
+				}
+				Ki
+				{
+					_val = 0.0073611111111111091
+					_text = 0.00736111111111111
+				}
+				Kd
+				{
+					_val = 0.53000000000000003
+					_text = 0.53
+				}
+			}
+			MechJebModuleRCSBalancer
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleAttitudeController
+			{
+				unlockParts =
+				unlockTechs =
+				MJAttitudeController
+				{
+				}
+				KosAttitudeController
+				{
+				}
+				HybridController
+				{
+				}
+				BetterController
+				{
+				}
+			}
+			MechJebModuleStagingController
+			{
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleFlightRecorder
+			{
+				markUT = 0
+				deltaVExpended = 0
+				dragLosses = 0
+				gravityLosses = 0
+				steeringLosses = 0
+				markLAN = 0
+				markLatitude = 0
+				markLongitude = 0
+				markAltitude = 0
+				markBodyIndex = 1
+				maxDragGees = 0
+				unlockParts =
+				unlockTechs =
+			}
+			MechJebModuleFlightRecorderGraph
+			{
+				unlockParts =
+				unlockTechs =
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (7.93486834E-07, 15.000001, 4.76837158E-07)
+		originalRotation = (0.707106829, 0, 0, 0.707106829)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.1, -0.1)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 0.0, 0.6)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		originalAttachNodePos = (0.0, 0.0, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 0.0, 1.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		originalAttachNodePos = (0.0, -0.4, -0.3)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 0.0, -1.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTripLogger
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		Log
+		{
+			flight = 0
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	RESOURCE
+	{
+		name = ElectricCharge
+		amount = 1000
+		maxAmount = 1000
+		flowState = True
+		isTweakable = True
+		hideFlow = False
+		isVisible = True
+		flowMode = Both
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZhurongCradle_4293834092
+	partName = Part
+	persistentId = 710568114
+	pos = 7.93486834E-07,15.0644331,0.112941623
+	attPos = 0,0,0
+	attPos0 = 0,0.112941034,-0.064432174
+	rot = 0,-0.707106829,0,0.707106829
+	attRot = 0,-0.707106709,0,0.707106709
+	attRot0 = -0.5,-0.5,0.5,0.5
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.ZhurongFrontL_3832126512
+	link = KCDE.Tianwen1.ZhurongFrontR_3832126515
+	attN = top,KCDE.Tianwen1.Zhurong_4293838494_0|0|0_0|1|0_0|0|0_0|1|0
+	attN = L,KCDE.Tianwen1.ZhurongFrontL_3832126512_0|0|0.2304_0|0|1_0|0|0.2304_0|0|1
+	attN = R,KCDE.Tianwen1.ZhurongFrontR_3832126515_0|0|-0.2304_0|0|-1_0|0|-0.2304_0|0|-1
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 871670539
+		ACTIONS
+		{
+			SequenceForwardAction
+			{
+				actionGroup = Custom01
+			}
+			SequenceReverseAction
+			{
+				actionGroup = Custom02
+			}
+			PlaySequenceAction
+			{
+				actionGroup = Custom01, Custom02
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Ride height
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 5
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Forward
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 0
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.08 0 0 0
+					key = 0.92 -7 0 0
+					key = 1 -7 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621459
+				moduleId = 118940347
+				partNickName = AftL
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.08 0 0 0
+					key = 0.92 15 0 0
+					key = 1 15 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.08 0 0 0
+					key = 0.92 -8 0 0
+					key = 1 -8 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 3
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.08 0 0 0
+					key = 0.92 -7 0 0
+					key = 1 -7 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621462
+				moduleId = 4246331352
+				partNickName = AftR
+				rowIndex = 4
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.08 0 0 0
+					key = 0.92 15 0 0
+					key = 1 15 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 5
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.08 0 0 0
+					key = 0.92 -8 0 0
+					key = 1 -8 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 1540087524
+		ACTIONS
+		{
+			PlaySequenceAction
+			{
+				actionGroup = Custom03
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Wheel walk
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 11
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Forward
+		sequenceLoopMode = OnceRestart
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 0
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.06 0 0 0
+					key = 0.45 -7 0 0
+					key = 0.55 -7 0 0
+					key = 0.94 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621459
+				moduleId = 118940347
+				partNickName = AftL
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.06 0 0 0
+					key = 0.45 15 0 0
+					key = 0.55 15 0 0
+					key = 0.94 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.06 0 0 0
+					key = 0.45 -8 0 0
+					key = 0.55 -8 0 0
+					key = 0.94 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 3
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.06 0 0 0
+					key = 0.45 -7 0 0
+					key = 0.55 -7 0 0
+					key = 0.94 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621462
+				moduleId = 4246331352
+				partNickName = AftR
+				rowIndex = 4
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.06 0 0 0
+					key = 0.45 15 0 0
+					key = 0.55 15 0 0
+					key = 0.94 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 5
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.06 0 0 0
+					key = 0.45 -8 0 0
+					key = 0.55 -8 0 0
+					key = 0.94 0 0 0
+					key = 1 0 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+			ACTION
+			{
+				persistentId = 1053678848
+				moduleId = 1475059247
+				partNickName = 1
+				rowIndex = 6
+				actionName = BrakeAction
+				TIMES
+				{
+					time = 0.515
+					time = 0.975
+				}
+			}
+			ACTION
+			{
+				persistentId = 405736467
+				moduleId = 3470970773
+				partNickName = 2
+				rowIndex = 7
+				actionName = BrakeAction
+				TIMES
+				{
+					time = 0.025
+					time = 0.485
+				}
+			}
+			ACTION
+			{
+				persistentId = 2715871395
+				moduleId = 3118857987
+				partNickName = 3
+				rowIndex = 8
+				actionName = BrakeAction
+				TIMES
+				{
+					time = 0.025
+					time = 0.485
+				}
+			}
+			ACTION
+			{
+				persistentId = 3004553936
+				moduleId = 662792864
+				partNickName = 4
+				rowIndex = 9
+				actionName = BrakeAction
+				TIMES
+				{
+					time = 0.515
+					time = 0.975
+				}
+			}
+			ACTION
+			{
+				persistentId = 814560543
+				moduleId = 1350982198
+				partNickName = 5
+				rowIndex = 10
+				actionName = BrakeAction
+				TIMES
+				{
+					time = 0.025
+					time = 0.485
+				}
+			}
+			ACTION
+			{
+				persistentId = 3165170627
+				moduleId = 3381595020
+				partNickName = 6
+				rowIndex = 11
+				actionName = BrakeAction
+				TIMES
+				{
+					time = 0.025
+					time = 0.485
+				}
+			}
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZhurongFrontL_3832126512
+	partName = Part
+	persistentId = 1461621458
+	pos = -0.254399207,15.0644331,0.112941623
+	attPos = 0,0,0
+	attPos0 = 0,0,0.2544
+	rot = 0,-0.707106829,0,0.707106829
+	attRot = 0,-0.707106709,0,0.707106709
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.Zhurong.Wheel_4293830890
+	link = KCDE.Tianwen1.ZhurongAftL_3832126513
+	attN = mount,KCDE.Tianwen1.ZhurongCradle_4293834092_0|0|-0.024_0|0|-1_0|0|-0.024_0|0|-1
+	attN = front,KCDE.Tianwen1.Zhurong.Wheel_4293830890_0.283606794|0.001201442|0.056178597_0|-1|0_0.283606794|0.001201442|0.056178597_0|-1|0
+	attN = aft,KCDE.Tianwen1.ZhurongAftL_3832126513_0|0|0.0264_0|0|1_0|0|0.0264_0|0|1
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticServoHinge
+		isEnabled = True
+		persistentId = 140579693
+		servoMotorLimit = 28
+		targetAngle = 0
+		servoIsLocked = False
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 2901889632
+		ACTIONS
+		{
+			ToggleDirectionAction
+			{
+				actionGroup = Custom04
+			}
+			PlaySequenceAction
+			{
+				actionGroup = Custom04
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Lift L1
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 4
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Reverse
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 0
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 8 0 0
+					key = 1 8 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621459
+				moduleId = 118940347
+				partNickName = AftL
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -2.6 0 0
+					key = 1 -2.6 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 3
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 2 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 4
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -3 0 0
+					key = 1 -3 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZhurongAftL_3832126513
+	partName = Part
+	persistentId = 1461621459
+	pos = -0.280799207,15.0644331,0.112941623
+	attPos = 0,0,0
+	attPos0 = 0,0,0.0264
+	rot = 0,-0.707106829,0,0.707106829
+	attRot = 0,-0.707106709,0,0.707106709
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.ZhurongBogieL_3832126514
+	attN = mount,KCDE.Tianwen1.ZhurongFrontL_3832126512_0|0|0_0|0|-1_0|0|0_0|0|-1
+	attN = bogie,KCDE.Tianwen1.ZhurongBogieL_3832126514_-0.241599995|-0.032067494|0.0036_0|0|1_-0.241599995|-0.032067494|0.0036_0|0|1
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticServoHinge
+		isEnabled = True
+		persistentId = 118940347
+		servoMotorLimit = 100
+		targetAngle = 0
+		servoIsLocked = False
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 905839578
+		ACTIONS
+		{
+			ToggleDirectionAction
+			{
+				actionGroup = Custom05
+			}
+			PlaySequenceAction
+			{
+				actionGroup = Custom05
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Lift L2
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 4
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Reverse
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 0
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621459
+				moduleId = 118940347
+				partNickName = AftL
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 3
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 2 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 4
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 12 0 0
+					key = 1 12 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZhurongBogieL_3832126514
+	partName = Part
+	persistentId = 1461621460
+	pos = -0.298199207,15.032365606,-0.128658372
+	attPos = 0,0,0
+	attPos0 = -0.241599995,-0.032067494,0.0174
+	rot = 0,-0.707106829,0,0.707106829
+	attRot = 0,-0.707106709,0,0.707106709
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.Zhurong.Wheel_4293829822
+	link = KCDE.Tianwen1.Zhurong.Wheel_4293829050
+	attN = mount,KCDE.Tianwen1.ZhurongAftL_3832126513_0|0|-0.0138_0|0|-1_0|0|-0.0138_0|0|-1
+	attN = middle,KCDE.Tianwen1.Zhurong.Wheel_4293829822_0.174025199|0.033269392|0.025424396_0|-1|0_0.174025199|0.033269392|0.025424396_0|-1|0
+	attN = rear,KCDE.Tianwen1.Zhurong.Wheel_4293829050_-0.174323407|0.033269392|0.025424396_0|-1|0_-0.174323407|0.033269392|0.025424396_0|-1|0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticServoHinge
+		isEnabled = True
+		persistentId = 2560761650
+		servoMotorLimit = 2
+		targetAngle = 0
+		servoIsLocked = False
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 1123627852
+		ACTIONS
+		{
+			ToggleDirectionAction
+			{
+				actionGroup = Custom06
+			}
+			PlaySequenceAction
+			{
+				actionGroup = Custom06
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Lift L3
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 4
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Reverse
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 0
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 1
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -1.7 0 0
+					key = 1 -1.7 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621459
+				moduleId = 118940347
+				partNickName = AftL
+				rowIndex = 3
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -2 0 0
+					key = 1 -2 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 4
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 2 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621460
+				moduleId = 2560761650
+				partNickName = BogieL
+				rowIndex = 5
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -7.75 0 0
+					key = 1 -7.75 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZhurongFrontR_3832126515
+	partName = Part
+	persistentId = 1461621461
+	pos = 0.254400793,15.0644331,0.112941623
+	attPos = 0,0,0
+	attPos0 = 0,0,-0.2544
+	rot = 0,-0.707106829,0,0.707106829
+	attRot = 0,-0.707106709,0,0.707106709
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.Zhurong.Wheel_4293827524
+	link = KCDE.Tianwen1.ZhurongAftR_3832126516
+	attN = mount,KCDE.Tianwen1.ZhurongCradle_4293834092_0|0|0.024_0|0|1_0|0|0.024_0|0|1
+	attN = front,KCDE.Tianwen1.Zhurong.Wheel_4293827524_0.283606794|0.001201442|-0.056178597_0|-1|0_0.283606794|0.001201442|-0.056178597_0|-1|0
+	attN = aft,KCDE.Tianwen1.ZhurongAftR_3832126516_0|0|-0.0264_0|0|-1_0|0|-0.0264_0|0|-1
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticServoHinge
+		isEnabled = True
+		persistentId = 4067307022
+		servoMotorLimit = 28
+		targetAngle = 0
+		servoIsLocked = False
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 2025221567
+		ACTIONS
+		{
+			ToggleDirectionAction
+			{
+				actionGroup = Custom07
+			}
+			PlaySequenceAction
+			{
+				actionGroup = Custom07
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Lift R1
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 4
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Reverse
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 0
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 8 0 0
+					key = 1 8 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621462
+				moduleId = 4246331352
+				partNickName = AftR
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -2.6 0 0
+					key = 1 -2.6 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 3
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 2 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 4
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -3 0 0
+					key = 1 -3 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZhurongAftR_3832126516
+	partName = Part
+	persistentId = 1461621462
+	pos = 0.280800793,15.0644331,0.112941623
+	attPos = 0,0,0
+	attPos0 = 0,0,-0.0264
+	rot = 0,-0.707106829,0,0.707106829
+	attRot = 0,-0.707106709,0,0.707106709
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.ZhurongBogieR_3832126517
+	attN = mount,KCDE.Tianwen1.ZhurongFrontR_3832126515_0|0|0_0|0|1_0|0|0_0|0|1
+	attN = bogie,KCDE.Tianwen1.ZhurongBogieR_3832126517_-0.241599995|-0.032067494|-0.0036_0|0|-1_-0.241599995|-0.032067494|-0.0036_0|0|-1
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticServoHinge
+		isEnabled = True
+		persistentId = 4246331352
+		servoMotorLimit = 100
+		targetAngle = 0
+		servoIsLocked = False
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 3787406341
+		ACTIONS
+		{
+			ToggleDirectionAction
+			{
+				actionGroup = Custom08
+			}
+			PlaySequenceAction
+			{
+				actionGroup = Custom08
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Lift R2
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 4
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Reverse
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 0
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 1
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621462
+				moduleId = 4246331352
+				partNickName = AftR
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 0 0 0
+					key = 1 0 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 3
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 2 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 4
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 12 0 0
+					key = 1 12 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZhurongBogieR_3832126517
+	partName = Part
+	persistentId = 1461621463
+	pos = 0.298200793,15.032365606,-0.128658372
+	attPos = 0,0,0
+	attPos0 = -0.241599995,-0.032067494,-0.0174
+	rot = 0,-0.707106829,0,0.707106829
+	attRot = 0,-0.707106709,0,0.707106709
+	attRot0 = 0,0,0,1
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	link = KCDE.Tianwen1.Zhurong.Wheel_4293826770
+	link = KCDE.Tianwen1.Zhurong.Wheel_4293828284
+	attN = mount,KCDE.Tianwen1.ZhurongAftR_3832126516_0|0|0.0138_0|0|1_0|0|0.0138_0|0|1
+	attN = middle,KCDE.Tianwen1.Zhurong.Wheel_4293826770_0.174025199|0.033269392|-0.025424396_0|-1|0_0.174025199|0.033269392|-0.025424396_0|-1|0
+	attN = rear,KCDE.Tianwen1.Zhurong.Wheel_4293828284_-0.174323407|0.033269392|-0.025424396_0|-1|0_-0.174323407|0.033269392|-0.025424396_0|-1|0
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleRoboticServoHinge
+		isEnabled = True
+		persistentId = 1655513681
+		servoMotorLimit = 2
+		targetAngle = 0
+		servoIsLocked = False
+	}
+	MODULE
+	{
+		name = ModuleResourceAutoShiftState
+		isEnabled = True
+	}
+	MODULE
+	{
+		name = ModuleRoboticController
+		isEnabled = True
+		persistentId = 2528644243
+		ACTIONS
+		{
+			ToggleDirectionAction
+			{
+				actionGroup = Custom09
+			}
+			PlaySequenceAction
+			{
+				actionGroup = Custom09
+			}
+			StopSequenceAction
+			{
+				actionGroup = Custom10
+			}
+		}
+		displayName = ZR Lift R3
+		sequencePosition = 0
+		sequencePlaySpeed = 100
+		sequenceLength = 4
+		controllerEnabled = True
+		priorityField = 3
+		sequenceIsPlaying = False
+		sequenceDirection = Reverse
+		sequenceLoopMode = Once
+		CONTROLLEDAXES
+		{
+			AXIS
+			{
+				persistentId = 1461621458
+				moduleId = 140579693
+				partNickName = FrontL
+				rowIndex = 0
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 1
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 28 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621461
+				moduleId = 4067307022
+				partNickName = FrontR
+				rowIndex = 2
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -1.7 0 0
+					key = 1 -1.7 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621462
+				moduleId = 4246331352
+				partNickName = AftR
+				rowIndex = 3
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -2 0 0
+					key = 1 -2 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 4
+				axisName = servoMotorLimit
+				timeValueCurve
+				{
+					key = 0 2 0 0
+					key = 0.16 100 0 0
+					key = 1 100 0 0
+				}
+			}
+			AXIS
+			{
+				persistentId = 1461621463
+				moduleId = 1655513681
+				partNickName = BogieR
+				rowIndex = 5
+				axisName = targetAngle
+				timeValueCurve
+				{
+					key = 0 0 0 0
+					key = 0.2 0 0 0
+					key = 0.93 -7.75 0 0
+					key = 1 -7.75 0 0
+				}
+			}
+		}
+		CONTROLLEDACTIONS
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.Zhurong.Wheel_4293830890
+	partName = Part
+	persistentId = 3004553936
+	pos = -0.31057781,14.9350643,0.397208005
+	attPos = 0,0,0
+	attPos0 = 0.284266084,-0.129368767,0.056178614
+	rot = 0,0,0,1.00000012
+	attRot = 0,0,0,1
+	attRot0 = 0,0.707106829,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = ForceHeaviest
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = Top,KCDE.Tianwen1.ZhurongFrontL_3832126512_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = MOTORIZED
+		isGrounded = False
+		autoFriction = True
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1.9
+		damperTweakable = 1
+		autoSpringDamper = False
+		suspensionPos = (-1, -1, -1)
+		suspensionDefaultPos = (0, 0, 0)
+		autoBoost = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSteering
+		isEnabled = True
+		autoSteeringAdjust = True
+		steeringEnabled = True
+		steeringInvert = False
+		angleTweakable = 45
+		responseTweakable = 2
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			SteeringToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			angleTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+				overrideIncremental0 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental1 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental2 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental3 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+			}
+			responseTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+				overrideIncremental0 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental1 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental2 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental3 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelMotor
+		isEnabled = True
+		autoTorque = True
+		motorEnabled = True
+		motorInverted = False
+		driveLimiter = 100
+		tractionControlScale = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MotorToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorEnable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorDisable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ActAutoTorqueToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBrakes
+		isEnabled = True
+		persistentId = 662792864
+		brakeTweakable = 50
+		brakeInput = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			BrakeAction
+			{
+				actionGroup = Brakes
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 5000
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.167999998
+		defaultScale = 0.167999998
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 5000
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (-0.31057781, 14.9350643, 0.397208005)
+		originalRotation = (0, 0, 0, 1.00000012)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.1, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 1.0, 0.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.Zhurong.Wheel_4293829822
+	partName = Part
+	persistentId = 814560543
+	pos = -0.323623598,14.9350643,0.0460259058
+	attPos = 0,0,0
+	attPos0 = 0.174684349,-0.097301333,0.025424402
+	rot = 0,0,0,1.00000012
+	attRot = 0,0,0,1
+	attRot0 = 0,0.707106829,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = ForceHeaviest
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = Top,KCDE.Tianwen1.ZhurongBogieL_3832126514_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = MOTORIZED
+		isGrounded = False
+		autoFriction = True
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1.9
+		damperTweakable = 1
+		autoSpringDamper = False
+		suspensionPos = (-1, -1, -1)
+		suspensionDefaultPos = (0, 0, 0)
+		autoBoost = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSteering
+		isEnabled = True
+		autoSteeringAdjust = True
+		steeringEnabled = True
+		steeringInvert = False
+		angleTweakable = 45
+		responseTweakable = 2
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			SteeringToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			angleTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+			responseTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelMotor
+		isEnabled = True
+		autoTorque = True
+		motorEnabled = True
+		motorInverted = False
+		driveLimiter = 100
+		tractionControlScale = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MotorToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorEnable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorDisable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ActAutoTorqueToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBrakes
+		isEnabled = True
+		persistentId = 1350982198
+		brakeTweakable = 50
+		brakeInput = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			BrakeAction
+			{
+				actionGroup = Brakes
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 5000
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.167999998
+		defaultScale = 0.167999998
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 5000
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (-0.323623598, 14.9350643, 0.0460259058)
+		originalRotation = (0, 0, 0, 1.00000012)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.1, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 1.0, 0.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.Zhurong.Wheel_4293829050
+	partName = Part
+	persistentId = 3165170627
+	pos = -0.323623598,14.9350643,-0.302322984
+	attPos = 0,0,0
+	attPos0 = -0.173664373,-0.097301363,0.025424402
+	rot = 0,0,0,1.00000012
+	attRot = 0,0,0,1
+	attRot0 = 0,0.707106829,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = ForceHeaviest
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = Top,KCDE.Tianwen1.ZhurongBogieL_3832126514_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = MOTORIZED
+		isGrounded = False
+		autoFriction = True
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1.9
+		damperTweakable = 1
+		autoSpringDamper = False
+		suspensionPos = (-1, -1, -1)
+		suspensionDefaultPos = (0, 0, 0)
+		autoBoost = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSteering
+		isEnabled = True
+		autoSteeringAdjust = True
+		steeringEnabled = True
+		steeringInvert = False
+		angleTweakable = 45
+		responseTweakable = 2
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			SteeringToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			angleTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+			responseTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelMotor
+		isEnabled = True
+		autoTorque = True
+		motorEnabled = True
+		motorInverted = False
+		driveLimiter = 100
+		tractionControlScale = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MotorToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorEnable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorDisable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ActAutoTorqueToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBrakes
+		isEnabled = True
+		persistentId = 3381595020
+		brakeTweakable = 50
+		brakeInput = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			BrakeAction
+			{
+				actionGroup = Brakes
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 5000
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.167999998
+		defaultScale = 0.167999998
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 5000
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (-0.323623598, 14.9350643, -0.302322984)
+		originalRotation = (0, 0, 0, 1.00000012)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.1, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 1.0, 0.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.Zhurong.Wheel_4293828284
+	partName = Part
+	persistentId = 2715871395
+	pos = 0.323625207,14.9350643,-0.303641319
+	attPos = 0,0,0
+	attPos0 = -0.174982649,-0.097301363,-0.025424402
+	rot = 0,-1.00000012,0,0
+	attRot = 0,-0.99999994,0,0
+	attRot0 = 0,-0.707106829,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = ForceHeaviest
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = Top,KCDE.Tianwen1.ZhurongBogieR_3832126517_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = MOTORIZED
+		isGrounded = False
+		autoFriction = True
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1.9
+		damperTweakable = 1
+		autoSpringDamper = False
+		suspensionPos = (-1, -1, -1)
+		suspensionDefaultPos = (0, 0, 0)
+		autoBoost = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSteering
+		isEnabled = True
+		autoSteeringAdjust = True
+		steeringEnabled = True
+		steeringInvert = False
+		angleTweakable = 45
+		responseTweakable = 2
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			SteeringToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			angleTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+			responseTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelMotor
+		isEnabled = True
+		autoTorque = True
+		motorEnabled = True
+		motorInverted = False
+		driveLimiter = 100
+		tractionControlScale = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MotorToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorEnable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorDisable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ActAutoTorqueToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBrakes
+		isEnabled = True
+		persistentId = 3118857987
+		brakeTweakable = 50
+		brakeInput = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			BrakeAction
+			{
+				actionGroup = Brakes
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 5000
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.167999998
+		defaultScale = 0.167999998
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 5000
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (0.323625207, 14.9350643, -0.303641319)
+		originalRotation = (0, -1.00000012, 0, 0)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.1, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 1.0, 0.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.Zhurong.Wheel_4293827524
+	partName = Part
+	persistentId = 1053678848
+	pos = 0.310579419,14.9350643,0.39588961
+	attPos = 0,0,0
+	attPos0 = 0.282947809,-0.129368767,-0.056178614
+	rot = 0,-1.00000012,0,0
+	attRot = 0,-0.99999994,0,0
+	attRot0 = 0,-0.707106829,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = ForceHeaviest
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = Top,KCDE.Tianwen1.ZhurongFrontR_3832126515_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = MOTORIZED
+		isGrounded = False
+		autoFriction = True
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1.9
+		damperTweakable = 1
+		autoSpringDamper = False
+		suspensionPos = (-1, -1, -1)
+		suspensionDefaultPos = (0, 0, 0)
+		autoBoost = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSteering
+		isEnabled = True
+		autoSteeringAdjust = True
+		steeringEnabled = True
+		steeringInvert = False
+		angleTweakable = 45
+		responseTweakable = 2
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			SteeringToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			angleTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+			responseTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelMotor
+		isEnabled = True
+		autoTorque = True
+		motorEnabled = True
+		motorInverted = False
+		driveLimiter = 100
+		tractionControlScale = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MotorToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorEnable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorDisable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ActAutoTorqueToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBrakes
+		isEnabled = True
+		persistentId = 1475059247
+		brakeTweakable = 50
+		brakeInput = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			BrakeAction
+			{
+				actionGroup = Brakes
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 5000
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.167999998
+		defaultScale = 0.167999998
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 5000
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (0.310579419, 14.9350643, 0.39588961)
+		originalRotation = (0, -1.00000012, 0, 0)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.1, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 1.0, 0.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.Zhurong.Wheel_4293826770
+	partName = Part
+	persistentId = 405736467
+	pos = 0.323625207,14.9350643,0.0447076596
+	attPos = 0,0,0
+	attPos0 = 0.173366095,-0.097301333,-0.025424402
+	rot = 0,-1.00000012,0,0
+	attRot = 0,-0.99999994,0,0
+	attRot0 = 0,-0.707106829,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = ForceHeaviest
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = Top,KCDE.Tianwen1.ZhurongBogieR_3832126517_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08_-3.82145737E-09|0.13057059|-0.00065912609_-2.98023224E-08|1|5.96046448E-08
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleWheelBase
+		isEnabled = True
+		wheelType = MOTORIZED
+		isGrounded = False
+		autoFriction = True
+		frictionMultiplier = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ActAutoFrictionToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSuspension
+		isEnabled = True
+		springTweakable = 1.9
+		damperTweakable = 1
+		autoSpringDamper = False
+		suspensionPos = (-1, -1, -1)
+		suspensionDefaultPos = (0, 0, 0)
+		autoBoost = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelSteering
+		isEnabled = True
+		autoSteeringAdjust = True
+		steeringEnabled = True
+		steeringInvert = False
+		angleTweakable = 45
+		responseTweakable = 2
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			SteeringToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			angleTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+			responseTweakable
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelMotor
+		isEnabled = True
+		autoTorque = True
+		motorEnabled = True
+		motorInverted = False
+		driveLimiter = 100
+		tractionControlScale = 1
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			MotorToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorEnable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			MotorDisable
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+			ActAutoTorqueToggle
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelBrakes
+		isEnabled = True
+		persistentId = 3470970773
+		brakeTweakable = 50
+		brakeInput = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			BrakeAction
+			{
+				actionGroup = Brakes
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleWheelDamage
+		isEnabled = True
+		isDamaged = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 5000
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.167999998
+		defaultScale = 0.167999998
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 5000
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (0.323625207, 14.9350643, 0.0447076596)
+		originalRotation = (0, -1.00000012, 0, 0)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.1, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, 1.0, 0.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+}
+PART
+{
+	part = KCDE.Tianwen1.ZHurong.Antenna_4293822838
+	partName = Part
+	persistentId = 2597802108
+	pos = 7.57732778E-07,15.000001,-0.419999987
+	attPos = 0,0,0
+	attPos0 = -3.57540557E-08,-0.420000046,5.96046448E-08
+	rot = 0,0,0,1.00000012
+	attRot = 0,0,0,1
+	attRot0 = -0.707106829,0,0,0.707106829
+	mir = 1,1,1
+	symMethod = Radial
+	autostrutMode = Off
+	rigidAttachment = False
+	istg = -1
+	resPri = 0
+	dstg = 0
+	sidx = -1
+	sqor = -1
+	sepI = -1
+	attm = 0
+	sameVesselCollision = False
+	modCost = 0
+	modMass = 0
+	modSize = 0,0,0
+	attN = Bottom,KCDE.Tianwen1.Zhurong_4293838494_-9.50932663E-05|0.256199956|0.0185999405_0|-1.00000012|-1.1920929E-07_-9.50932663E-05|0.256199956|0.0185999405_0|-1.00000012|-1.1920929E-07
+	EVENTS
+	{
+	}
+	ACTIONS
+	{
+		ToggleSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		SetSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+		RemoveSameVesselInteraction
+		{
+			actionGroup = None
+			wasActiveBeforePartWasAdjusted = False
+		}
+	}
+	PARTDATA
+	{
+	}
+	MODULE
+	{
+		name = ModuleAnimateGeneric
+		isEnabled = True
+		aniState = LOCKED
+		animSwitch = True
+		animTime = 0
+		animSpeed = 1
+		deployPercent = 100
+		animationIsDisabled = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			ToggleAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		AXISGROUPS
+		{
+			deployPercent
+			{
+				axisGroup = None
+				axisIncremental = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				axisSpeedMultiplier = 0
+				axisInverted = None
+				overrideIncremental0 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental1 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental2 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+				overrideIncremental3 = Pitch, Yaw, Roll, TranslateX, TranslateY, TranslateZ, WheelSteer, WheelThrottle, Custom01, Custom02, Custom03, Custom04
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleDataTransmitter
+		isEnabled = True
+		xmitIncomplete = False
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+			StartTransmissionAction
+			{
+				actionGroup = None
+				wasActiveBeforePartWasAdjusted = False
+			}
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = Refunding
+		isEnabled = True
+		active = True
+		OriginalCost = 600
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = TweakScale
+		isEnabled = True
+		type = stack
+		active = True
+		available = True
+		currentScale = 0.779999971
+		defaultScale = 0.779999971
+		defaultTransformScale = (0, 0, 0)
+		DryCost = 600
+		OriginalCrewCapacity = 0
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = AttachedOnEditor
+		isEnabled = True
+		active = True
+		originalPos = (7.57732778E-07, 15.000001, -0.419999987)
+		originalRotation = (0, 0, 0, 1.00000012)
+		moduleVersion = 6
+		stagingEnabled = True
+		originalAttachNodePos = (0.0, 0.3, 0.0)
+		originalAttachNodeSize = 0
+		originalAttachNodeOrientation = (0.0, -1.0, 0.0)
+		originalAttachNodeOffset = (0.0, 0.0, 0.0)
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+	MODULE
+	{
+		name = ModuleTripLogger
+		isEnabled = True
+		stagingEnabled = True
+		EVENTS
+		{
+		}
+		ACTIONS
+		{
+		}
+		Log
+		{
+			flight = 0
+		}
+		UPGRADESAPPLIED
+		{
+		}
+	}
+}
