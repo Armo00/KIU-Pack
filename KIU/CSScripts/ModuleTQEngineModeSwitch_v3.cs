@@ -102,7 +102,10 @@ namespace KCLV_CustomPlugins
             FindEngine();
             FindEngineConfigs();
             FindStockEngines();
-            FindWaterfallTargets();
+            // Editor parts can survive the scene flag change for a frame. Only the
+            // flight instance owns initialized Waterfall controllers.
+            if (HighLogic.LoadedSceneIsFlight)
+                FindWaterfallTargets();
 
             if (engine != null && engineConfigs != null && setConfiguration != null)
             {
@@ -388,7 +391,8 @@ namespace KCLV_CustomPlugins
 
         public void LateUpdate()
         {
-            if (!initialized || !HighLogic.LoadedSceneIsFlight) return;
+            if (!initialized || waterfallTargets.Count == 0 || !HighLogic.LoadedSceneIsFlight ||
+                !FlightGlobals.ready || vessel == null || engine == null) return;
 
             float throttle = engine.isOperational ? engine.currentThrottle : 0f;
             foreach (WaterfallTarget target in waterfallTargets)
