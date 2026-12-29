@@ -1,9 +1,9 @@
 {
   "project": "CZ-10B",
-  "version": "1.0.5",
-  "status": "YF-219E 三种构型与兼容模型精修，新增喷管热发光。",
-  "baseline_runtime_commit": "8dfedbc24379f798aa8266ffdb02eb7f13ca2202",
-  "baseline_archive": "CZ-10B/versions/v1.0.4",
+  "version": "1.0.6",
+  "status": "YF-219 三种构型与九发引擎舱联调。安装节点和盖板独立切换，修正固定侧筒和作动管线。",
+  "baseline_runtime_commit": "8351e5de51f860a86ba081b3e530d91b3f5335fb",
+  "baseline_archive": "CZ-10B/versions/v1.0.5",
   "changes": [
     "全套Part脏污与材质统一",
     "二级龙纹与logo边缘清晰度",
@@ -19,11 +19,11 @@
   ],
   "working_sources": [
     {
-      "path": "CZ-10B/versions/v1.0.5/CZ10B_1.0.5.blend",
-      "sha256": "10d842ca6d7d0222da388dd92484c9920a3459ee366a9075f3ecda7c8ef0c15e"
+      "path": "CZ-10B/versions/v1.0.6/CZ10B_1.0.6.blend",
+      "sha256": "629d7b93a2fc095ce11feb68a60785160cf1b708c1b91e2dae065ec922379e78"
     }
   ],
-  "source_archive_status": "1.0.5",
+  "source_archive_status": "1.0.6",
   "default_orientation": {
     "rocket_model_unity_y_degrees": 45,
     "launch_erector_model_unity_y_degrees": 180,
@@ -40,8 +40,8 @@
     "Shared_CHN.v1.0.0.dds",
     "Shared_ChinaRocketText.v1.0.1.dds"
   ],
-  "validation_state": "KSP 1.12.3 (isolated): three B9 modes on a restrained test stand. Non-B9 fallback inspected offline only.",
-  "source_archive": "CZ-10B/versions/v1.0.5/CZ10B_1.0.5.blend",
+  "validation_state": "KSP 1.12.3, RealFuels, B9 and Waterfall. VAB, save and reload, 1+8 symmetry and restrained firings. Four nine-engine setups and all three YF-219 modes. No free flight. Legacy single-vacuum fallback inspected offline only.",
+  "source_archive": "CZ-10B/versions/v1.0.6/CZ10B_1.0.6.blend",
   "previous_native_verification": {
     "report": "local_workspace/CZ-10B/working/refinement_1.0.1/Report.html",
     "record": "local_workspace/CZ-10B/working/refinement_1.0.1/checks/final_verification101.json",
@@ -670,5 +670,73 @@
       "path": "local_workspace/CZ-10B/working/refinement_1.0.2/models/YF219E_PumpAfter_1.0.2_WORKING.blend",
       "sha256": "1fedd4501310dc8891d1485e44156ce676fcc280482696001cfdababf3ff2980"
     }
-  ]
+  ],
+  "engine_qa_20261229": {
+    "date": "2026-12-29",
+    "source_archive": "CZ-10B/versions/v1.0.6",
+    "manifest": "CZ-10B/versions/v1.0.6/manifest.json",
+    "report": "CZ-10B/versions/v1.0.6/Report.html",
+    "examples": [
+      "CZ-10B/versions/v1.0.6/interfaces/CZ10B-YF105-RF.craft",
+      "CZ-10B/versions/v1.0.6/interfaces/CZ10B-YF219E-RF.craft"
+    ],
+    "checks": {
+      "assembly": "VAB centre plus one eight-way group, default orientation at nineEngine1",
+      "commands_per_cluster": 27,
+      "cluster_frames": 5703,
+      "collisions_with_cover": 0,
+      "collisions_with_other_engines": 0,
+      "visible_moving_vs_skirt": 0,
+      "restrained": true
+    },
+    "validated": [
+      {
+        "engine": "N10",
+        "mount": "DropMinus10",
+        "cover": "Drop100",
+        "frames": 1231,
+        "min_projected_mm": 70.669
+      },
+      {
+        "engine": "N30",
+        "mount": "DropMinus30",
+        "cover": "Drop100",
+        "frames": 1188,
+        "min_projected_mm": 10.202
+      },
+      {
+        "engine": "E30",
+        "mount": "Drop30",
+        "cover": "Drop30",
+        "frames": 1705,
+        "min_projected_mm": 8.747
+      },
+      {
+        "engine": "E50",
+        "mount": "Drop50",
+        "cover": "Drop50",
+        "frames": 1579,
+        "min_projected_mm": 9.031
+      }
+    ],
+    "runtime_sha256": {
+      "Assets/EngineSkirtSwitch.mu": "1301f09090c50056b1a81507ce868c1c41f29925d9d68433a1ecbc0bfabb4685",
+      "Assets/YF219.mu": "827e63cacd6351a60f48ab67c0c9d1009eb9e3a4a60d851c38af3e1e814a0e2d",
+      "Assets/YF219E_Alloy.dds": "6d946d84adb92784a64e6b4ec3c5cdfc6925a3275fa126efb7577465c721bfab",
+      "Assets/YF219E_FittingsNRM.dds": "bc3c99bd7941ce5b1b6e3ee9fe50aef6fc8da45388f5f6f434573a02b5430384",
+      "Assets/YF219E_Machinery.dds": "e93c61e344486af33a3a030642a314bf42a72fe3fefa2f9be0cd0e259a8f1d06",
+      "Assets/YF219E_Service.png": "730dc46426527f669f9fc898cd47b20cd84e452bbbeab3f091c711a60afb696f",
+      "Assets/YF219Switch.mu": "e344d0b0dc6258fefb2e3a540d5ae4c09253c7ad539c9518fe10adc08d8bdf15",
+      "Compatibility/B9PartSwitch/B9_EngineLayout.cfg": "448c241071ca3aeb8f1fe48eed328cc75c4174019a2d243b1d1462a60981a7b1",
+      "Localization/en_us.cfg": "d10f29b2647c3892d12aaa75dfd13164ba44200f9cec67cde89c4f36b764103a",
+      "Localization/zh-cn.cfg": "ff9423bb97b3fd754559fcccb366def4732d40e8f047eb40ec653e42ccd99b48"
+    },
+    "scope": "RF scale. Existing fixed interfaces inside the bay retained. No plugin or engine performance changes.",
+    "asset_notes": [
+      "Updated engine surface and fitting maps, preserving single-pass baked occlusion.",
+      "Raised the sea-level flange and its fasteners 74 mm.",
+      "Shifted the upper variants’ fixed housing by 55 mm. Both hydraulic ends follow their existing actuators.",
+      "Separate cutouts for YF-219E and YF-105, including six selectable plate positions."
+    ]
+  }
 }
