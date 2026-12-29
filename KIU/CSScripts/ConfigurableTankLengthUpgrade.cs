@@ -4,6 +4,10 @@ using System.IO;
 using SaveUpgradePipeline;
 using UnityEngine;
 
+// ModUpgradePipeline checks the installed version against TargetVersion.
+[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
+
 // The upgrade runs on saved PART nodes before PartModule reconstruction, where
 // the old sibling B9 node is still available. Rules are cfg-owned and explicit.
 [UpgradeModule(LoadContext.SFS | LoadContext.Craft, sfsNodeUrl="GAME/FLIGHTSTATE/VESSEL/PART", craftNodeUrl="PART")]
