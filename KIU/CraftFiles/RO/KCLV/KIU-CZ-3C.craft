@@ -1671,6 +1671,14 @@ PART
 		{
 		}
 	}
+	MODULE
+	{
+		name = ModuleB9PartSwitch
+		isEnabled = True
+		stagingEnabled = True
+		moduleID = KIUFamilyLivery
+		currentSubtype = CZ_3B
+	}
 	RESOURCE
 	{
 		name = PBAN
@@ -7130,7 +7138,7 @@ PART
 	modCost = 0
 	modMass = 0
 	modSize = 0,0,0
-	link = CZ2.StructuralWing.TypeA_4292630818
+	link = KCLV.CZ7.8.Wing_4292630818
 	sym = KCLV.YF-20.Series.Engine_4292553648
 	attN = top,KCLV.CZ3.BOOSTER.TANK_4292637536_0.0150532983|0.89747411|-8.09650264E-11_0.0697564632|0.997564018|-7.29924068E-08_0.0150532983|0.89747411|-8.09650264E-11_0.0697564632|0.997564018|-7.29924068E-08
 	attN = top2,Null_0_0.0150532983|0.89747411|0_1.00000012|1.84392476E-07|-1.19209304E-07_0.0150532983|0.89747411|0_1.00000012|1.84392476E-07|-1.19209304E-07
@@ -7448,12 +7456,12 @@ PART
 }
 PART
 {
-	part = CZ2.StructuralWing.TypeA_4292630818
+	part = KCLV.CZ7.8.Wing_4292630818
 	partName = Part
 	persistentId = 2633665774
-	pos = -2.9432447,6.20610428,2.94325376
+	pos = -2.956679731,6.206104285,2.956688786
 	attPos = 0,0,0
-	attPos0 = -1.07692146,0.157531545,3.36208359E-08
+	attPos0 = -1.095921459,0.1575315457,3.362083563e-08
 	rot = -7.78749154E-08,0.382683337,-1.1290328E-07,0.923879623
 	attRot = 0,0,0,1
 	attRot0 = -1.24344979E-14,-7.10542736E-15,-1.91045277E-08,1
@@ -7472,8 +7480,8 @@ PART
 	modCost = 0
 	modMass = 0
 	modSize = 0,0,0
-	sym = CZ2.StructuralWing.TypeA_4292552862
-	srfN = srfAttach,KCLV.YF-20.Series.Engine_4292632784,YF20SHELLCCC.002,-0.0189999994|0|0,1|0|0,-0.0189999994|0|0
+	sym = KCLV.CZ7.8.Wing_4292552862
+	srfN = srfAttach,KCLV.YF-20.Series.Engine_4292632784,YF20SHELLCCC.002,0|0|0,1|0|0,0|0|0
 	EVENTS
 	{
 	}
@@ -7502,61 +7510,6 @@ PART
 	{
 		name = ModuleLiftingSurface
 		isEnabled = True
-		stagingEnabled = True
-		EVENTS
-		{
-		}
-		ACTIONS
-		{
-		}
-		UPGRADESAPPLIED
-		{
-		}
-	}
-	MODULE
-	{
-		name = KerwisShader
-		isEnabled = True
-		CurrentTextureVariant = 
-		stagingEnabled = True
-		EVENTS
-		{
-		}
-		ACTIONS
-		{
-		}
-		UPGRADESAPPLIED
-		{
-		}
-	}
-	MODULE
-	{
-		name = Refunding
-		isEnabled = True
-		active = True
-		OriginalCost = 500
-		stagingEnabled = True
-		EVENTS
-		{
-		}
-		ACTIONS
-		{
-		}
-		UPGRADESAPPLIED
-		{
-		}
-	}
-	MODULE
-	{
-		name = TweakScale
-		isEnabled = True
-		active = True
-		available = True
-		currentScale = 1
-		defaultScale = 1
-		defaultTransformScale = (0, 0, 0)
-		DryCost = 500
-		OriginalCrewCapacity = 0
 		stagingEnabled = True
 		EVENTS
 		{
@@ -8252,7 +8205,7 @@ PART
 	modCost = 0
 	modMass = 0
 	modSize = 0,0,0
-	link = CZ2.StructuralWing.TypeA_4292552862
+	link = KCLV.CZ7.8.Wing_4292552862
 	sym = KCLV.YF-20.Series.Engine_4292632784
 	attN = top,KCLV.CZ3.BOOSTER.TANK_4292553982_0.0150532983|0.89747411|-8.09650264E-11_0.0697564632|0.997564018|-7.29924068E-08_0.0150532983|0.89747411|-8.09650264E-11_0.0697564632|0.997564018|-7.29924068E-08
 	attN = top2,Null_0_0.0150532983|0.89747411|0_1.00000012|1.84392476E-07|-1.19209304E-07_0.0150532983|0.89747411|0_1.00000012|1.84392476E-07|-1.19209304E-07
@@ -8570,12 +8523,12 @@ PART
 }
 PART
 {
-	part = CZ2.StructuralWing.TypeA_4292552862
+	part = KCLV.CZ7.8.Wing_4292552862
 	partName = Part
 	persistentId = 2840197795
-	pos = 2.9432652,6.20610428,-2.94325376
+	pos = 2.956700235,6.206104285,-2.956688787
 	attPos = 0,0,0
-	attPos0 = -1.07692146,0.157531545,3.36208359E-08
+	attPos0 = -1.095921459,0.1575315457,3.362083563e-08
 	rot = -1.12903273E-07,0.923879623,7.78749367E-08,-0.382683367
 	attRot = 0,0,0,1
 	attRot0 = -1.24344979E-14,-7.10542736E-15,-1.91045277E-08,1
@@ -8594,8 +8547,8 @@ PART
 	modCost = 0
 	modMass = 0
 	modSize = 0,0,0
-	sym = CZ2.StructuralWing.TypeA_4292630818
-	srfN = srfAttach,KCLV.YF-20.Series.Engine_4292553648,YF20SHELLCCC.002,-0.0189999994|0|0,1|0|0,-0.0189999994|0|0
+	sym = KCLV.CZ7.8.Wing_4292630818
+	srfN = srfAttach,KCLV.YF-20.Series.Engine_4292553648,YF20SHELLCCC.002,0|0|0,1|0|0,0|0|0
 	EVENTS
 	{
 	}
@@ -8624,61 +8577,6 @@ PART
 	{
 		name = ModuleLiftingSurface
 		isEnabled = True
-		stagingEnabled = True
-		EVENTS
-		{
-		}
-		ACTIONS
-		{
-		}
-		UPGRADESAPPLIED
-		{
-		}
-	}
-	MODULE
-	{
-		name = KerwisShader
-		isEnabled = True
-		CurrentTextureVariant = 
-		stagingEnabled = True
-		EVENTS
-		{
-		}
-		ACTIONS
-		{
-		}
-		UPGRADESAPPLIED
-		{
-		}
-	}
-	MODULE
-	{
-		name = Refunding
-		isEnabled = True
-		active = True
-		OriginalCost = 500
-		stagingEnabled = True
-		EVENTS
-		{
-		}
-		ACTIONS
-		{
-		}
-		UPGRADESAPPLIED
-		{
-		}
-	}
-	MODULE
-	{
-		name = TweakScale
-		isEnabled = True
-		active = True
-		available = True
-		currentScale = 1
-		defaultScale = 1
-		defaultTransformScale = (0, 0, 0)
-		DryCost = 500
-		OriginalCrewCapacity = 0
 		stagingEnabled = True
 		EVENTS
 		{
