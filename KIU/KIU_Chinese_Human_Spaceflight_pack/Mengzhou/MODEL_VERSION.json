@@ -1,0 +1,394 @@
+{
+  "model_project": "Mengzhou-IVA",
+  "version": "v_beta_0.0.1",
+  "date": "2026-12-29",
+  "state": "archived_beta",
+  "archive_baseline": "v0.4.1-dev",
+  "baseline_runtime_commit": "9bed6c5f898d74cd79514dbf643c49eab1539da3",
+  "crew_options": [
+    3,
+    7
+  ],
+  "default_crew_capacity": 7,
+  "supported_rescaleFactor": 1.0,
+  "selection": {
+    "module": "ModuleMengzhouCabin",
+    "assembly": "Plugins/KIUMengzhouCabin.dll",
+    "sha256": "227b5c6d75041eb61d10c440ab273e440b1474b3f55ac9621a4ba40715179213",
+    "persistent_key": "cabinSeats",
+    "part": "KCHS_Mengzhou_ReEntry_Module",
+    "locations": [
+      "editor",
+      "active vessel external flight view"
+    ]
+  },
+  "layouts": {
+    "3": {
+      "internal": "KIU_Mengzhou_Lunar",
+      "mission": "lunar",
+      "seats": 3,
+      "rear_interactive_screens": 0,
+      "rear_page_buttons": 0,
+      "rear_task_lights": 0,
+      "interior": "Spaces/Mengzhou_Lunar.mu",
+      "source": "local_workspace/Mengzhou_IVA/v_beta_0.0.1/Mengzhou_3P_v_beta_0.0.1.blend",
+      "source_sha256": "d12f1f2603cda365802a6b4e6021e67dfa8a0e17e4d55cb6d11a56cfc9f4a0d1",
+      "enhanced_props": 157,
+      "sightline_samples": 108,
+      "archive_source": "Mengzhou-IVA/versions/v_beta_0.0.1/Mengzhou_3P_v_beta_0.0.1.blend"
+    },
+    "7": {
+      "internal": "KIU_Mengzhou_IVA",
+      "mission": "earth_orbit",
+      "seats": 7,
+      "rear_interactive_screens": 4,
+      "rear_page_buttons": 12,
+      "rear_task_lights": 4,
+      "interior": "Spaces/Mengzhou_IVA.mu",
+      "source": "local_workspace/Mengzhou_IVA/v_beta_0.0.1/Mengzhou_7P_v_beta_0.0.1.blend",
+      "source_sha256": "0e36650c00548f2496b9ff94b29b15f202fd65a2498ec0679cd64cc80a1d923f",
+      "enhanced_props": 165,
+      "sightline_samples": 252,
+      "archive_source": "Mengzhou-IVA/versions/v_beta_0.0.1/Mengzhou_7P_v_beta_0.0.1.blend"
+    }
+  },
+  "flight_stations": 3,
+  "enhanced_main_mfds": 4,
+  "operator_panels": 5,
+  "window_views": 2,
+  "faceplates": 28,
+  "pilot_panel_prop_placements": 135,
+  "screen_print_sha256": "b093569510364a7836f8617afdd191702059815a8f8293d3a97240ed2f8624db",
+  "freeiva_secondary_registration": "KSP loading hook on the same capsule prefab",
+  "external_model_and_textures_changed": false,
+  "parachute_control": {
+    "mode": "player_assigned_stock_action_groups",
+    "fixed_chute_groups": false,
+    "independent_chute_state_display": false
+  },
+  "validation": {
+    "KSP": "1.12.3",
+    "run": "mengzhou-iva-beta001-validation11",
+    "scope": "KSP 1.12.3, real-scale capsule. Both interiors, crew switches and saved states, controls, power loss, docking, training flight, seven-crew atmospheric entry and landing using KIU stock recovery. Refer to the flight and patch evidence in operations. No RealChute, FAR or RO plugin flight.",
+    "flight_capacity_boundary_tested": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "connected_crew_retained": true,
+    "editor_manifest_checked": true,
+    "external_portraits_checked": true,
+    "controls_checked": 204,
+    "verification_method": "Seat-camera first-hit checks, native button handlers, RPM render textures, game telemetry, editor manifests, crew indices, saves and framebuffer captures.",
+    "offline_geometry": "Static stock avatar intersections, two seated eye heights, serialised geometry and animation keys.",
+    "record": "local_workspace/Mengzhou_IVA/v_beta_0.0.1/review/index.html",
+    "docked_transit_run": "mengzhou-iva-beta001-deck05",
+    "adjacent_cabin_test_fixture_shipped": false,
+    "temporary_deployment_restored": true,
+    "layout_baseline_run": "mengzhou-iva-beta001-deck04",
+    "runtime_matches": [
+      "mengzhou-iva-beta001-validation11",
+      "mengzhou-iva-beta001-validation03",
+      "mengzhou-iva-beta001-validation04",
+      "mengzhou-iva-beta001-validation05",
+      "mengzhou-iva-beta001-validation08",
+      "mengzhou-iva-beta001-validation09",
+      "mengzhou-iva-beta001-validation10"
+    ],
+    "independent_edit": {
+      "Mengzhou_ReEntry_Module.cfg": {
+        "commit": "8351e5de",
+        "original": "6b6fd82dda30816d101e70497352ea0052edda885cd19f94ba2d6600f29db02c",
+        "current": "754c91611ceed681e8798a935c83f5662ee17bb720eb3a150f1867db6404ea33",
+        "scope": "RCS volume keys only"
+      }
+    },
+    "instrument_profiles": [
+      "full",
+      "full",
+      "noaset",
+      "stock",
+      "stock",
+      "full",
+      "full"
+    ],
+    "operations": {
+      "all_custom_groups_checked_in_both_layouts": true,
+      "custom_groups": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "seats_with_page_and_reading_light_check": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "simultaneous_mfd_page_preservation": "7-3-7",
+      "orbital_orientation_checked": [
+        "radial_in",
+        "radial_out",
+        "prograde",
+        "retrograde"
+      ],
+      "docked_and_released": true,
+      "training_flight": "3 crew, stock training chutes, initial pad launch through a save reload to LANDED",
+      "power_restore_checked": true,
+      "protected_stage_press_kept_stage": true,
+      "protected_abort_covered": true,
+      "undock_recheck": true,
+      "new_page_key_checks": 16,
+      "seven_person_entry": {
+        "initial_asl_m": 77363.613,
+        "initial_orbital_m_s": 2227.243,
+        "preserved_parts": 5,
+        "crew": 7,
+        "landing": "LANDED",
+        "native_stock_canopy": true,
+        "RealChute_tested": false,
+        "early_rcs_replay_to_m": 17745,
+        "peak_g": 4.477
+      },
+      "offline_profiles_checked": 16,
+      "verified_fallbacks": [
+        {
+          "ASET": false,
+          "RPM": true,
+          "FreeIVA": true,
+          "confirmed": 52,
+          "tested": 52
+        },
+        {
+          "ASET": false,
+          "RPM": false,
+          "FreeIVA": false,
+          "confirmed": 24,
+          "tested": 24
+        }
+      ],
+      "test_datum": {
+        "node_names": [
+          "SheldNode",
+          "BottomNode"
+        ],
+        "shield_y_m": 1.4,
+        "surface_angle_22km_deg": [
+          87.356,
+          0.0
+        ]
+      },
+      "stock_light_regression": {
+        "run": "mengzhou-iva-beta001-validation05",
+        "speed_checks": 28,
+        "lamp_checks_affected": 24
+      },
+      "flight_configuration": {
+        "path": "Compatibility/EntryAerodynamics.cfg",
+        "sha256": "262e26fda6eaf2155254eb041adc4c9e21658b8f48fc642a0c7b1ecd55c46b83",
+        "run": "mengzhou-iva-beta001-validation05",
+        "peak_surface_error_28_to_18_km": 0.0598,
+        "pressure_centre_local_y_m": 1.4,
+        "peak_dynamic_pressure_kpa": 7.467,
+        "comparison_pressure_kpa": 40.196,
+        "stock_case_only": true,
+        "physical_part_configs_overwritten": false
+      },
+      "stock_light_isolation": {
+        "condition": "!RasterPropMonitor",
+        "lamp_units": 8,
+        "file_hashes": {
+          "Compatibility/StockOnlyLights.cfg": "e829dc98390d0bb89509fb6045214e08531c28f492a0223a93c2aa94be0908cf",
+          "Spaces/MZ_Local_LampUnit0.mu": "286ae6580796908f91cdecfb1b79e56c8a9d1aa082cf10176e95cbe8b5daadee",
+          "Spaces/MZ_Local_LampUnit1.mu": "da61b668ee7d47dd0897eb7a96d1e1c80538714c8bfd344073e1fa64b6eb3391",
+          "Spaces/MZ_Local_LampUnit2.mu": "9bd84e8face776858052bfdd26b54452fd4a808153b497c4b5be6633adf4b5da",
+          "Spaces/MZ_Local_LampUnit3.mu": "026b91b99ee6be0fcd1073042cd96b5b2e5c3cb10c9c1c4824c6ad71b13a98f1",
+          "Spaces/MZ_Local_LampUnit4.mu": "88447dece1501c1693a011e6804f10fb89b5dff5f1c9de11a6473059246b4e33",
+          "Spaces/MZ_Local_LampUnit5.mu": "d6390a94a9346f4ee0bef82f3f0452782a4ce22f70a1a79a58c1584db28627ae",
+          "Spaces/MZ_Local_LampUnit6.mu": "17c615b8327e5327a8f2f1bdfbfbc8a0cdabfe6150c31a1a7148ebd79efe9f94",
+          "Spaces/MZ_Local_LampUnit7.mu": "33e9558515be064997553dd8a00187fe450c759a80aae81a546519f24dccffab",
+          "Spaces/MZ_Local_RearReadouts.mu": "b5b3b6ed14daeaf55f1f4f0de375cc38d924d336c1fdcbc0de7ef07607ca983c",
+          "Spaces/MZ_Local_StockDeck.mu": "7e44acd15c0923f3b2b1c14a6dc91201e9f214000318f8492f7bc21bdb968850",
+          "Spaces/MZ_Local_StockRear.mu": "cf993584e1844625868e2ded05d6e1d36f9f5381cd5071b2724d85e243e69dc8"
+        },
+        "source": "tools/stock_isolation.py",
+        "maximum_verified_position_delta_m": 6.36403456451375e-07,
+        "native_tested": true,
+        "run": "mengzhou-iva-beta001-validation08"
+      },
+      "seven_seat_recovery": {
+        "run": "mengzhou-iva-beta001-validation09",
+        "records": 2104,
+        "peak_g": 3.296,
+        "peak_kpa": 10.381,
+        "max_angle_deg": 0.0638,
+        "precontact_m_s": 3.855,
+        "start_alt_m": 77415.708,
+        "rcs": false,
+        "crew": 7,
+        "checkpoints": [
+          "1ea0dd633408bece3c533c71c600b45dac6d4041d0bf3e18bbf76e14d6d1a758",
+          "ca7dc59208b92e84c06d01d5198a756b06212f4fbc03a50f02ca40f82bfe250e",
+          "71746fb68ea116c5edfe169ea2e892b8e293519403acc10bd6d98805bb226438",
+          "c14f59f04aa50cfa62407e150255bfc4a282badacdddf4688ffe53fdd01ca45c",
+          "eff32d3870e22289fd9670ac168271bc020334fbed2b4a0d8ca5deda77a7f032",
+          "6c3cf5ad65deddfb4576078b7cb529ae109f5d4e0b4ace6d10d6e6cba15c769c"
+        ],
+        "landing": "LANDED",
+        "continuous": true
+      },
+      "controls_verified": {
+        "previous": 164,
+        "added": 40,
+        "unique_hits": 204,
+        "definitions": 204,
+        "counts": "First hit and handler, identified by prop, collider and ordinal. Excludes the two FreeIVA hatches.",
+        "landing_run": "mengzhou-iva-beta001-validation09",
+        "bench_run": "mengzhou-iva-beta001-validation10",
+        "navigation_tests": 80,
+        "menu_transitions": 8,
+        "armored_input_tests": [
+          11
+        ],
+        "physical_pointer_used": false,
+        "lever_drag_offline_cases": 6,
+        "alarm_conditions": "Low charge in native flight. Three other conditions stimulated at the animator in a separate test."
+      },
+      "configuration_profiles": {
+        "session": "mengzhou-iva-beta001-validation11",
+        "baseline": 16,
+        "candidate": 16,
+        "isolated": true,
+        "sources": {
+          "RealChute": "8204d2f98e2e73a9f525b4b613f211be9e329cb4a89d0259557859f1f0292070",
+          "FAR": "52e38e7ef738956ee3fefbb00dc7640dcade8f1929e1c64f7671f1e260ae59c2",
+          "RO": "11dea71f7c2dc463757ac3af3459b17ccb835d931cc1c6c5145c5fb62a0b7494"
+        },
+        "modules_not_flight_tested": [
+          "RealChute",
+          "RealismOverhaul",
+          "FerramAerospaceResearch"
+        ],
+        "patch_sha256": "93699bc999a5b65ba6c3699b7c12654b058266ad86bb44e318cafd1f48413be4",
+        "strict_filter_pairs": 8,
+        "strict_filter_source": "Offline MM 4.2.3.0",
+        "control_parts": 128,
+        "offline_result": "faa67eeff1590c50144bfe94454b35e1819de8199be9380990d9415200d9431a"
+      },
+      "reviewed_configs": {
+        "primary": "mengzhou-iva-beta001-validation11",
+        "files": {
+          "Compatibility/ComputerKeys.cfg": "4eb5cc91e783401ee3a69ffddd482ccc314be2736d73b0148c6dc1f17069148e",
+          "Compatibility/MFDNavigation.cfg": "488b985520a85ca40e1fc5be66df147349534fcb747446c26f308d754c35a1ef",
+          "Compatibility/ThrustSelector.cfg": "c49e69c67c37f7f29c7aa13bdf1b930285cd1136e9cc96a3e0faddd13dd77ad8",
+          "Compatibility/WarningAcknowledgement.cfg": "3b84319b98d4d933344e2f1c01c19c9d1bcfd8740e833cb9da562ec3269c3eee",
+          "Compatibility/RecoveryCompatibility.cfg": "93699bc999a5b65ba6c3699b7c12654b058266ad86bb44e318cafd1f48413be4"
+        }
+      },
+      "warning_acknowledgement": "Two separate low-charge loops, acknowledged at each light. Shared loop not installed.",
+      "native_runs": [
+        {
+          "name": "mengzhou-iva-beta001-validation01",
+          "profile": "full",
+          "matches": false,
+          "command_errors": 0,
+          "prequit_exceptions": 32,
+          "shutdown_rpm": 147
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation02",
+          "profile": "full",
+          "matches": false,
+          "command_errors": 1,
+          "prequit_exceptions": 31,
+          "shutdown_rpm": 147
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation03",
+          "profile": "full",
+          "matches": true,
+          "command_errors": 0,
+          "prequit_exceptions": 63,
+          "shutdown_rpm": 147
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation04",
+          "profile": "noaset",
+          "matches": true,
+          "command_errors": 0,
+          "prequit_exceptions": 11,
+          "shutdown_rpm": 74
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation05",
+          "profile": "stock",
+          "matches": true,
+          "command_errors": 0,
+          "prequit_exceptions": 10,
+          "shutdown_rpm": 0
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation08",
+          "profile": "stock",
+          "matches": true,
+          "command_errors": 0,
+          "prequit_exceptions": 10,
+          "shutdown_rpm": 0
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation09",
+          "profile": "full",
+          "matches": true,
+          "command_errors": 2,
+          "prequit_exceptions": 11,
+          "shutdown_rpm": 147
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation10",
+          "profile": "full",
+          "matches": true,
+          "command_errors": 2,
+          "prequit_exceptions": 26,
+          "shutdown_rpm": 147
+        },
+        {
+          "name": "mengzhou-iva-beta001-validation11",
+          "profile": "full",
+          "matches": true,
+          "command_errors": 0,
+          "prequit_exceptions": 120,
+          "shutdown_rpm": 147
+        }
+      ],
+      "test_extension_distributed": false,
+      "custom_test_dll_added_to_product": false,
+      "original_frames": 81,
+      "instrument_surfaces": 22
+    },
+    "archive_review": "Mengzhou-IVA/versions/v_beta_0.0.1/verification/review/index.html",
+    "layout_baseline_controls_checked": 94
+  },
+  "observation_eye_distance_mm": 74.2,
+  "instrument_pages": {
+    "upper": "PFD TARGET ACTIONS VESSEL GRAPHS POWER RESOURCES",
+    "lower": "RETURN ORBIT DOCK LOG CREW SCIENCE CHECK"
+  },
+  "archive": {
+    "repository": "KIU-Model",
+    "path": "Mengzhou-IVA/versions/v_beta_0.0.1",
+    "entrypoint": "Mengzhou-IVA/versions/v_beta_0.0.1/Mengzhou_7P_v_beta_0.0.1.blend",
+    "manifest": "Mengzhou-IVA/versions/v_beta_0.0.1/manifest.json"
+  }
+}
