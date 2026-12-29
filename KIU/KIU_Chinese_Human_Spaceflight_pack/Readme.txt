@@ -13,14 +13,14 @@ Xuntian (CSST) is included in KCHS. Existing vessels keep the KCDE_XT_* part nam
 When upgrading, remove the old KCDE Parts/Xuntian directory, Science/KCDE_XT_Science.cfg
 and Compatibility/*/Xuntian.cfg. Update both packs and KIU/Common together.
 
-Tianzhou V2 replaces the original cargo spacecraft. All six public parts keep
-their KCHS_TZ_* identifiers. Hidden KCHS_TZ2_* aliases load ships built with
-the short-lived V2 identifiers. Both sets use the new models.
+Tianzhou V2 uses the original six KCHS_TZ_* part identifiers. There are no
+hidden copies. Ships saved with the short-lived alternate identifiers need
+migration before you load them. Back up your saves and craft files first.
 
-For an in-place upgrade, back up your saves. Remove the old KCHS/TianZhou
-directory and the four old Tianzhou.cfg patches under Compatibility/KIS,
-RealFuels, RemoteTech and Waterfall. Install TianZhou_V2 together with the
-updated KCHS and KIU/Common configuration files. Keep the optional
+For a clean upgrade, replace the entire TianZhou_V2 directory. Remove the
+old KCHS/TianZhou directory and the old Tianzhou.cfg patches under
+Compatibility/KIS, RealFuels, RemoteTech and Waterfall. Update KCHS,
+KIU/Plugins and KIU/Common together. Keep the optional
 KIU/Common/Extra/KCHS_RealScalePatch/Tianzhou.cfg for full scale.
 
 Use CraftFiles/RO/KCHS/KIU-Tianzhou.craft for full scale and
