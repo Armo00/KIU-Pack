@@ -1,6 +1,6 @@
 Mengzhou IVA — external dependencies and derived configuration
 
-Props/Controls.cfg, Props/Instrumentation.cfg, Props/MFD_*.cfg and Props/Seats.cfg contain configurations derived
+Props/Controls.cfg, Props/Instrumentation.cfg, Props/MFD_*.cfg, Compatibility/PanelControls.cfg and Props/Seats.cfg contain configurations derived
 from ASET Consolidated Props Pack by Alexustas, adopted by Stone Blue.
 These derived configuration files are provided under the same Creative Commons
 Attribution-NonCommercial-ShareAlike 3.0 Unported License as ASET Props.
@@ -8,15 +8,16 @@ Changes: private KIU_MZ_* names, explicit external MODEL references, selected
 pages, per-station default pages and refresh rates, and a cabin-light binding.
 Seats.cfg references the original SeatV2 model with a private static PROP name;
 its cockpit-global position animations and sounds are intentionally omitted.
-Seven InternalSeat modules remain owned by the Mengzhou INTERNAL definition.
+The lunar and orbital interiors declare three and seven stock InternalSeat modules respectively.
 The original ASET models, textures, fonts and sounds remain external dependencies.
 
 ASET project / attribution:
 https://forum.kerbalspaceprogram.com/index.php?/topic/211905-1125-181-aset-consolidated-avionics-props-iva-packs/
 License: https://creativecommons.org/licenses/by-nc-sa/3.0/
 
-RasterPropMonitor and FreeIVA are external plugin dependencies; no DLLs are
-included with this IVA. Stock fallback instruments and seven Seat_Passenger chair models are referenced
+RasterPropMonitor and FreeIVA remain external. The independent KIU plugin
+KIUMengzhouCabin.dll selects the cabin layout and its crew capacity.
+Stock fallback instruments and three or seven Seat_Passenger chair models are referenced
 through KSP; no stock chair or Kerbal meshes are bundled in the exported MUs.
 Stock Kerbal meshes used during local fit review are excluded from the runtime
 and are only used as external references for local authoring and review.
@@ -28,12 +29,13 @@ KSP's model-directory texture loading before remapping.
 
 Working cockpit repair: private capsule warning logic, separate cabin/deck light
 state and panel backlight, and Hydrazine/MonoPropellant resource selection.
-Standard SAS/reference/action-group and guarded stock stage/abort props retain
-their ASET definitions. Parachute deployment is gated by armed and safe-to-deploy state before
-invoking the standard RPM whole-vessel parachute handler.
+The local switch variants reuse ASET functions and remove redundant external
+titles. Stage and abort controls retain their original interlocks. The navigation panel exposes ten stock custom action buttons.
+Players choose any parachute bindings themselves in the editor.
 
-Props/Pages/MZ_*.txt are ASET page-text derivatives under the same ASET license
-listed above. Their soft-key legends match the nine enabled Mengzhou pages,
+Props/Pages/MZ_*.txt, Actions.txt, Power.txt, Checks.txt, Return.txt, Docking*.txt, LunarCrew.txt and LunarStandby.txt are ASET page-text
+derivatives under the same ASET license
+listed above. Their soft-key legends match the enabled Mengzhou pages,
 and the PFD master-alarm text uses capsule-specific warning logic. Private
 digital-indicator definitions repair switchable legends and SAS-mode text
 for the installed RPM behavior. Shared ASET files are not modified.
@@ -41,3 +43,14 @@ for the installed RPM behavior. Shared ASET files are not modified.
 Cockpit redesign 0.4.0-dev: original ASET lighting rotary switches are privately
 rebound to capsule lights. Three-station control layout, owned illuminated
 legends/dividers and linked cabin/deck diffusers. All ASET meshes remain external.
+
+The lunar MFD variants reuse the same four derived ASET prop definitions
+via Compatibility/LunarDisplays.cfg with separate crew and standby pages.
+
+v_beta_0.0.1 panel revision: New crew displays use the external RasterPropMonitor
+plugin and installed ASET fonts. The ASET FDAI, clock, reference scales and
+colour-coded SAS switches are linked through their existing prop definitions.
+All original stock instrument meshes remain external. The panel-face print is
+specific to this cockpit's own UVs, text, local socket positions and markings.
+ALCOR and DE IVA Extension were inspected as references only. Their complete
+interiors, cockpit meshes and bitmaps are not redistributed in this part.
