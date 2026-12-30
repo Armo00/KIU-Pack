@@ -1,0 +1,60 @@
+{
+  "version": "2026-12-30.1",
+  "component": "KCLV liftoff smoke and ignition particles",
+  "changes": [
+    "Match individual nozzles and active engine modes",
+    "Retain alternate plume particles and repair LengthSpeed target",
+    "Keep existing RealPlume solid smoke",
+    "Prevent short trails jumping ahead of the vessel during floating-origin shifts"
+  ],
+  "fingerprint": "SHA-256, Git content (LF for text)",
+  "assets": {
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/Compatibility/zz_Integration/LaunchParticles.cfg": "5ce02c008311372a40bffcc89cb01852477150cce7c397c3a8a08d652d32cef9",
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Steam.mu": "87fe901ec2ee93d5a81ace74633c2765559452efda01c4935c4e7136f8870ff5",
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Kerosene.mu": "349ce5bd901308616c674747c556148b6de1f921e804ad837dc333cedbbadda5",
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Methane.mu": "dcd0a2819c83f0d1e0709338c48cc4e2913b98c02460bfb48427ffd16826631e",
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Solid.mu": "6002a2d1d109e708995408faa59c5b0cbf209c2ea33201a4c79b7fc88c9034ec",
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/Compatibility/Waterfall/TQ-12A_MangoTech_Template.cfg": "35b14b0ff9a29eb0677959fbc368fd46ac165dd4f612321e868f2a2676e7e9be",
+    "KIU/docs/LaunchParticles/emitters.py": "dfa3a8f18e3e38d40be0bf56281598eb851088ec7395af08c98fe2146a2bfaa2",
+    "KIU/docs/LaunchParticles/README.md": "92aa009488fe3e20f2be45e0d69dc8abbb783fda5ff40923ccbc7dcf298145b2"
+  },
+  "dependencies": {
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-CZ23-Billow.png": "ae1f12dab34db41bf777682f88d8c047181db305b246700db7c17d5970631904",
+    "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-CZ23-Wisp.png": "c93f4a7f73c70eeb356b2d3e3364c5077b78e3e5ec5349623bbdc552ce20df2a",
+    "KIU/docs/CZ23/plume_particles.py": "a9d62dd9459504c65344ea01b2993b33bb8b9ee9c1845a7805edfde2352db2f7"
+  },
+  "emitters": [
+    {
+      "file": "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Steam.mu",
+      "transform": "KIU-Lift-SteamFX",
+      "sprite": "KIU-CZ23-Billow.png",
+      "simulation": "Local",
+      "maxParticles": 34,
+      "radius": 0.15
+    },
+    {
+      "file": "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Kerosene.mu",
+      "transform": "KIU-Lift-KeroseneFX",
+      "sprite": "KIU-CZ23-Wisp.png",
+      "simulation": "Local",
+      "maxParticles": 45,
+      "radius": 0.25
+    },
+    {
+      "file": "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Methane.mu",
+      "transform": "KIU-Lift-MethaneFX",
+      "sprite": "KIU-CZ23-Wisp.png",
+      "simulation": "Local",
+      "maxParticles": 29,
+      "radius": 0.23
+    },
+    {
+      "file": "KIU/KIU_Chinese_Launch_Vehicle_pack/FX/KIU-Lift-Solid.mu",
+      "transform": "KIU-Lift-SolidFX",
+      "sprite": "KIU-CZ23-Billow.png",
+      "simulation": "Local",
+      "maxParticles": 115,
+      "radius": 0.47
+    }
+  ]
+}
