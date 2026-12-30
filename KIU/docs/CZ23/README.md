@@ -35,19 +35,27 @@
 - YF-22 模型没有给旁口独立的变换。其位置基于现有主推力变换的局部坐标，父级含 100 倍缩放。修改模型后需要重新量出口中心与端面法向。
 - Waterfall 的模板尺寸和 SmokeScreen 的 `fixedScale` 读取部件最终的 `rescaleFactor`。全局尺寸补丁保持原样。Waterfall 的 `atmosphereDepth` 控制器读的是经过指数变换的大气密度，SmokeScreen 的 `density` 曲线独立设置。
 
-## 高空轮廓与流动
+## 低空长度与高空扩张
 
-低空保留主喷口边缘的稀薄外层，各层噪声采用不同的纵向速度和横向漂移。随着空气变稀，橙色混合焰淡出，主喷口附近的短焰、轴向亮迹和外缘分别控制。三层都跟随原有油门，烟迹仍单独控制。
+助推器和芯级的主喷管共用近喷口特效。低空时，`Hot streaks` 连接喷口和明亮的混合区，`Turbulent wake` 控制破碎的暖色流线。`Afterburn` 让每台助推器的亮焰延伸得更远。芯级四股气流下游汇合的部分由 `Confluent gas` 单独控制。调助推器时要从侧面看外侧两束，不能只看整箭最亮的中心或台边的烟团。
 
-上一版的外层主要沿直线张开，亮度沿长度衰减过快。即使真空中的 `_ExpandLinear` 已经很大，从侧面仍只看得到中心。复核时需要在游戏里看可见轮廓。仅看材质的膨胀数值容易漏掉这个问题。
+随着空气变稀，橙色混合焰淡出，以下三层逐渐接替。各层继续跟随原有的油门和大气密度控制器。原有的烟雾发射器、发动机声音和喷口变换保持不变。
 
-- `RarefiedEnvelope` 用 `_ExpandBounded` 让喷流离开喷口时迅速张开，沿程张角逐渐减小。`_ExpandLinear` 保留后段的扩散。`_Falloff` 从 3.84 降至 1.44，配合边缘着色让两侧弧线可见，中心仍能透出星点。
-- `KIU-YF20-fan` 定义一套随大气密度变化的曲线。ModuleManager 在加载时复制出 `KIU-YF21-fan` 和 `KIU-YF22-fan`，只调整外层的满油门亮度。助推器每个喷口取 0.310，芯级四股叠加时每个取 0.142，二级单台主机取 0.428。各自沿用原主喷口的挂点和最终缩放，不增加发动机模块。
-- 检查长二 F 连续上升、助推器分离、芯级单飞、二级点火和关机。侧面拉远到能容纳整个外缘，再切换星空和地表背景，确认能透过气流看清背景。要比较流动速度请使用原速片段。
+- `Underexpanded core` 在喷口附近形成短弧。`RarefiedEnvelope` 沿流向先迅速张开，再逐渐减缓扩张。`AxialMist` 在内侧形成更长、更淡的流线，避免真空尾焰看起来只剩两条短弧。
+- 三个膨胀参数共同决定半径。`_ExpandBounded` 负责近端曲率，`_ExpandLinear` 和 `_ExpandSquare` 控制后段的开度。单独增大某一项可能导致末端外翻或回缩。修改后要检查相邻密度关键帧之间的插值，并在游戏中看完整的尾端。
+- ModuleManager 从 `KIU-YF20-fan` 复制出 `KIU-YF21-fan` 和 `KIU-YF22-fan`。三个模板共用密度曲线，分别调整三个特效的满油门亮度。部件沿用既有的喷口尺寸和 RealFuels 或原版缩放。
 
-轮廓参考[神舟二十二号发射，央视新闻 30 分](https://tv.cctv.com/2025/11/25/VIDExdGT7k6Dd7KgEsnRaiVo251125.shtml)和[神舟二十号发射特别报道，央视中文国际](https://tv.cctv.com/2025/04/25/VIDE2t0eTHaXlOvL8dcgQ8je250425.shtml)。黑白跟踪画面仅用来观察扩散和分离顺序，无法确定可见光颜色和绝对亮度。
+| 每喷口亮度键 | 助推器 YF-20 | 芯级 YF-21C | 二级 YF-22 |
+| --- | ---: | ---: | ---: |
+| `Afterburn` | 0.535 | 0.119 | 0.152 |
+| `RarefiedEnvelope` | 0.192 | 0.071 | 0.401 |
+| `AxialMist` | 0.0188 | 0.010 | 0.062 |
 
-另外对照了 [NASA 拍摄的联盟 MS-15 上升画面](https://www.nasa.gov/image-article/soyuz-ms-15-crew-ship-ascending-into-space/)、[联盟号助推器分离的两个机位](https://www.planetary.org/space-images/korolev-cross)和 [James Knauf 拍摄的 Falcon 9 二级羽流](https://aviationweek.com/aviation-week-space-technology/photo-contest/aviation-week-2025-photo-contest-winning-entries)。这些照片只用于判断外缘弯曲和透光感。保留长征系列的暖色，未照搬其他火箭在特殊光照下的颜色、亮度或绝对尺度。
+比较时用同一艘长二 F、同一机位和视场，分别看夜间与白天的低空亮焰、稀薄大气中的过渡、助推器分离、二级真空尾焰和关机。检查流动用原速，检查透明度时在星空和地表背景间切换。无 SmokeScreen 时另看 Waterfall 自带的粒子路径。
+
+夜间可对照[神舟二十一号穿月镜头](https://tv.cctv.com/2025/11/01/VIDE7f4Cuo73foWoq2MnjXnc251101.shtml)的 01:06 附近。晨光侧拍和高空跟踪可对照[神舟二十四号直播](https://tv.cctv.com/2026/11/25/VIDE82o6EI3J8Q3KW6BTYn2A261125.shtml)的 00:47 和 04:08 附近。夜景过曝、黑白跟踪和不同的拍摄角度都会改变观感，只用来判断相对长度、扩散和分离顺序。
+
+高空另参考[神舟二十二号](https://tv.cctv.com/2025/11/25/VIDExdGT7k6Dd7KgEsnRaiVo251125.shtml)、[神舟二十号](https://tv.cctv.com/2025/04/25/VIDE2t0eTHaXlOvL8dcgQ8je250425.shtml)、[联盟 MS-15](https://www.nasa.gov/image-article/soyuz-ms-15-crew-ship-ascending-into-space/)、[联盟号分离](https://www.planetary.org/space-images/korolev-cross)、[James Knauf 的猎鹰 9 号二级照片](https://aviationweek.com/aviation-week-space-technology/photo-contest/aviation-week-2025-photo-contest-winning-entries)和[猎鹰 9 号暮光侧拍](https://wccftech.com/spacexs-rocket-presents-mindblowing-visuals-at-8000-km-h/)。不同发动机的照片只供参考轮廓和透光感，保留长征系列原有的暖色。
 
 ## 重建资源
 
