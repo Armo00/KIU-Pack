@@ -1,0 +1,6 @@
+[#9ADFF1FF][dw]任务概览[/dw][#607D90FF]   │   [#FFBD62FF][dw]七人舱[/dw]
+[#A8BEC9FF][dw]状态[/dw]  [#E6F2F5FF]{0} $&$ SITUATION
+[#6ADCB6FF][dw]任务[/dw]  {0:METddd:hh:mm:ss} $&$ METSECS
+[#A8BEC9FF][dw]电量[/dw]    [#{1:"FFBD62FF";"FF846CFF";"E6F2F5FF"}]{0,9:0.0%}  $&$ SYSR_ELECTRICCHARGEPERCENT SELECT_KIU_MZ_POWER_BAND
+[#A8BEC9FF][dw]过载[/dw]    [#E6F2F5FF]{0,9:0.00} g $&$ GFORCE
+[#FF846CFF][dw]告警[/dw] {0:"[dw]低电[/dw] ";"";""}{1:"[dw]热盾[/dw] ";"";""}{2:"[dw]发动机[/dw] ";"";""}{3:"[dw]高载[/dw]";"";""} $&$ CUSTOM_ALCOR_LOWCHARGE10_ON CUSTOM_ALCOR_SHIELDOVERHEAT_ON CUSTOM_ALCOR_ENGINEOVERHEATALARM_ON CUSTOM_ALCOR_EXTREMEG_ALARM_ON

@@ -1,20 +1,20 @@
-[hw][font0][#CEE3F6FF]   PFD    [#CEE3F6FF]|[#CEE3F6FF]   TARGET  [#CEE3F6FF]|[#CEE3F6FF]  ACTIONS  [#CEE3F6FF]|[#CEE3F6FF]   VESSEL  [#CEE3F6FF]|[#CEE3F6FF]   GRAPHS  [#CEE3F6FF]|[#CEE3F6FF]  POWER   [#CEE3F6FF]|[#CEE3F6FF]RESOURCES
-[#8FDFFFFF]DOCKING / RELATIVE MOTION
-[#FFFFFFFF]{0} $&$ TARGETNAME
-REF TYPE  {0:"DOCK PORT";"OTHER";"OTHER"} $&$ ISDOCKINGPORTREFERENCE
-[hw][#FFCC66FF]{0:"Own port selected. Confirm roll and offsets.";"After seating, set own port in TARGET > Reference part.";"After seating, set own port in TARGET > Reference part."} $&$ ISDOCKINGPORTREFERENCE
-[#FFFFFFFF]DIST     {0,12:SIP_8.3} m $&$ TARGETDISTANCE
-APPROACH {0,12:SIP_8.3} m/s $&$ APPROACHSPEED
-REL SPD  {0,12:SIP_8.3} m/s $&$ TRGTSPEED
-AXIAL    {0,12:0.000} m $&$ TARGETDISTANCEZ
-MOVE X   {0,14:0.000" m L";0.000" m R";"CENTERED"} $&$ SELECT_KIU_MZ_OFFSET_X
-MOVE Y   {0,14:0.000" m DN";0.000" m UP";"CENTERED"} $&$ SELECT_KIU_MZ_OFFSET_Y
-[#8FDFFFFF]PORT RELATIVE ANGLES
-[#FFFFFFFF]X {0,9:0.00}  Y {1,9:0.00} deg $&$ TARGETANGLEX TARGETANGLEY
-ROLL   {0,12:0.00} deg $&$ TARGETANGLEZ
+[font0][hw]  [/hw][#A8BEC9FF][dw]主飞[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]目标[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]动作[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]飞船[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]曲线[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]供电[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]资源[/dw]
+[#9ADFF1FF][dw]对接引导[/dw]  [#FFBD62FF]DOCK
+[#E6F2F5FF][dw]目标[/dw]  {0} $&$ TARGETNAME
+[#A8BEC9FF][dw]控制基准[/dw] [#E6F2F5FF]{0:"[dw]对接口[/dw]";"[dw]其他[/dw]";"[dw]其他[/dw]"} $&$ ISDOCKINGPORTREFERENCE
+[#{0:"6ADCB6FF";"FFBD62FF";"FFBD62FF"}]{0:"[dw]已选本船对接口[/dw]";"[dw]请将本船对接口设为参考点[/dw]";"[dw]请将本船对接口设为参考点[/dw]"} $&$ ISDOCKINGPORTREFERENCE
+[#A8BEC9FF][dw]相对距离[/dw]  [#E6F2F5FF]{0,12:SIP_8.3}m $&$ TARGETDISTANCE
+[#A8BEC9FF][dw]接近速度[/dw]  [#E6F2F5FF]{0,12:SIP_8.3}m·s⁻¹ $&$ APPROACHSPEED
+[#A8BEC9FF][dw]相对速度[/dw]  [#E6F2F5FF]{0,12:SIP_8.3}m·s⁻¹ $&$ TRGTSPEED
+[#A8BEC9FF][dw]轴向距离[/dw]  [#E6F2F5FF]{0,12:0.000} m $&$ TARGETDISTANCEZ
+[#A8BEC9FF][dw]横向调整[/dw]   [#6ADCB6FF]{0:0.000" m [dw]左[/dw]";0.000" m [dw]右[/dw]";"[dw]居中[/dw]"} $&$ SELECT_KIU_MZ_OFFSET_X
+[#A8BEC9FF][dw]纵向调整[/dw]   [#6ADCB6FF]{0:0.000" m [dw]下[/dw]";0.000" m [dw]上[/dw]";"[dw]居中[/dw]"} $&$ SELECT_KIU_MZ_OFFSET_Y
+[#9ADFF1FF][dw]对接口相对角度[/dw]
+[#E6F2F5FF][dw]横轴[/dw] {0,7:0.00}°    [dw]纵轴[/dw] {1,7:0.00}° $&$ TARGETANGLEX TARGETANGLEY
+[#A8BEC9FF][dw]滚转[/dw]      [#E6F2F5FF]{0,10:0.00} ° $&$ TARGETANGLEZ
 
-RCS PROP {0,12:0.0} $&$ SELECT_KIU_MZ_RCS_AMOUNT
-SAS:{0:"ON";"OFF";"OFF"}   RCS:{1:"ON";"OFF";"OFF"} $&$ SAS RCS
+[#A8BEC9FF][dw]姿控剂量[/dw]  [#E6F2F5FF]{0,10:0.0}  $&$ SELECT_KIU_MZ_RCS_AMOUNT
+[#A8BEC9FF][dw]增稳[/dw] [#E6F2F5FF]{0:"[dw]开[/dw]";"[dw]关[/dw]";"[dw]关[/dw]"}    [#A8BEC9FF][dw]姿控[/dw] [#E6F2F5FF]{1:"[dw]开[/dw]";"[dw]关[/dw]";"[dw]关[/dw]"} $&$ SAS RCS
 
-[hw][#FFCC66FF]Match guide petals and roll before closing.
-[hw][font0][#CEE3F6FF]  RETURN  [#CEE3F6FF]|[#CEE3F6FF]   ORBIT   [#CEE3F6FF]|[#77FF77FF]    DOCK   [#CEE3F6FF]|[#CEE3F6FF]    LOG    [#CEE3F6FF]|[#CEE3F6FF]    CREW   [#CEE3F6FF]|[#CEE3F6FF] SCIENCE  [#CEE3F6FF]|[#CEE3F6FF]  CHECK
+[#A8BEC9FF][dw]接近前核实导向瓣与滚转角[/dw]。
+[font0][hw]  [/hw][#A8BEC9FF][dw]返回[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]轨道[/dw][hw] [#607D90FF]│ [/hw][#6ADCB6FF][dw]对接[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]日志[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]乘员[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]科研[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]检查[/dw]

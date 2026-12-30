@@ -1,20 +1,20 @@
-[hw][font0][#77FF77FF]   PFD    [#CEE3F6FF]|[#CEE3F6FF]   TARGET  [#CEE3F6FF]|[#CEE3F6FF]  ACTIONS  [#CEE3F6FF]|[#CEE3F6FF]   VESSEL  [#CEE3F6FF]|[#CEE3F6FF]   GRAPHS  [#CEE3F6FF]|[#CEE3F6FF]  POWER   [#CEE3F6FF]|[#CEE3F6FF]RESOURCES
- [#FFFF00FF][@y10]{0:SIP_6.1}m                      {1:SIP4}m/s     $&$ ALTITUDE SURFSPEED
+[font0][hw]  [/hw][#6ADCB6FF][dw]主飞[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]目标[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]动作[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]飞船[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]曲线[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]供电[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]资源[/dw]
+[#FFBD62FF][@x16][@y6]{0,6:SIP_6.1}m[@x376]{1,6:SIP4}[hw]m·s⁻¹ $&$ ALTITUDE SURFSPEED
 
-[@y-10] [#00FF00FF]               {0,6:000.0}° $&$ HEADING
- [#FFFF00FF] {0:SIP_6.1}m/s                    {1:SIP4}m/s2    $&$ ORBTSPEED ACCEL
-[#FFFFFFFF][@y8][hw]SPEEDMODE: [/hw][#{0:"1111FF";"FF00FFFF";"FFFF00FF"}]{0:ORB;TGT;SRF}                                  $&$ SPEEDDISPLAYMODE
-             [font3][#{0:"FF000099";"FF00FF66";"00000000"}] MASTER ALARM [font0]$&$ CUSTOM_KIU_MZ_MASTER_ALARM
-
-[#00FF00FF] [@x-2]{0,6:000.0}°                        [@x2]{1,6:000.0}° $&$ ROLL PITCH
+[@y-10][@x263][#6ADCB6FF]{0,6:000.0}° $&$ HEADING
+[#FFBD62FF][@x11]{0,6:SIP_6.1}[hw]m·s⁻¹[/hw][@x351]{1,6:SIP4}[hw]m·s⁻² $&$ ORBTSPEED ACCEL
+[@y9][@x73][#6ADCB6FF]{0:"[dw]轨道[/dw]";"[dw]目标[/dw]";"[dw]地表[/dw]"} $&$ SPEEDDISPLAYMODE
 
 
- [@y10]       [font3][#{7:"FFFFFF99";"00000000";"00000000"}]TWR:{7:0.00}[font0]        {1:"";;"                                                           "}[font3][#{1:"00FF0099";"FF00FF99";"00000000"}]{0:">STAB ON<";"";""}[#{2:"FFFF0099";"FFFF0099";"00000000"}]{2:PROGRADE;RETROGRADE;""}[#{3:"FF00FF99";"FF00FF99";"00000000"}]{3:NORMAL + ;NORMAL - ;""}[#{4:"00deff99";"00deff99";"00000000"}]{4:RADIAL + ;RADIAL - ;""}[#{5:"FF00FF99";"FF00FF99";"00000000"}]{5:TGT + ;TGT - ;""}[#{6:"1111FF99";"1111FF99";"00000000"}]{6:MANEUVER +;MANEUVER -;""}            $&$ SASMODESTABILITY SAS SASMODEPROGRADE SASMODENORMAL SASMODERADIAL SASMODETARGET SASMODEMANEUVER TWR
-
-                                   [hw] SPEED[/hw][@y8]-
-                                    [hw]MODE
-
-{0:"";"                                        ";""}[#FFFFFF55]-Node in T---ΔV:--- Est.Burn s--THRTL--------------------------- $&$MNODEEXISTS
-{3:"";"[#848484FF]                                                   ";""}[#{0:"FF0000FF";"00FF00FF";"FFFF00FF"}]{0:MET+h:mm:ss.f}[#FFFFFFFF]|[#FFFF00FF]{1,9:0.00}[#FFFFFFFF] | [#81BEF7FF]{4,7:0.0;"---";"0.0"}[#FFFFFFFF] | [#FE9A2EFF]{2,5:P0} $&$ MNODETIMESECS  MNODEDV THROTTLE MNODEEXISTS SELECT_KIU_MZ_BURN_SECONDS
-[hw]CM AGL[/hw]:[#FFFF00FF]{0:SIP_6.3}m  [hw][#FFFFFFFF]H.SPD[/hw]:[#FFFF00FF]{1:SIP_6.3}m/s  [hw][#FFFFFFFF]V.SPD[/hw]:[#{2:00FF00FF;FF0000FF;FFFF00FF}]{2:SIP_6.3}m/s      $&$RADARALTOCEAN  HORZVELOCITY VERTSPEED
-[hw][font0][#CEE3F6FF]  RETURN  [#CEE3F6FF]|[#CEE3F6FF]   ORBIT   [#CEE3F6FF]|[#CEE3F6FF]    DOCK   [#CEE3F6FF]|[#CEE3F6FF]    LOG    [#CEE3F6FF]|[#CEE3F6FF]    CREW   [#CEE3F6FF]|[#CEE3F6FF] SCIENCE  [#CEE3F6FF]|[#CEE3F6FF]  CHECK
+[#6ADCB6FF][@x10]{0,6:000.0}°[@x403]{1,6:000.0}° $&$ ROLL PITCH
+[@x550][@y114][#A8BEC9FF]{0:"[dw]油门[/dw]";"";""} $&$ MNODEEXISTS
+[@x539][@y110][#{1:"FFBE62FF";"00000000";"00000000"}]{0,5:P0} $&$ THROTTLE MNODEEXISTS
+[@x4][@y18][#FFBD62FF]{0,5:0.00} $&$ TWR
+[@x541][@y-14][#9ADFF1FF]{0:"[@x556][dw]稳定[/dw]";"";""}{1:"[@x556][dw]顺向[/dw]";"[@x556][dw]逆向[/dw]";""}{2:"[@x556][dw]法向[/dw]";"[dw]反法向[/dw]";""}{3:"[dw]径向内[/dw]";"[dw]径向外[/dw]";""}{4:"[@x556][dw]目标[/dw]";"[dw]反目标[/dw]";""}{5:"[@x556][dw]机动[/dw]";"[@x556][dw]机动[/dw]";""} $&$ SASMODESTABILITY SASMODEPROGRADE SASMODENORMAL SASMODERADIAL SASMODETARGET SASMODEMANEUVER
+[@x4][@y3][#FF8064FF]{0:"[dw]总警报[/dw]";"";""} $&$ CUSTOM_KIU_MZ_MASTER_ALARM
+[@x4][#A8BEC9FF]{0:"[dw]倒计时[/dw]";"";""} $&$ MNODEEXISTS
+[@x4][#{1:"FFBE62FF";"00000000";"00000000"}]{0:MET+h:mm:ss} $&$ MNODETIMESECS MNODEEXISTS
+[@x4][#A8BEC9FF]{0:"[dw]速度增量[/dw][@x368][dw]点火时长[/dw]";"";""} $&$ MNODEEXISTS
+[@x4][#{1:"FFBE62FF";"00000000";"00000000"}]{0,7:SIP_7.2}[hw]m·s⁻¹[/hw][@x336]{2,7:0.0;"--";"0.0"}s $&$ MNODEDV MNODEEXISTS SELECT_KIU_MZ_BURN_SECONDS
+[#A8BEC9FF][dw]离地[/dw][#FFBD62FF]{0:SIP_5.1}m  [#A8BEC9FF][dw]水平[/dw][#FFBD62FF]{1:SIP_5.1}[hw]m·s⁻¹[/hw]  [#A8BEC9FF][dw]垂直[/dw][#6ADCB6FF]{2:SIP_5.1}[hw]m·s⁻¹[/hw] $&$ RADARALTOCEAN HORZVELOCITY VERTSPEED
+[font0][hw]  [/hw][#A8BEC9FF][dw]返回[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]轨道[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]对接[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]日志[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]乘员[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]科研[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]检查[/dw]
