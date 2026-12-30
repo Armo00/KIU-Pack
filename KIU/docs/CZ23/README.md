@@ -37,9 +37,17 @@
 
 ## 高空轮廓与流动
 
-低空以主喷口边缘为起点，增加稀薄的外层，改善原先近口过细的问题。各层噪声采用不同的纵向速度和横向漂移。比较动态请用原速播放。随着空气变稀，橙色混合焰淡出。低压下仍有一条较细的轴向亮迹，外部羽流从喷口快速张开，亮度很低。两者共用原有的油门控制器。高空烟迹与羽流分别控制。
+低空保留主喷口边缘的稀薄外层，各层噪声采用不同的纵向速度和横向漂移。随着空气变稀，橙色混合焰淡出，主喷口附近的短焰、轴向亮迹和外缘分别控制。三层都跟随原有油门，烟迹仍单独控制。
+
+上一版的外层主要沿直线张开，亮度沿长度衰减过快。即使真空中的 `_ExpandLinear` 已经很大，从侧面仍只看得到中心。复核时需要在游戏里看可见轮廓。仅看材质的膨胀数值容易漏掉这个问题。
+
+- `RarefiedEnvelope` 用 `_ExpandBounded` 让喷流离开喷口时迅速张开，沿程张角逐渐减小。`_ExpandLinear` 保留后段的扩散。`_Falloff` 从 3.84 降至 1.44，配合边缘着色让两侧弧线可见，中心仍能透出星点。
+- `KIU-YF20-fan` 定义一套随大气密度变化的曲线。ModuleManager 在加载时复制出 `KIU-YF21-fan` 和 `KIU-YF22-fan`，只调整外层的满油门亮度。助推器每个喷口取 0.310，芯级四股叠加时每个取 0.142，二级单台主机取 0.428。各自沿用原主喷口的挂点和最终缩放，不增加发动机模块。
+- 检查长二 F 连续上升、助推器分离、芯级单飞、二级点火和关机。侧面拉远到能容纳整个外缘，再切换星空和地表背景，确认能透过气流看清背景。要比较流动速度请使用原速片段。
 
 轮廓参考[神舟二十二号发射，央视新闻 30 分](https://tv.cctv.com/2025/11/25/VIDExdGT7k6Dd7KgEsnRaiVo251125.shtml)和[神舟二十号发射特别报道，央视中文国际](https://tv.cctv.com/2025/04/25/VIDE2t0eTHaXlOvL8dcgQ8je250425.shtml)。黑白跟踪画面仅用来观察扩散和分离顺序，无法确定可见光颜色和绝对亮度。
+
+另外对照了 [NASA 拍摄的联盟 MS-15 上升画面](https://www.nasa.gov/image-article/soyuz-ms-15-crew-ship-ascending-into-space/)、[联盟号助推器分离的两个机位](https://www.planetary.org/space-images/korolev-cross)和 [James Knauf 拍摄的 Falcon 9 二级羽流](https://aviationweek.com/aviation-week-space-technology/photo-contest/aviation-week-2025-photo-contest-winning-entries)。这些照片只用于判断外缘弯曲和透光感。保留长征系列的暖色，未照搬其他火箭在特殊光照下的颜色、亮度或绝对尺度。
 
 ## 重建资源
 
