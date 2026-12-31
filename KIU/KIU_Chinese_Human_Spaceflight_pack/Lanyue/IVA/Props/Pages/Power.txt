@@ -1,0 +1,20 @@
+[font0][hw]  [/hw][#A8BEC9FF][dw]主飞[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]目标[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]动作[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]飞船[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]曲线[/dw][hw]  [#607D90FF]│ [/hw][#6ADCB6FF][dw]供电[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]资源[/dw]
+[#9ADFF1FF][dw]电力与热控[/dw]   [#FFBD62FF]POWER
+[#607D90FF]────────────────────────────────────────
+[#A8BEC9FF][dw]剩余电量[/dw] [#E6F2F5FF]{0,9:0.0} EC  [#{2:"FFBD62FF";"FF846CFF";"6ADCB6FF"}]{1,7:0.0%} $&$ SYSR_ELECTRICCHARGE SYSR_ELECTRICCHARGEPERCENT SELECT_KIU_LY_POWER_BAND
+[#A8BEC9FF][dw]总容量[/dw]         [#E6F2F5FF]{0,10:0.0} [#A8BEC9FF]EC $&$ SYSR_ELECTRICCHARGEMAX
+[#A8BEC9FF][dw]工质余量[/dw]       [#6ADCB6FF]{0,10:0.0%} [#A8BEC9FF] $&$ SELECT_KIU_LY_RCS_AMOUNT
+[#A8BEC9FF][dw]双组元时取较低比例[/dw]
+[#9ADFF1FF][dw]登月舱[/dw]   [#FFBD62FF]LANDER
+[#607D90FF]────────────────────────────────────────
+[#A8BEC9FF][dw]舱体温度[/dw]       [#E6F2F5FF]{0,10:0.0} [#A8BEC9FF]°C $&$ PODTEMPERATURE
+[#A8BEC9FF][dw]表面温度[/dw]       [#E6F2F5FF]{0,10:0.0} [#A8BEC9FF]°C $&$ PODSKINTEMPERATURE
+[#A8BEC9FF][dw]过载[/dw]           [#E6F2F5FF]{0,10:0.00} [#A8BEC9FF]g $&$ GFORCE
+[#9ADFF1FF][dw]照明状态[/dw]   [#FFBD62FF]LIGHTS
+[#607D90FF]────────────────────────────────────────
+[#A8BEC9FF][dw]舱内[/dw]   [#E6F2F5FF]{0:"[dw]开[/dw]";"[dw]关[/dw]";"[dw]关[/dw]"}      [#A8BEC9FF][dw]驾驶台[/dw]   [#E6F2F5FF]{1:"[dw]开[/dw]";"[dw]关[/dw]";"[dw]关[/dw]"} $&$ PERSISTENT_KIU_LY_CabinLight PERSISTENT_KIU_LY_DeckLight
+[#A8BEC9FF][dw]夜航[/dw] [#E6F2F5FF]{0:"[dw]开[/dw]";"[dw]关[/dw]";"[dw]关[/dw]"} $&$ CUSTOM_KIU_LY_NIGHT_ACTIVE
+[#A8BEC9FF][dw]舱外灯[/dw] [#E6F2F5FF]{0:"[dw]开[/dw]";"[dw]关[/dw]";"[dw]关[/dw]"} $&$ LIGHTS
+[#A8BEC9FF][dw]统计包含相连舱段[/dw]
+[#{0:"FFBD62FF";"FF846CFF";"6ADCB6FF"}]{0:"[dw]注意电量[/dw]";"[dw]低电告警[/dw]";""} $&$ SELECT_KIU_LY_POWER_BAND
+[font0][hw]  [/hw][#A8BEC9FF][dw]着陆[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]轨道[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]对接[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]日志[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]乘员[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]科研[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]检查[/dw]

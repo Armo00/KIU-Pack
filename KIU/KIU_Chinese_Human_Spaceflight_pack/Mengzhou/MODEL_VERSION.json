@@ -1,10 +1,10 @@
 {
   "model_project": "Mengzhou-IVA",
-  "version": "v_beta_0.0.2",
-  "date": "2026-12-30",
+  "version": "v_beta_0.0.3",
+  "date": "2026-12-31",
   "state": "archived_beta",
-  "archive_baseline": "v_beta_0.0.1",
-  "baseline_runtime_commit": "9140d4e36f07515d0fb81aa5c4b5306ef1e85d88",
+  "archive_baseline": "v_beta_0.0.2",
+  "baseline_runtime_commit": "8f6b72947d6559836c75156e0121a936bed9ddc2",
   "crew_options": [
     3,
     7
@@ -31,8 +31,8 @@
       "rear_page_buttons": 0,
       "rear_task_lights": 0,
       "interior": "Spaces/Mengzhou_Lunar.mu",
-      "source": "local_workspace/Mengzhou_IVA/v_beta_0.0.2/Mengzhou_3P_v_beta_0.0.2.blend",
-      "source_sha256": "fbe5435143cd365de4dd12095c841017ec237e58fac34782e867fd73c7344162",
+      "source": "Mengzhou-IVA/versions/v_beta_0.0.3/Mengzhou_3P_v_beta_0.0.3.blend",
+      "source_sha256": "d895fe62911a01cba08e5cea2f26b4aedaa2afb424d507c88a713a708fb3e997",
       "enhanced_props": 157,
       "sightline_samples": 108,
       "rear_pages": [],
@@ -47,8 +47,8 @@
       "rear_page_buttons": 16,
       "rear_task_lights": 4,
       "interior": "Spaces/Mengzhou_IVA.mu",
-      "source": "local_workspace/Mengzhou_IVA/v_beta_0.0.2/Mengzhou_7P_v_beta_0.0.2.blend",
-      "source_sha256": "9250062442860643644a1ae744c468e1d2d08c8e691426bd2ca2b0a96fa80b69",
+      "source": "Mengzhou-IVA/versions/v_beta_0.0.3/Mengzhou_7P_v_beta_0.0.3.blend",
+      "source_sha256": "69c8aa212988e86544b3990b755adc2ea11acfbac1e46702752a9ec90d424506",
       "enhanced_props": 165,
       "sightline_samples": 252,
       "rear_pages": [
@@ -143,7 +143,18 @@
     "before_quit_rpm_exceptions": 0,
     "unmodified_capacity_binary": true,
     "new_dlls": 0,
-    "archive_review": "Mengzhou-IVA/versions/v_beta_0.0.2/verification/review/index.html"
+    "archive_review": "Mengzhou-IVA/versions/v_beta_0.0.2/verification/review/index.html",
+    "panel_edge_revision": {
+      "run": "lyiva260d-m02",
+      "cases": [
+        "3P",
+        "7P"
+      ],
+      "result": "Fitted both lower side returns to the liner. Inspected both sides in KSP with the existing switch binary.",
+      "scope": "Archived 3P and 7P edge repair. Native MU verified, original beta 002 preserved.",
+      "roundtrip_checks": 29,
+      "joint_run": "lyiva260d-m04"
+    }
   },
   "observation_eye_distance_mm": 74.2,
   "instrument_pages": {
@@ -219,8 +230,8 @@
   ],
   "archive": {
     "repository": "KIU-Model",
-    "path": "Mengzhou-IVA/versions/v_beta_0.0.2",
-    "entrypoint": "Mengzhou-IVA/versions/v_beta_0.0.2/Mengzhou_7P_v_beta_0.0.2.blend",
-    "manifest": "Mengzhou-IVA/versions/v_beta_0.0.2/manifest.json"
+    "path": "Mengzhou-IVA/versions/v_beta_0.0.3",
+    "entrypoint": "Mengzhou-IVA/versions/v_beta_0.0.3/Mengzhou_7P_v_beta_0.0.3.blend",
+    "manifest": "Mengzhou-IVA/versions/v_beta_0.0.3/manifest.json"
   }
 }

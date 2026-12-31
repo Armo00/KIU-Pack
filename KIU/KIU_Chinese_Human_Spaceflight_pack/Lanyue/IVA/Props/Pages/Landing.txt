@@ -1,0 +1,20 @@
+[font0][hw]  [/hw][#A8BEC9FF][dw]主飞[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]目标[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]动作[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]飞船[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]曲线[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]供电[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]资源[/dw]
+[#9ADFF1FF][dw]揽月   下降引导[/dw]   [#FFBD62FF]DESCENT   [#{0:"6ADCB6FF";"FFBD62FF";"A8BEC9FF"}]{0:"[dw]上升[/dw]";"[dw]下降[/dw]";"[dw]垂速近零[/dw]"} $&$ SELECT_KIU_LY_CLIMB
+[#607D90FF]────────────────────────────────────────
+[#A8BEC9FF][dw]雷达高度[/dw]       [#FFBD62FF]{0,10:SIP_6.2} [#A8BEC9FF]m $&$ RADARALTOCEAN
+[#A8BEC9FF][dw]最低点离地[/dw]     [#6ADCB6FF]{0,10:SIP_6.2} [#A8BEC9FF]m $&$ ALTITUDEBOTTOM
+[#A8BEC9FF][dw]垂直速度[/dw]       [#6ADCB6FF]{0,10:+0.00;-0.00;0.00} [#A8BEC9FF]m·s⁻¹ $&$ SELECT_KIU_LY_VERT_2
+[#A8BEC9FF][dw]水平漂移[/dw]       [#FFBD62FF]{0,10:0.00} [#A8BEC9FF]m·s⁻¹ $&$ HORZVELOCITY
+[#9ADFF1FF][dw]舱向投影[/dw]   [#A8BEC9FF][dw]量程[/dw] [#E6F2F5FF]±{0,5:0} [#A8BEC9FF]m·s⁻¹ $&$ SELECT_KIU_LY_SPAN
+[#A8BEC9FF][dw]后[/dw] [#6ADCB6FF]{0:BAR█·,-9,0,1}[#E6F2F5FF]│[#6ADCB6FF]{1:BAR█·,9,0,1} [#A8BEC9FF][dw]前[/dw]  [#E6F2F5FF]{2,10:+0.00;-0.00;0.00} $&$ MATH_KIU_LY_AHEAD_NEG MATH_KIU_LY_AHEAD_BAR SELECT_KIU_LY_SURGE_2
+[#A8BEC9FF][dw]左[/dw] [#9ADFF1FF]{0:BAR█·,-9,0,1}[#E6F2F5FF]│[#9ADFF1FF]{1:BAR█·,9,0,1} [#A8BEC9FF][dw]右[/dw]  [#E6F2F5FF]{2,10:+0.00;-0.00;0.00} $&$ MATH_KIU_LY_RIGHT_NEG MATH_KIU_LY_RIGHT_BAR SELECT_KIU_LY_DRIFT_2
+[#A8BEC9FF][dw]正立时以舱向为准[/dw]   [#9ADFF1FF][dw]向前向右为正[/dw]
+[#A8BEC9FF][dw]俯仰[/dw] [#E6F2F5FF]{0,6:0.0}°    [#A8BEC9FF][dw]滚转[/dw] [#E6F2F5FF]{1,6:0.0}° $&$ PITCH ROLL
+[#A8BEC9FF][dw]航向[/dw] [#E6F2F5FF]{0,6:0.0}°    [#A8BEC9FF][dw]过载[/dw] [#E6F2F5FF]{1,6:0.00}g $&$ HEADING GFORCE
+[#A8BEC9FF][dw]油门[/dw]  [#E6F2F5FF]{0,6:0%}   [#A8BEC9FF][dw]推重比[/dw]  [#E6F2F5FF]{1,6:0.00} $&$ THROTTLE TWR
+[#9ADFF1FF][dw]落区坡度[/dw]  [#FFBD62FF]{0,8:0.0"°";"--";"0.0°"} $&$ SLOPEANGLE
+[#A8BEC9FF][dw]纬度[/dw] [#E6F2F5FF]{0,9:0.000}°  [#A8BEC9FF][dw]经度[/dw] [#E6F2F5FF]{1,9:0.000}° $&$ LATITUDE LONGITUDE
+[#A8BEC9FF][dw]地形高程[/dw]       [#E6F2F5FF]{0,10:SIP_6.1} [#A8BEC9FF]m $&$ TERRAINHEIGHT
+[#A8BEC9FF][dw]最低点按全船计[/dw]   [#9ADFF1FF][dw]中台下视核对落区[/dw]
+[#A8BEC9FF][dw]大倾角以水平速率为准[/dw]
+[font0][hw]  [/hw][#6ADCB6FF][dw]着陆[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]轨道[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]对接[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]日志[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]乘员[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]科研[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]检查[/dw]

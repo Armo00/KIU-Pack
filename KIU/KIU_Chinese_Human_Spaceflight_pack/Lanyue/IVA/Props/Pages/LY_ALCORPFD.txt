@@ -1,0 +1,20 @@
+[font0][hw]  [/hw][#6ADCB6FF][dw]主飞[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]目标[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]动作[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]飞船[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]曲线[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]供电[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]资源[/dw]
+[#FFBD62FF][@x16][@y6]{0,6:SIP_6.1}m[@x376]{1,6:SIP4}[hw]m·s⁻¹ $&$ ALTITUDE SURFSPEED
+
+[@y-10][@x263][#6ADCB6FF]{0,6:000.0}° $&$ HEADING
+[#FFBD62FF][@x11]{0,6:SIP_6.1}[hw]m·s⁻¹[/hw][@x351]{1,6:SIP4}[hw]m·s⁻² $&$ ORBTSPEED ACCEL
+[@y9][@x73][#6ADCB6FF]{0:"[dw]轨道[/dw]";"[dw]目标[/dw]";"[dw]地表[/dw]"} $&$ SPEEDDISPLAYMODE
+
+
+[#6ADCB6FF][@x10]{0,6:000.0}°[@x403]{1,6:000.0}° $&$ ROLL PITCH
+[@x550][@y114][#A8BEC9FF]{0:"[dw]油门[/dw]";"";""} $&$ MNODEEXISTS
+[@x539][@y110][#{1:"FFBE62FF";"00000000";"00000000"}]{0,5:P0} $&$ THROTTLE MNODEEXISTS
+[@x4][@y18][#FFBD62FF]{0,5:0.00} $&$ TWR
+[@x541][@y-14][#9ADFF1FF]{0:"[@x556][dw]稳定[/dw]";"";""}{1:"[@x556][dw]顺向[/dw]";"[@x556][dw]逆向[/dw]";""}{2:"[@x556][dw]法向[/dw]";"[dw]反法向[/dw]";""}{3:"[dw]径向内[/dw]";"[dw]径向外[/dw]";""}{4:"[@x556][dw]目标[/dw]";"[dw]反目标[/dw]";""}{5:"[@x556][dw]机动[/dw]";"[@x556][dw]机动[/dw]";""} $&$ SASMODESTABILITY SASMODEPROGRADE SASMODENORMAL SASMODERADIAL SASMODETARGET SASMODEMANEUVER
+[@x4][@y3][#FF8064FF]{0:"[dw]总警报[/dw]";"";""} $&$ CUSTOM_KIU_LY_MASTER_ALARM
+[@x4][#A8BEC9FF]{0:"[dw]倒计时[/dw]";"";""} $&$ MNODEEXISTS
+[@x4][#{1:"FFBE62FF";"00000000";"00000000"}]{0:MET+h:mm:ss} $&$ MNODETIMESECS MNODEEXISTS
+[@x4][#A8BEC9FF]{0:"[dw]速度增量[/dw][@x368][dw]点火时长[/dw]";"";""} $&$ MNODEEXISTS
+[@x4][#{1:"FFBE62FF";"00000000";"00000000"}]{0,7:SIP_7.2}[hw]m·s⁻¹[/hw][@x336]{2,7:0.0;"--";"0.0"}s $&$ MNODEDV MNODEEXISTS SELECT_KIU_LY_BURN_SECONDS
+[#A8BEC9FF][dw]离地[/dw][#FFBD62FF]{0:SIP_5.1}m  [#A8BEC9FF][dw]水平[/dw][#FFBD62FF]{1:SIP_5.1}[hw]m·s⁻¹[/hw]  [#A8BEC9FF][dw]垂直[/dw][#6ADCB6FF]{2:SIP_5.1}[hw]m·s⁻¹[/hw] $&$ RADARALTOCEAN HORZVELOCITY VERTSPEED
+[font0][hw]  [/hw][#A8BEC9FF][dw]着陆[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]轨道[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]对接[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]日志[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]乘员[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]科研[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]检查[/dw]
