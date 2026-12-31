@@ -1,0 +1,20 @@
+[font0][hw]  [/hw][#A8BEC9FF][dw]主飞[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]目标[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]动作[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]飞船[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]曲线[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]供电[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]资源[/dw]
+[#9ADFF1FF][dw]天体[/dw] [#E6F2F5FF]{0}   [#A8BEC9FF][dw]目标[/dw] [#FFBD62FF][hw]{1}[/hw] $&$ ORBITBODY TARGETNAME
+[#A8BEC9FF][dw]数据[/dw] [#6ADCB6FF][dw]本船[/dw] [#FFBD62FF][dw]目标[/dw]
+[#A8BEC9FF][dw]轨速[/dw] [hw][#6ADCB6FF]{0,6:SIP_6.1} [#FFBD62FF]{1,6:SIP_6.1}[/hw] $&$ ORBTSPEED TARGETORBITALVEL
+[#A8BEC9FF][dw]高度[/dw] [hw][#6ADCB6FF]{0,6:SIP_6.1}m [#FFBD62FF]{1,6:SIP_6.1}m[/hw] $&$ ALTITUDE TARGETALTITUDE
+[#A8BEC9FF][dw]远点[/dw] [hw][#6ADCB6FF]{0,6:SIP_6.1}m [#FFBD62FF]{1,6:SIP_6.1}m[/hw] $&$ APOAPSIS TARGETAPOAPSIS
+[#A8BEC9FF][dw]近点[/dw] [hw][#6ADCB6FF]{0,6:SIP_6.1}m [#FFBD62FF]{1,6:SIP_6.1}m[/hw] $&$ PERIAPSIS TARGETPERIAPSIS
+[#A8BEC9FF][dw]倾角[/dw] [hw][#6ADCB6FF]{0,6:0.0}° [#FFBD62FF]{1,6:0.0}°[/hw] $&$ INCLINATION TARGETINCLINATION
+[#A8BEC9FF][dw]偏心[/dw] [hw][#6ADCB6FF]{0,6:0.000} [#FFBD62FF]{1,6:0.000}[/hw] $&$ ECCENTRICITY TARGETECCENTRICITY
+{1:"";"                                        ";"                                        "}[#A8BEC9FF][dw]至远[/dw][hw] [#6ADCB6FF]{0:MET-h:mm:ss} [#FFBD62FF]{2:MET-h:mm:ss}[/hw] $&$ TIMETOAPSECS ORBITMAKESSENSE TARGETTIMETOAPSECS
+{1:"";"                                        ";"                                        "}[#A8BEC9FF][dw]至近[/dw][hw] [#6ADCB6FF]{0:MET-h:mm:ss} [#FFBD62FF]{2:MET-h:mm:ss}[/hw] $&$ TIMETOPESECS ORBITMAKESSENSE TARGETTIMETOPESECS
+{1:"";"                                        ";"                                        "}[#A8BEC9FF][dw]周期[/dw][hw] [#6ADCB6FF]{0:MET-h:mm:ss} [#FFBD62FF]{2:MET-h:mm:ss}[/hw] $&$ ORBPERIODSECS ORBITMAKESSENSE TARGETORBPERIODSECS
+[#A8BEC9FF][dw]距离[/dw] [#E6F2F5FF]{0:SIP_6.1}m $&$ TARGETDISTANCE
+[#A8BEC9FF][dw]接近[/dw] [#E6F2F5FF][hw]{0,8:0.0} m·s⁻¹[/hw] $&$ APPROACHSPEED
+[#A8BEC9FF][dw]相对[/dw] [#E6F2F5FF][hw]{0,8:0.0} m·s⁻¹[/hw] $&$ TRGTSPEED
+[#A8BEC9FF][dw]相对倾角[/dw] [#E6F2F5FF]{0:0.00}°  [#A8BEC9FF][dw]相位角[/dw] [#E6F2F5FF]{1:"";"[dw]暂无数据[/dw]                                        ";""}{1:0.00}° $&$ RELATIVEINCLINATION TARGETBODYPHASEANGLE
+[#A8BEC9FF][dw]升交[/dw] [#E6F2F5FF]{0:MET-h:mm:ss}   [#A8BEC9FF][dw]降交[/dw] [#E6F2F5FF]{1:MET-h:mm:ss} $&$ TIMETOANWITHTARGETSECS TIMETODNWITHTARGETSECS
+[#A8BEC9FF][dw]最近接[/dw] [#E6F2F5FF]{0:"";"[dw]暂无数据[/dw]                                        ";""}{0:MET-h:mm:ss}   [#A8BEC9FF][dw]距离[/dw] [#E6F2F5FF]{1:SIP_7.3}m $&$ TARGETCLOSESTAPPROACHTIME TARGETCLOSESTAPPROACHDISTANCE
+{3:"";"                                        ";"                                        "}[#FFBD62FF][dw]机动[/dw] {0:MET+h:mm:ss}  Δv {1,5:0.0}  {4:0.0;"--";"0.0"}s {2,3:P0} $&$ MNODETIMESECS MNODEDV THROTTLE MNODEEXISTS SELECT_KIU_LY_BURN_SECONDS
+[font0][hw]  [/hw][#A8BEC9FF][dw]着陆[/dw][hw] [#607D90FF]│ [/hw][#6ADCB6FF][dw]轨道[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]对接[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]日志[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]乘员[/dw][hw]  [#607D90FF]│ [/hw][#A8BEC9FF][dw]科研[/dw][hw] [#607D90FF]│ [/hw][#A8BEC9FF][dw]检查[/dw]

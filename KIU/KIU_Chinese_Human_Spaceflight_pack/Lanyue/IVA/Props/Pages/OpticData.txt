@@ -1,0 +1,20 @@
+[#9ADFF1FF][dw]着陆监视[/dw]   [#FFBD62FF]LANDING
+[#607D90FF]────────────────────────────────────────
+
+[#A8BEC9FF][dw]雷达高度[/dw]       [#FFBD62FF]{0,10:SIP_6.2} [#A8BEC9FF]m $&$ RADARALTOCEAN
+[#A8BEC9FF][dw]最低点离地[/dw]     [#E6F2F5FF]{0,10:SIP_6.2} [#A8BEC9FF]m $&$ ALTITUDEBOTTOM
+[#A8BEC9FF][dw]垂直速度[/dw]       [#6ADCB6FF]{0,10:0.00} [#A8BEC9FF]m·s⁻¹ $&$ SELECT_KIU_LY_VERT_2
+[#A8BEC9FF][dw]水平漂移[/dw]       [#6ADCB6FF]{0,10:0.00} [#A8BEC9FF]m·s⁻¹ $&$ HORZVELOCITY
+[#A8BEC9FF][dw]地形坡度[/dw]       [#E6F2F5FF]{0,10:0.0"°";"--";"0.0°"} [#A8BEC9FF] $&$ SLOPEANGLE
+[#A8BEC9FF][dw]油门[/dw]           [#E6F2F5FF]{0,10:0%} [#A8BEC9FF] $&$ THROTTLE
+[#A8BEC9FF][dw]推重比[/dw]         [#E6F2F5FF]{0,10:0.00} [#A8BEC9FF] $&$ TWR
+[#607D90FF]────────────────────────────────────────
+[#9ADFF1FF][dw]舱向投影[/dw]   [#A8BEC9FF][dw]量程[/dw] [#E6F2F5FF]±{0,5:0} [#A8BEC9FF]m·s⁻¹ $&$ SELECT_KIU_LY_SPAN
+[#A8BEC9FF][dw]后[/dw] [#6ADCB6FF]{0:BAR█·,-9,0,1}[#E6F2F5FF]│[#6ADCB6FF]{1:BAR█·,9,0,1} [#A8BEC9FF][dw]前[/dw]  [#E6F2F5FF]{2,10:+0.00;-0.00;0.00} $&$ MATH_KIU_LY_AHEAD_NEG MATH_KIU_LY_AHEAD_BAR SELECT_KIU_LY_SURGE_2
+[#A8BEC9FF][dw]左[/dw] [#9ADFF1FF]{0:BAR█·,-9,0,1}[#E6F2F5FF]│[#9ADFF1FF]{1:BAR█·,9,0,1} [#A8BEC9FF][dw]右[/dw]  [#E6F2F5FF]{2,10:+0.00;-0.00;0.00} $&$ MATH_KIU_LY_RIGHT_NEG MATH_KIU_LY_RIGHT_BAR SELECT_KIU_LY_DRIFT_2
+[#A8BEC9FF][dw]按舱向读数   前右为正[/dw]
+[#A8BEC9FF][dw]倾角大时参考水平速率[/dw]
+[#607D90FF]────────────────────────────────────────
+[#9ADFF1FF][dw]下视沿底轴   画面上方为前[/dw]
+[#A8BEC9FF][dw]推进舱分离前可能被遮挡[/dw]
+[#FFBD62FF][dw]请以仪表为准[/dw]
